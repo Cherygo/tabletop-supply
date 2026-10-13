@@ -1,0 +1,5 @@
+Use case: precise-object-edit
+Asset type: wide homepage featured kit banner photograph, exact 2048 by 768 pixels.
+Input images: Image 1 is the banner photograph to refine; Image 2 is the catalogue playmat design reference.
+Primary request: Preserve Image 1's photorealistic studio lighting, pale stone background, matching walnut felt tray, and ivory gold-numbered dice. Replace its playmat print with the EXACT printed design in Image 2: the same large pale cream moon, painterly slate-blue layered mountains and lake, without gold outlines. Pull all objects back a little so the whole playmat, its right roll, the tray, and dice have visible space to the right, top and bottom image edges. Include seven ivory polyhedral dice beside the tray.
+Composition: LEFT 35 percent remains completely EMPTY pale stone for headline overlay. All objects grouped within the right 65 percent. Put tray around 54 percent width and playmat around 77 percent width. Keep the whole playmat within image edges with at least 3 percent right margin. No deck box. No text, labels, logos, interface, watermarks, or extra props. Warm soft daylight and natural product material details.

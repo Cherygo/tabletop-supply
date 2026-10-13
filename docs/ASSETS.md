@@ -1,0 +1,54 @@
+# Storefront asset provenance
+
+The stage-1 homepage uses six independently generated photographs of fictional
+tabletop accessories. None is a crop of a website mockup. All imagery and prices
+are clearly identified as demo material on the page.
+
+| Asset | Subject | Source dimensions | Shipping widths |
+| --- | --- | --- | --- |
+| hero | Walnut tray, ivory dice, slate-blue deck box | 2048 × 768 | 768, 1536 |
+| kit | Tray, ivory dice, lunar playmat | 2048 × 768 | 768, 1536 |
+| aether-dice | Ivory/gold polyhedral dice | 1254 × 1254 | 480, 960 |
+| walnut-tray | Walnut frame with charcoal felt | 1254 × 1254 | 480, 960 |
+| lunar-playmat | Slate moon/mountain/lake illustration | 1254 × 1254 | 480, 960 |
+| slate-deck-box | Blue textured box with crescent detail | 1254 × 1254 | 480, 960 |
+
+Generated with the native image-generation tool on 14 October 2026 (local time).
+The exact prompts, native source paths, dimensions, hashes, and generator metadata
+are retained in `.impeccable/assets/homepage/`. Each source PNG also embeds its
+prompt. The two selected design comps supplied visual references only.
+
+`public/images/storefront/` contains WebP derivatives at quality 82. Each file
+has a provenance JSON sidecar carrying the original prompt and conversion details.
+All twelve derivatives total approximately 776 KiB on disk. The browser selects
+their sizes through `srcset`; the hero is prioritized and the kit image is lazy
+loaded. Each image has a defined aspect and an accessible failure fallback.
+
+To reproduce derivatives from the retained source assets, run:
+
+```sh
+node scripts/optimize-storefront-images.mjs
+```
+
+This helper uses `sharp-cli@6.1.0` through npm's execution cache, with no added
+application dependency. It encodes/downsizes source images without changing their
+content and writes the JSON sidecars. Native generation originals remain intact.
+
+Synthetic limitations: dice face numerals are not physically reliable, and the
+kit photo shows six loose dice rather than every piece described in the display
+fixture. These images are illustrative, not factual product documentation.
+
+## Typography
+
+Albert Sans is fetched at build/development setup by Laravel Vite's Bunny font
+provider and served locally. The production build contains its font files and
+`@font-face` CSS; clients need no third-party font request. Configured weights are
+400, 500, and 600 with swap behavior.
+
+Source: [Albert Sans authors](https://github.com/usted/Albert-Sans), distributed
+through [Bunny Fonts](https://fonts.bunny.net/family/albert-sans). The SIL Open Font
+License is retained in `docs/licenses/Albert-Sans-OFL.txt`, sourced from
+[Google Fonts](https://github.com/google/fonts/blob/main/ofl/albertsans/OFL.txt).
+
+The wordmark is live text. Small interface icons are original geometric SVG paths
+in `StoreIcon.vue`, with a consistent stroke; no external icon package is used.

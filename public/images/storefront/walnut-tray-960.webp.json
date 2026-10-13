@@ -1,0 +1,37 @@
+{
+  "id": "walnut-tray",
+  "synthetic": true,
+  "approved": false,
+  "origin": "native image_gen",
+  "tool": "tools.image_gen__imagegen",
+  "source_path": "/home/cherygo/.codex/generated_images/01a13755-a011-72d3-a91c-71ca6e1f332c/exec-6d78a881-a4d5-4e4f-b8e1-78e623d91346.png",
+  "path": ".impeccable/assets/homepage/walnut-tray.png",
+  "prompt_path": ".impeccable/assets/homepage/walnut-tray.prompt.txt",
+  "prompt": "Use case: product-mockup\nStyle/medium: exceptionally realistic premium studio product photograph for a tabletop gaming accessory store. Matching family of products, natural tactile materials, pale warm limestone tabletop, neutral cream background, soft window light from upper left, restrained warm highlights and gentle realistic shadows. Palette: ivory, gold, rich walnut wood, slate blue and charcoal.\nConstraints: standalone photographic asset, no webpage, no interface, no frame, no captions, no marketing typography, no logos, no labels, no watermark, no human hands. Only numbers on dice are permitted. Physically plausible whole objects, clean product photography with crisp material details.\nAsset type: square catalogue product image, exact requested canvas 1024 by 1024 pixels.\nPrimary request: One square dice tray in rich natural walnut wood with smooth rounded corners, subtle woodgrain, low thick raised wooden sides, lined with charcoal gray wool felt across the inner bottom. No dice, no lid, no accessories.\nComposition/framing: Entire tray centered in frame at a three-quarter slightly elevated product camera angle revealing felt interior and the front wooden sides. Whole tray visible, generous 12 percent edge margins. Tray fills about 72 percent of square image. Soft neutral off-white studio background.",
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "requested_dimensions": {
+    "width": 1024,
+    "height": 1024
+  },
+  "format": "png",
+  "transparent_background": false,
+  "created_at": "2026-10-14",
+  "inspected": true,
+  "visual_reference_paths": [
+    ".impeccable/mocks/studio-supply/studio-object-led.png",
+    ".impeccable/mocks/decision/05-studio-supply.png"
+  ],
+  "notes": [],
+  "sha256": "2e60641edb24c9a7e299f5de28a3d808925215ff9f0ca64033f0a4fc1eec7ee7",
+  "bytes": 2605542,
+  "sourceAsset": ".impeccable/assets/homepage/walnut-tray.png",
+  "transform": {
+    "tool": "sharp-cli@6.1.0",
+    "format": "webp",
+    "width": 960,
+    "quality": 82
+  }
+}

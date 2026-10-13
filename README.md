@@ -11,14 +11,39 @@ Laravel 13, Vue 3/Inertia 3, PostgreSQL 16 configuration, database-backed
 sessions/cache/queues, Vite/Tailwind, lockfiles, local database helpers, and a GitHub Actions
 workflow for formatting, PostgreSQL migrations, tests, and asset builds.
 
-The homepage renders Laravel's welcome design as a Vue component through Inertia.
-Laravel retains routing and server-side validation/authorization. SSR is disabled.
-Catalogue, accounts, cart, checkout, admin, and AWS deployment are future milestones.
-Alpine and Filament are not installed.
+The homepage now implements the Studio Supply design in Vue/Inertia: a photographic
+hero, four preview products, a featured kit banner, and a shared header/footer.
+Navigation, mobile menu, preview-product search, inline product details, and kit
+contents work locally. Product data is temporary display fixtures, not a database
+catalogue. Accounts, inventory, cart, checkout, administration, and AWS deployment
+remain future milestones. SSR is disabled; Alpine and Filament are not installed.
 
 - [Agent instructions](AGENTS.md)
 - [Detailed product and DevOps plan](PROJECT_PLAN.md)
+- [Step-by-step implementation sequence](docs/IMPLEMENTATION_PLAN.md)
 - [Frontend comparison and AWS architecture](docs/ARCHITECTURE.md)
+- [Storefront asset provenance and image regeneration](docs/ASSETS.md)
+
+## Design explorations
+
+Five image-only homepage concepts are available in the local review gallery at
+`http://localhost:8000/designs/index.html`: After Hours, Moss & Paper, The Vault,
+Play Club, and Studio Supply. It includes larger previews and an actual-size view.
+All images, products, and prices are fictional design material. These are desktop
+compositions used to select a direction; they are separate from the Vue homepage.
+
+Original images and generation prompts are retained under
+`.impeccable/mocks/decision/`; `PRODUCT.md` records the confirmed shopping-first
+brief. The user selected Studio Supply, combining the original and photography-led
+compositions. Stage 1 implements that direction at `/`; its production tokens and
+reusable components are recorded in `DESIGN.md`, with asset provenance in
+`docs/ASSETS.md`.
+
+Compare the original Studio Supply
+with its photography-led and catalogue-led variations at
+`http://localhost:8000/designs/studio-supply.html`. New images, prompts, and review
+notes live under `.impeccable/mocks/studio-supply/`. Options 1 and 2 are the selected
+visual references; these screenshots remain exploration artifacts.
 
 ## Requirements
 
@@ -155,7 +180,7 @@ Reference: [GitHub Actions overview](https://docs.github.com/en/actions/get-star
 
 ## Next milestone
 
-Add authentication to the Vue/Inertia foundation, then model the
-catalogue and seed 12 fictional products. Complete browsing, variants, cart, and
-simulated checkout before expanding the catalogue or provisioning AWS. Follow
-the completion gates in `PROJECT_PLAN.md`.
+Stage 1 provides the responsive Studio Supply homepage and shared components.
+Next, model the catalogue and seed 12 fictional products. Complete browsing,
+accounts, variants, cart, and simulated checkout before provisioning AWS. Follow
+the sequence and completion gates in `docs/IMPLEMENTATION_PLAN.md`.

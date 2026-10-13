@@ -7,7 +7,7 @@ use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    public function test_the_homepage_renders_the_vue_welcome_page(): void
+    public function test_the_homepage_renders_the_vue_storefront(): void
     {
         $this->withoutVite();
 

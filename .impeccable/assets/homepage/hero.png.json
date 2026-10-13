@@ -1,0 +1,30 @@
+{
+  "id": "hero",
+  "synthetic": true,
+  "approved": false,
+  "origin": "native image_gen",
+  "tool": "tools.image_gen__imagegen",
+  "source_path": "/home/cherygo/.codex/generated_images/01a13755-a011-72d3-a91c-71ca6e1f332c/exec-e7d170de-6cb2-4fbd-8108-05c2c68a5ea2.png",
+  "path": ".impeccable/assets/homepage/hero.png",
+  "prompt_path": ".impeccable/assets/homepage/hero.prompt.txt",
+  "prompt": "Use case: product-mockup\nStyle/medium: exceptionally realistic premium studio product photograph for a tabletop gaming accessory store. Matching family of products, natural tactile materials, pale warm limestone tabletop, neutral cream background, soft window light from upper left, restrained warm highlights and gentle realistic shadows. Palette: ivory, gold, rich walnut wood, slate blue and charcoal.\nConstraints: standalone photographic asset, no webpage, no interface, no frame, no captions, no marketing typography, no logos, no labels, no watermark, no human hands. Only numbers on dice are permitted. Physically plausible whole objects, clean product photography with crisp material details.\nAsset type: wide homepage hero background, exact requested canvas 2048 by 768 pixels, aspect ratio 8:3.\nPrimary request: On a pale matte stone tabletop a square rich walnut dice tray with rounded corners and charcoal gray felt lining holds a small set of ivory polyhedral gaming dice with small engraved gold numerals. A closed upright slate-blue textured deck box stands to the tray's right, with a subtle debossed crescent moon on its front flap. A couple of ivory dice rest beside the tray. Tray and box match an elegant quiet design shop. Three-quarter camera angle close to table height.\nComposition/framing: Entire left 38 percent of image is EMPTY clean pale stone for dark headline and action overlay. Every accessory stays within the right 60 percent; tray center at 66 percent width, deck box center at 87 percent width. Objects fully visible with margins, strongest focus on tray and deck box. Left area softly lit with no dramatic shadows. Background only subtle out-of-focus pale neutral studio wall. No plant, book, props, decor, or playmat. Visually balanced horizontal image.",
+  "dimensions": {
+    "width": 2048,
+    "height": 768
+  },
+  "requested_dimensions": {
+    "width": 2048,
+    "height": 768
+  },
+  "format": "png",
+  "transparent_background": false,
+  "created_at": "2026-10-14",
+  "inspected": true,
+  "visual_reference_paths": [
+    ".impeccable/mocks/studio-supply/studio-object-led.png",
+    ".impeccable/mocks/decision/05-studio-supply.png"
+  ],
+  "notes": [],
+  "sha256": "521570703b57c70757674cb2be629dfd5bf2b9afe13c4a06fd976481162e739e",
+  "bytes": 2380270
+}

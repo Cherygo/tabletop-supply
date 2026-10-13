@@ -51,6 +51,11 @@ middleware and Blade document shell. SSR is disabled. Authentication is the next
 feature foundation, followed by the catalogue. This is adapter integration into
 the existing scaffold, not the complete official authentication starter kit.
 
+Update, 14 October 2026: the user selected the Studio Supply visual direction.
+Implementation now starts with the responsive homepage/shared storefront, followed
+by the catalogue and authentication. `docs/IMPLEMENTATION_PLAN.md` records the
+current delivery sequence; the original research below remains architecture context.
+
 ## Laravel integrates well with AWS
 
 Laravel supplies application interfaces and supported AWS drivers; AWS hosts the

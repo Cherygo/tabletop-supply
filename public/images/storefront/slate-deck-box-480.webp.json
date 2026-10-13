@@ -1,0 +1,37 @@
+{
+  "id": "slate-deck-box",
+  "synthetic": true,
+  "approved": false,
+  "origin": "native image_gen",
+  "tool": "tools.image_gen__imagegen",
+  "source_path": "/home/cherygo/.codex/generated_images/01a13755-a011-72d3-a91c-71ca6e1f332c/exec-b89d9d92-ec79-48b6-80e5-9656bd81586a.png",
+  "path": ".impeccable/assets/homepage/slate-deck-box.png",
+  "prompt_path": ".impeccable/assets/homepage/slate-deck-box.prompt.txt",
+  "prompt": "Use case: product-mockup\nStyle/medium: exceptionally realistic premium studio product photograph for a tabletop gaming accessory store. Matching family of products, natural tactile materials, pale warm limestone tabletop, neutral cream background, soft window light from upper left, restrained warm highlights and gentle realistic shadows. Palette: ivory, gold, rich walnut wood, slate blue and charcoal.\nConstraints: standalone photographic asset, no webpage, no interface, no frame, no captions, no marketing typography, no logos, no labels, no watermark, no human hands. Only numbers on dice are permitted. Physically plausible whole objects, clean product photography with crisp material details.\nAsset type: square catalogue product image, exact requested canvas 1024 by 1024 pixels.\nPrimary request: One closed upright rectangular slate-blue/charcoal textured leatherette deck box with neat stitching, curved fold-over front flap and subtle debossed crescent moon low on the flap, no letters or branding. Magnetic closure concealed. Elegant tactile tabletop gaming storage box sized for a deck of cards. No cards, no accessories.\nComposition/framing: Box centered at a three-quarter slightly elevated studio product angle, front flap and right side visible. Whole box in frame with generous 15 percent edge margins, fills about 65 percent of square image. Soft neutral off-white studio background.",
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "requested_dimensions": {
+    "width": 1024,
+    "height": 1024
+  },
+  "format": "png",
+  "transparent_background": false,
+  "created_at": "2026-10-14",
+  "inspected": true,
+  "visual_reference_paths": [
+    ".impeccable/mocks/studio-supply/studio-object-led.png",
+    ".impeccable/mocks/decision/05-studio-supply.png"
+  ],
+  "notes": [],
+  "sha256": "d7c9da6f06fa64a445ca00f58309677e71f15a4c54a076fac1fe968acd0253ec",
+  "bytes": 2633749,
+  "sourceAsset": ".impeccable/assets/homepage/slate-deck-box.png",
+  "transform": {
+    "tool": "sharp-cli@6.1.0",
+    "format": "webp",
+    "width": 480,
+    "quality": 82
+  }
+}

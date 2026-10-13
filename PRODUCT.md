@@ -1,0 +1,67 @@
+# Tabletop Supply
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Customers browsing tabletop and gaming accessories. The catalogue covers dice,
+trays, playmats, sleeves, deck boxes, tokens, and organizers. More specific buyer
+personas are undecided; the current exploration must not assume expert-only use.
+
+## Product Purpose
+
+A personal ecommerce demo for learning DevOps, AWS, CI/CD, containers, queues,
+observability, and recovery. Purchases are simulated. Development remains local
+until the later AWS milestone.
+
+## Operating Context
+
+The storefront uses Laravel 13, Vue 3, Inertia 3, PostgreSQL 16, Vite, and Tailwind.
+The application now has a responsive Studio Supply homepage with four fictional
+display fixtures, local search/product previews, and kit contents. A database
+catalogue, authentication, inventory, cart, and checkout remain future work.
+
+## Capabilities and Constraints
+
+The roadmap includes variant inventory, carts, account-required demo checkout,
+orders, a game-night kit builder, wishlists, and percentage coupons. Start with
+12 products and expand only after the complete shopping journey works.
+
+For the first five visual explorations the user confirmed: shopping individual
+accessories leads the homepage, with a prominent kit-builder feature. Deliver
+image mockups before implementing a chosen storefront. The five options must
+explore different themes rather than five small palette changes.
+
+## Brand Commitments
+
+“Tabletop Supply” is the working name. The user wants a memorable, premium-ish
+store, without making maximal visual beauty the project's main goal. The selected
+visual direction is Studio Supply: light neutral surfaces, charcoal sans type,
+restrained clay-red actions, and material product photography. The working name
+and exact production tokens/fonts can be finalized during implementation.
+
+The user approved proceeding with a combination of the original Studio Supply
+and its photography-led composition (options 1 and 2 in the refinement gallery).
+Preserve the homepage's hero → selected products → featured banner rhythm. The
+second banner can highlight a kit, product, or collection; it does not imply an
+unapproved discount. Begin with the kit feature. The implementation sequence is
+recorded in `docs/IMPLEMENTATION_PLAN.md`.
+
+## Evidence on Hand
+
+`PROJECT_PLAN.md`, `AGENTS.md`, and `docs/ARCHITECTURE.md` contain the scope and
+roadmap. `/home/cherygo/favorited-websites` contains saved visual references.
+No real product photography, customer testimonials, ratings, sales figures,
+shipping promises, or commercial guarantees have been supplied. Mockup products,
+prices, and imagery are fictional and must be identified as demonstration data.
+
+## Product Principles
+
+- Make accessories understandable and easy to compare before adding spectacle.
+- Preserve ordinary catalogue shopping while making kit building discoverable.
+- Keep purchase simulation and fictional data honest.
+- Use the app's operational learning goals to guide implementation scope.

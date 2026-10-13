@@ -1,0 +1,530 @@
+{
+  "assessment": "B: detector and mechanical browser evidence",
+  "target": "public/designs/index.html",
+  "url": "http://localhost:8000/designs/index.html",
+  "productContext": {
+    "productFile": "PRODUCT.md",
+    "briefFile": ".impeccable/mocks/decision/BRIEF.md",
+    "scope": "Five image-only desktop homepage concepts; shopping first with prominent kit builder. Gallery responsiveness does not implement responsive storefronts."
+  },
+  "independence": "No Assessment A findings read or discussed.",
+  "browser": {
+    "provider": "Product-native T3 preview tools",
+    "tabId": "tab_4_3501406b-2715-4bf6-8b52-0438ba634b5e",
+    "visible": false,
+    "createdWith": {
+      "open": false,
+      "reuseExistingTab": false
+    },
+    "desktop": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "screenshot": ".impeccable/review/gallery-desktop.png",
+      "screenshotPixels": {
+        "width": 1280,
+        "height": 800
+      },
+      "metrics": {
+        "hidden": true,
+        "focusLabel": "Open After Hours design preview",
+        "width": 1280,
+        "scrollWidth": 1280,
+        "grid": "630px 630px",
+        "images": [
+          {
+            "src": "01-after-hours.png",
+            "complete": true,
+            "naturalWidth": 1536,
+            "naturalHeight": 1024
+          },
+          {
+            "src": "02-moss-paper.png",
+            "complete": true,
+            "naturalWidth": 1536,
+            "naturalHeight": 1024
+          },
+          {
+            "src": "03-the-vault.png",
+            "complete": true,
+            "naturalWidth": 1536,
+            "naturalHeight": 1024
+          },
+          {
+            "src": "04-play-club.png",
+            "complete": true,
+            "naturalWidth": 1536,
+            "naturalHeight": 1024
+          },
+          {
+            "src": "05-studio-supply.png",
+            "complete": true,
+            "naturalWidth": 1536,
+            "naturalHeight": 1024
+          }
+        ]
+      }
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": ".impeccable/review/gallery-mobile.png",
+      "screenshotPixels": {
+        "width": 780,
+        "height": 1688
+      },
+      "metrics": {
+        "width": 390,
+        "scrollWidth": 390,
+        "grid": "390px",
+        "images": [
+          {
+            "src": "01-after-hours.png",
+            "complete": true,
+            "naturalWidth": 1536,
+            "naturalHeight": 1024
+          },
+          {
+            "src": "02-moss-paper.png",
+            "complete": true,
+            "naturalWidth": 1536,
+            "naturalHeight": 1024
+          },
+          {
+            "src": "03-the-vault.png",
+            "complete": true,
+            "naturalWidth": 1536,
+            "naturalHeight": 1024
+          },
+          {
+            "src": "04-play-club.png",
+            "complete": true,
+            "naturalWidth": 1536,
+            "naturalHeight": 1024
+          },
+          {
+            "src": "05-studio-supply.png",
+            "complete": true,
+            "naturalWidth": 1536,
+            "naturalHeight": 1024
+          }
+        ]
+      }
+    },
+    "controls": {
+      "desktopAllFiveViewLargeAndClose": [
+        {
+          "id": "01-after-hours",
+          "opened": {
+            "hidden": false,
+            "title": "After Hours",
+            "image": "http://localhost:8000/designs/01-after-hours.png",
+            "loaded": 1536,
+            "focused": "zoom",
+            "width": 1280,
+            "scrollWidth": 1280
+          },
+          "closed": {
+            "hidden": true,
+            "focusRestored": "01-after-hours",
+            "label": "Inspect After Hours at a larger size"
+          }
+        },
+        {
+          "id": "02-moss-paper",
+          "opened": {
+            "hidden": false,
+            "title": "Moss & Paper",
+            "image": "http://localhost:8000/designs/02-moss-paper.png",
+            "loaded": 1536,
+            "focused": "zoom",
+            "width": 1280,
+            "scrollWidth": 1280
+          },
+          "closed": {
+            "hidden": true,
+            "focusRestored": "02-moss-paper",
+            "label": "Inspect Moss & Paper at a larger size"
+          }
+        },
+        {
+          "id": "03-the-vault",
+          "opened": {
+            "hidden": false,
+            "title": "The Vault",
+            "image": "http://localhost:8000/designs/03-the-vault.png",
+            "loaded": 1536,
+            "focused": "zoom",
+            "width": 1280,
+            "scrollWidth": 1280
+          },
+          "closed": {
+            "hidden": true,
+            "focusRestored": "03-the-vault",
+            "label": "Inspect The Vault at a larger size"
+          }
+        },
+        {
+          "id": "04-play-club",
+          "opened": {
+            "hidden": false,
+            "title": "Play Club",
+            "image": "http://localhost:8000/designs/04-play-club.png",
+            "loaded": 1536,
+            "focused": "zoom",
+            "width": 1280,
+            "scrollWidth": 1280
+          },
+          "closed": {
+            "hidden": true,
+            "focusRestored": "04-play-club",
+            "label": "Inspect Play Club at a larger size"
+          }
+        },
+        {
+          "id": "05-studio-supply",
+          "opened": {
+            "hidden": false,
+            "title": "Studio Supply",
+            "image": "http://localhost:8000/designs/05-studio-supply.png",
+            "loaded": 1536,
+            "focused": "zoom",
+            "width": 1280,
+            "scrollWidth": 1280
+          },
+          "closed": {
+            "hidden": true,
+            "focusRestored": "05-studio-supply",
+            "label": "Inspect Studio Supply at a larger size"
+          }
+        }
+      ],
+      "mobileAllFiveViewLargeAndClose": [
+        {
+          "id": "01-after-hours",
+          "opened": {
+            "hidden": false,
+            "title": "After Hours",
+            "loaded": 1536,
+            "focused": "zoom",
+            "scrollWidth": 390,
+            "controls": [
+              {
+                "label": "Actual size",
+                "width": 103.4609375,
+                "height": 44
+              },
+              {
+                "label": "Close preview",
+                "width": 125.78125,
+                "height": 44
+              }
+            ]
+          },
+          "closed": {
+            "hidden": true,
+            "focusRestored": "01-after-hours"
+          }
+        },
+        {
+          "id": "02-moss-paper",
+          "opened": {
+            "hidden": false,
+            "title": "Moss & Paper",
+            "loaded": 1536,
+            "focused": "zoom",
+            "scrollWidth": 390,
+            "controls": [
+              {
+                "label": "Actual size",
+                "width": 103.4609375,
+                "height": 44
+              },
+              {
+                "label": "Close preview",
+                "width": 125.78125,
+                "height": 44
+              }
+            ]
+          },
+          "closed": {
+            "hidden": true,
+            "focusRestored": "02-moss-paper"
+          }
+        },
+        {
+          "id": "03-the-vault",
+          "opened": {
+            "hidden": false,
+            "title": "The Vault",
+            "loaded": 1536,
+            "focused": "zoom",
+            "scrollWidth": 390,
+            "controls": [
+              {
+                "label": "Actual size",
+                "width": 103.4609375,
+                "height": 44
+              },
+              {
+                "label": "Close preview",
+                "width": 125.78125,
+                "height": 44
+              }
+            ]
+          },
+          "closed": {
+            "hidden": true,
+            "focusRestored": "03-the-vault"
+          }
+        },
+        {
+          "id": "04-play-club",
+          "opened": {
+            "hidden": false,
+            "title": "Play Club",
+            "loaded": 1536,
+            "focused": "zoom",
+            "scrollWidth": 390,
+            "controls": [
+              {
+                "label": "Actual size",
+                "width": 103.4609375,
+                "height": 44
+              },
+              {
+                "label": "Close preview",
+                "width": 125.78125,
+                "height": 44
+              }
+            ]
+          },
+          "closed": {
+            "hidden": true,
+            "focusRestored": "04-play-club"
+          }
+        },
+        {
+          "id": "05-studio-supply",
+          "opened": {
+            "hidden": false,
+            "title": "Studio Supply",
+            "loaded": 1536,
+            "focused": "zoom",
+            "scrollWidth": 390,
+            "controls": [
+              {
+                "label": "Actual size",
+                "width": 103.4609375,
+                "height": 44
+              },
+              {
+                "label": "Close preview",
+                "width": 125.78125,
+                "height": 44
+              }
+            ]
+          },
+          "closed": {
+            "hidden": true,
+            "focusRestored": "05-studio-supply"
+          }
+        }
+      ],
+      "mobileOpen": {
+        "hidden": false,
+        "title": "After Hours",
+        "src": "http://localhost:8000/designs/01-after-hours.png",
+        "loaded": 1536,
+        "focused": "zoom",
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "mobileActualSizeAndScroll": {
+        "zoomed": true,
+        "label": "Fit to view",
+        "pressed": "true",
+        "imageWidth": 1536,
+        "containerWidth": 390,
+        "containerScrollWidth": 1536,
+        "scrollLeft": 700,
+        "scrollTop": 300,
+        "documentScrollWidth": 390,
+        "focused": "viewport"
+      },
+      "mobileFit": {
+        "zoomed": false,
+        "label": "Actual size",
+        "pressed": "false",
+        "imageWidth": 390,
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "mobileEscape": {
+        "hidden": true,
+        "focused": "Inspect After Hours at a larger size"
+      },
+      "keyboardOpen": {
+        "opened": true,
+        "focus": "zoom",
+        "focusVisible": true,
+        "outline": "rgb(49, 95, 67) solid 3px",
+        "outlineOffset": "3px"
+      },
+      "keyboardCloseFocus": {
+        "focus": "close",
+        "focusVisible": true,
+        "outline": "rgb(49, 95, 67) solid 3px"
+      },
+      "keyboardClose": {
+        "hidden": true,
+        "focusLabel": "Open After Hours design preview",
+        "focusVisible": true
+      },
+      "desktopActualSizeKeyboardAndScroll": {
+        "zoomed": true,
+        "imageWidth": 1536,
+        "containerWidth": 1280,
+        "scrollWidth": 1536,
+        "scrollLeft": 238.5,
+        "scrollTop": 230.5,
+        "documentScrollWidth": 1280,
+        "focus": "viewport",
+        "focusVisible": true,
+        "outline": "rgb(49, 95, 67) solid 3px"
+      }
+    },
+    "diagnostics": {
+      "consoleEntries": [],
+      "networkEntries": [
+        {
+          "url": "http://localhost:8000/designs/index.html",
+          "method": "GET",
+          "status": 200,
+          "failed": false,
+          "timestamp": "2026-10-13T18:21:16.993Z"
+        },
+        {
+          "url": "http://localhost:8000/designs/01-after-hours.png",
+          "method": "GET",
+          "status": 200,
+          "failed": false,
+          "timestamp": "2026-10-13T18:21:17.068Z"
+        },
+        {
+          "url": "http://localhost:8000/designs/02-moss-paper.png",
+          "method": "GET",
+          "status": 200,
+          "failed": false,
+          "timestamp": "2026-10-13T18:21:17.072Z"
+        },
+        {
+          "url": "http://localhost:8000/designs/03-the-vault.png",
+          "method": "GET",
+          "status": 200,
+          "failed": false,
+          "timestamp": "2026-10-13T18:21:17.134Z"
+        },
+        {
+          "url": "http://localhost:8000/designs/04-play-club.png",
+          "method": "GET",
+          "status": 200,
+          "failed": false,
+          "timestamp": "2026-10-13T18:21:17.134Z"
+        },
+        {
+          "url": "http://localhost:8000/designs/05-studio-supply.png",
+          "method": "GET",
+          "status": 200,
+          "failed": false,
+          "timestamp": "2026-10-13T18:21:17.135Z"
+        },
+        {
+          "url": "http://localhost:8000/designs/01-after-hours.png",
+          "method": "GET",
+          "status": 200,
+          "failed": false,
+          "timestamp": "2026-10-13T18:22:01.755Z"
+        },
+        {
+          "url": "http://localhost:8000/designs/02-moss-paper.png",
+          "method": "GET",
+          "status": 200,
+          "failed": false,
+          "timestamp": "2026-10-13T18:22:21.285Z"
+        },
+        {
+          "url": "http://localhost:8000/designs/03-the-vault.png",
+          "method": "GET",
+          "status": 200,
+          "failed": false,
+          "timestamp": "2026-10-13T18:22:22.539Z"
+        },
+        {
+          "url": "http://localhost:8000/designs/04-play-club.png",
+          "method": "GET",
+          "status": 200,
+          "failed": false,
+          "timestamp": "2026-10-13T18:22:23.818Z"
+        },
+        {
+          "url": "http://localhost:8000/designs/05-studio-supply.png",
+          "method": "GET",
+          "status": 200,
+          "failed": false,
+          "timestamp": "2026-10-13T18:22:25.071Z"
+        },
+        {
+          "url": "http://localhost:8000/designs/01-after-hours.png",
+          "method": "GET",
+          "status": 200,
+          "failed": false,
+          "timestamp": "2026-10-13T18:22:26.811Z"
+        },
+        {
+          "url": "http://localhost:8000/designs/02-moss-paper.png",
+          "method": "GET",
+          "status": 200,
+          "failed": false,
+          "timestamp": "2026-10-13T18:22:53.400Z"
+        }
+      ]
+    }
+  },
+  "detector": {
+    "command": "/home/cherygo/.agents/skills/impeccable/scripts/impeccable detect --json public/designs/index.html",
+    "runs": 1,
+    "exitCode": 2,
+    "counts": {
+      "total": 1,
+      "warning": 1,
+      "error": 0
+    },
+    "findings": [
+      {
+        "antipattern": "broken-image",
+        "name": "Broken or placeholder image",
+        "description": "<img> tags with empty src, missing src, or placeholder values ship as broken-image boxes. Use real images, generated assets, or remove the tag.",
+        "severity": "warning",
+        "category": "quality",
+        "file": "/home/cherygo/store-devops/public/designs/index.html",
+        "line": 0,
+        "snippet": "<img> with no src attribute",
+        "sourceLocation": "public/designs/index.html:6 (#detail-image)",
+        "classification": "False positive for rendered page",
+        "reason": "Initially hidden detail image intentionally has no src. Every opener sets its src before showing the section. Browser confirms every concept opens a loaded 1536×1024 image; no broken rendered image."
+      }
+    ]
+  },
+  "issues": [],
+  "runNotes": {
+    "ignoreList": "No .impeccable/critique/ignore.md found.",
+    "overlay": "Skipped: this gallery review needed controls, loading and viewport evidence; no additional detector overlay server was started. Native snapshots and evaluated metrics supplied evidence.",
+    "liveServer": "Existing Laravel server used; no server started or stopped.",
+    "screenshotMethod": "Native preview_snapshot(save:true), copied returned screenshotPath to requested evidence paths; desktop and mobile screenshots inspected together.",
+    "cleanup": "No temporary script or server created; retained requested screenshots and evidence JSON."
+  }
+}

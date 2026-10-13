@@ -1,0 +1,104 @@
+{
+  "viewports": [
+    {
+      "name": "desktop",
+      "path": "/home/cherygo/store-devops/.impeccable/review/homepage/desktop.png",
+      "height": 1848,
+      "width": 1440,
+      "overflow": false,
+      "imagesLoaded": true,
+      "cards": 4,
+      "heroHeight": 540,
+      "kitHeight": 540
+    },
+    {
+      "name": "mobile",
+      "path": "/home/cherygo/store-devops/.impeccable/review/homepage/mobile.png",
+      "height": 2065,
+      "width": 390,
+      "overflow": false,
+      "imagesLoaded": true,
+      "cards": 4,
+      "heroHeight": 503,
+      "kitHeight": 556
+    },
+    {
+      "name": "user-1280",
+      "path": "/home/cherygo/store-devops/.impeccable/review/homepage/user-1280.png",
+      "height": 1695,
+      "width": 1280,
+      "overflow": false,
+      "imagesLoaded": true,
+      "cards": 4,
+      "heroHeight": 480,
+      "kitHeight": 480
+    },
+    {
+      "name": "tablet-768",
+      "path": "/home/cherygo/store-devops/.impeccable/review/homepage/tablet-768.png",
+      "height": 2596,
+      "width": 768,
+      "overflow": false,
+      "imagesLoaded": true,
+      "cards": 4,
+      "heroHeight": 593,
+      "kitHeight": 640
+    },
+    {
+      "name": "narrow-320",
+      "path": "/home/cherygo/store-devops/.impeccable/review/homepage/narrow-320.png",
+      "height": 2190,
+      "width": 320,
+      "overflow": false,
+      "imagesLoaded": true,
+      "cards": 4,
+      "heroHeight": 549,
+      "kitHeight": 556
+    },
+    {
+      "name": "desktop-1024",
+      "path": "/home/cherygo/store-devops/.impeccable/review/homepage/desktop-1024.png",
+      "height": 1455,
+      "width": 1024,
+      "overflow": false,
+      "imagesLoaded": true,
+      "cards": 4,
+      "heroHeight": 384,
+      "kitHeight": 384
+    },
+    {
+      "name": "wide-1600",
+      "path": "/home/cherygo/store-devops/.impeccable/review/homepage/wide-1600.png",
+      "height": 2000,
+      "width": 1600,
+      "overflow": false,
+      "imagesLoaded": true,
+      "cards": 4,
+      "heroHeight": 600,
+      "kitHeight": 600
+    }
+  ],
+  "checks": {
+    "pint": "passed",
+    "phpunit": {
+      "tests": 3,
+      "assertions": 22,
+      "result": "passed"
+    },
+    "build": "passed",
+    "detector": "one pass, no findings",
+    "provenance": "18 rasters, 0 missing",
+    "interactions": [
+      "product preview opens and closes with Escape; focus restored",
+      "search filters four fixtures and shows no-results state",
+      "empty-state reset focuses the product heading",
+      "search Escape closes and returns focus to search toggle",
+      "kit preview shows three pieces, Escape closes and restores focus",
+      "mobile menu opens, Escape closes and restores focus",
+      "image error has labelled fallback"
+    ]
+  },
+  "scope": "Stage 1 display fixtures and local previews; no database catalogue, stock, account, cart, checkout or kit builder.",
+  "capturing": "Full document represented by resizing viewport to document height, at fixed widths. No entrance motion. All images and fonts settled. Screens opened for validation.",
+  "knownSyntheticLimitations": "Repeated dice numerals; six loose dice pictured in kit image."
+}

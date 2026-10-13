@@ -1,0 +1,238 @@
+# Tabletop Supply — implementation sequence
+
+Updated 14 October 2026. This is the execution roadmap, not a report of finished
+features. `PROJECT_PLAN.md` remains the detailed product and business-rule plan;
+`README.md` describes what can actually run today.
+
+## Starting point
+
+- Laravel, PostgreSQL, Vue/Inertia, Vite, and Tailwind are installed.
+- The private GitHub repository and CI workflow exist. CI checks formatting,
+  PostgreSQL migrations, backend tests, and the frontend build. Deployment is not
+  configured. The scaffold tests do not yet cover ecommerce behavior.
+- Local PostgreSQL can run through Compose or the native helper. PHP, Vite, and
+  the queue worker currently run on the host; there is no release container yet.
+- The Studio Supply homepage and shared Vue components are implemented (stage 1),
+  combining the original and photography-led references: hero, selected products,
+  then a featured banner. Four display fixtures support local search and previews.
+  Database catalogue, authentication, cart, and checkout remain future work.
+
+The visual references are `public/designs/05-studio-supply.png` and
+`public/designs/studio-object-led.png`. Preserve their light neutral surfaces,
+charcoal sans typography, restrained clay-red actions, and material product
+photography. Start the second banner with the game-night kit; its destination can
+later be changed to a featured product or collection. A promotional placement
+does not imply a discount, sale price, scarcity, or other invented claim.
+
+## Local application development
+
+### 1. Build the storefront foundation and homepage
+
+Replace the Laravel welcome page with a responsive Vue/Inertia storefront.
+Establish the shared header/footer, spacing, type, colors, buttons, product cards,
+and image treatments. Translate the selected desktop composition to mobile rather
+than shrinking its screenshot. Build the hero → product section → featured banner
+rhythm with fictional demo content and reusable components.
+
+Generate/source actual image assets with documented provenance; the mockup is a
+visual reference, not an image to display as the whole website. Record the final
+implemented design system. Connect controls to their real destination as the
+corresponding feature arrives; do not present a nonworking checkout as functional.
+
+**Complete when:** the homepage matches the chosen direction at desktop/mobile
+sizes, uses accessible controls, and builds successfully.
+
+### 2. Build the catalogue with 12 products
+
+Create categories, products, variants, and product-image records using migrations,
+factories, and seeders. Enforce unique SKUs, store prices as integer minor units,
+and keep variant stock separate from the marketing product. Use optimized images
+and fictional descriptions/specifications. EUR is the proposed demo currency
+from the mockups; currency, region, and fixed shipping must be recorded before
+checkout implementation.
+
+Build the catalogue and product pages: pagination, URL-based search/filter/sort,
+image galleries, specifications, variant selection, quantities, and availability.
+Read featured homepage products from the same catalogue data.
+
+**Complete when:** a visitor can find a product and select a purchasable variant,
+including clear empty, unavailable, invalid-filter, and validation states.
+
+### 3. Add accounts and persistent carts
+
+Implement Laravel session authentication through Inertia: registration, login,
+logout, password reset, and account navigation. Guests can browse and build a
+cart; checkout requires an account. Merge the guest cart on login. Enforce one
+cart line per variant and server-side ownership, quantities, and pricing.
+
+**Complete when:** cart changes persist, duplicate variants combine correctly,
+guest/account merging works, and another user cannot access the cart.
+
+### 4. Implement simulated checkout, inventory, and orders
+
+Build contact/address entry, server-calculated totals, fixed shipping, confirmation,
+and order history. Clearly label the demo purchase and use fictional customer data.
+The simulator can confirm or decline; declined attempts consume no stock.
+
+Use a transaction to lock variants in stable order, validate stock, create immutable
+order/address/item snapshots, record stock movements, and decrement inventory.
+Scope a unique checkout key to the customer so retries return the existing order.
+Cancellation restores stock once and follows valid order transitions.
+
+**Complete when:** a complete purchase works and PostgreSQL tests prove ownership,
+last-unit races, retry safety, snapshots, declined purchases, and cancellation.
+
+### 5. Add administration
+
+Check current Laravel/PHP compatibility before installing Filament. Add protected
+management of products, variants, images, stock adjustments, and order fulfilment.
+Use policies and the same inventory/order actions as the storefront. Administrators
+can update the homepage's featured content without introducing a general CMS.
+
+**Complete when:** an administrator can manage catalogue/inventory and fulfil a
+demo order; customers cannot access administrative operations.
+
+### 6. Add kits, wishlists, and coupons
+
+Build the game-night kit from explicit eligible variants and ordinary cart lines.
+Validate all slots before adding anything; an unavailable slot produces an error
+without partially changing the cart. Add a wishlist and one percentage coupon per
+order, with server-side eligibility, expiry/minimum rules, integer rounding, and
+redemption recording.
+
+**Complete when:** a kit can pass through checkout; all-or-nothing kit addition,
+wishlist ownership, and discount rules have meaningful tests.
+
+### 7. Add background work and finish the local release
+
+Add after-commit order email, queued image processing, and an idempotent CSV import
+that updates existing SKUs. Start with database queues, local storage, and log mail
+or Mailpit. Show processing/failure states and demonstrate a failed job and retry.
+
+Review the complete customer and admin journeys: keyboard/mobile use, validation,
+loading, empty/error states, image sizes, and query performance. Add a browser smoke
+test for browse → select variant → cart → demo checkout. Expand toward 75 products
+only after the 12-product journey works; expansion is not required to test hosting.
+
+**Complete when:** the local demo is convincing, critical rules are tested, jobs
+recover safely, and CI checks the meaningful application behavior.
+
+## Release preparation, still local
+
+### 8. Package and test the release container
+
+Resolve local Docker/WSL availability, then build a separate production release
+image/configuration. Include PHP dependencies and compiled Vite assets. Run the
+web app, a supervised queue worker, and the scheduler; use persistent PostgreSQL
+and file storage. Keep development Compose separate from the release configuration.
+No Vite dev server, `artisan serve`, or source bind mount belongs in the release.
+
+Exercise migrations, readiness, graceful worker restart, database backup/restore,
+and swapping between application releases locally. Preserve `APP_KEY`, secrets,
+uploads, and database data across replacements. Keep migrations compatible with
+adjacent releases; changing an image does not undo database changes.
+
+**Complete when:** the packaged app works locally without host PHP/Node, and a
+container replacement leaves persistent data intact.
+
+### 9. Extend CI to validate release artifacts
+
+Keep the existing checks, update action runtimes as maintenance, and add the browser
+smoke test, container build, and checks against the final runtime image. Retain the
+tested image/artifact identified by commit SHA/digest. Production dependencies and
+assets are built here, not on the future EC2 instance.
+
+At this point GitHub Actions still performs CI only. Image publishing needs the AWS
+account/ECR setup in the next stage. Keep ordinary CI's cancellation behavior;
+release deployment later needs a separate serialized workflow without cancelling
+an in-progress deployment.
+
+**Complete when:** a green run produces an identifiable, deployable release image
+whose runtime was checked. We will publish/deploy that artifact without rebuilding.
+
+## First AWS deployment
+
+### 10. Set up the AWS account and deployment prerequisites
+
+This is the first point that needs the user's AWS account and billing decisions.
+Verify current plan/credit eligibility and price the selected region, instance,
+storage, address, registry, logs, and backups before provisioning. Configure MFA,
+routine administrative access, budget alerts, retention, and teardown instructions.
+Alerts report usage; they are not an automatic spending cap.
+
+Create the ECR repository and narrow IAM roles for runtime access and publishing/
+deployment. Select the region and, for trusted public HTTPS, arrange a hostname and
+DNS access. Credentials stay outside the repository and chat.
+
+**Complete when:** the account, cost boundary, roles, registry, and hostname plan
+are ready. No cloud resources are required during earlier milestones.
+
+### 11. Deploy the first cloud release deliberately
+
+Provision one small EC2 instance with persistent EBS-backed PostgreSQL storage,
+restricted network access, and HTTPS. Configure runtime secrets, the stable
+application key, web/worker/scheduler processes, logs, and off-instance backups.
+Keep PostgreSQL off the public network. Prefer Systems Manager access when its
+instance permissions and connectivity are configured.
+
+Publish the already tested release image to ECR and deploy that exact digest.
+Run migrations once, check application/database readiness, run a demo purchase,
+and verify email/job processing. Restore a backup into an isolated database and
+practise returning to the previous compatible application image.
+
+**Complete when:** the demo is reachable over HTTPS, survives process/instance
+restart, and has demonstrated backup restore and application rollback.
+
+### 12. Add continuous deployment
+
+Connect GitHub Actions to AWS using OIDC and narrowly scoped temporary credentials.
+Begin with an explicit release/manual trigger so deployments are deliberate while
+learning. Serialize releases, publish/promote the tested artifact, deploy its
+digest, run migrations once, restart workers, and verify readiness/smoke checks.
+Record the deployed commit and retain the previous image for rollback.
+
+**Complete when:** a selected release deploys through GitHub Actions, and a failed
+release is detected with a documented recovery path.
+
+## After the first working AWS deployment
+
+Add these as separate exercises, one at a time:
+
+1. **S3:** move product images and backups to object storage with appropriate
+   private/public access, retention, and upload/restore checks.
+2. **SQS:** move selected background work to the queue service; retain Laravel
+   workers and configure retry/visibility behavior.
+3. **SES sandbox:** deliver order emails to verified test recipients.
+4. **CloudWatch:** collect structured logs and establish useful alarms. Trigger a
+   controlled failure and show how to diagnose it.
+5. **Terraform:** encode the proven baseline, handle existing-resource adoption
+   deliberately, protect remote state, and practise recreation/restore/teardown.
+6. **Portfolio finish:** document the architecture, release pipeline, recovery
+   evidence, cost usage, customer/admin walkthroughs, and optional catalogue growth.
+
+RDS, ECS, load balancing, CloudFront, provider test payments, reviews, and saved kits
+remain later, separately scoped exercises. They are not prerequisites for the first
+complete demo or its first AWS deployment.
+
+## Working cadence
+
+Implement one milestone at a time. For each one, update documentation, run affected
+tests/Pint/asset builds as appropriate, and commit a coherent working increment.
+CI runs on pushes throughout; CD starts only at milestone 12. Recheck current
+package compatibility and AWS details at implementation time. Completion gates
+determine readiness; this plan makes no calendar or cost guarantees.
+
+The next implementation target is milestone 2: the PostgreSQL catalogue and 12
+fictional products, replacing the homepage's temporary display fixtures.
+
+## Verified deployment references
+
+- [AWS Free Tier FAQ](https://aws.amazon.com/free/free-tier-faqs/) — verify the
+  account's actual eligibility and available learning window at setup.
+- [ECR image publishing](https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-push-ecr-image.html).
+- [GitHub Actions OIDC for AWS](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)
+  — temporary credentials with repository/branch/environment-scoped trust.
+- [Session Manager setup](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-getting-started.html)
+  — instance permissions and connectivity must be configured before using it.
+
+Deployment references checked 14 October 2026; provisioning is a future milestone.

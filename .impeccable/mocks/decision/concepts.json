@@ -1,0 +1,72 @@
+[
+  {
+    "id": "01-after-hours",
+    "name": "After Hours",
+    "summary": "Warm, sociable, and quietly retro.",
+    "palette": [
+      "#291916",
+      "#EDC6A7",
+      "#CB5737",
+      "#FAF0DF"
+    ],
+    "risk": "Strong atmosphere depends on good lifestyle photography.",
+    "image": "01-after-hours.png",
+    "approved": false
+  },
+  {
+    "id": "02-moss-paper",
+    "name": "Moss & Paper",
+    "summary": "A calm, tactile shop with a touch of adventure.",
+    "palette": [
+      "#F4F0E4",
+      "#294634",
+      "#AE8154",
+      "#DADFCB"
+    ],
+    "risk": "Keep the fantasy cues subtle so everyday card players feel included.",
+    "image": "02-moss-paper.png",
+    "approved": false
+  },
+  {
+    "id": "03-the-vault",
+    "name": "The Vault",
+    "summary": "Dark, precise, and focused on collectible objects.",
+    "palette": [
+      "#111613",
+      "#EDE8DC",
+      "#B59559",
+      "#303B34"
+    ],
+    "risk": "Dark imagery needs clear labels and enough contrast on mobile.",
+    "image": "03-the-vault.png",
+    "approved": false
+  },
+  {
+    "id": "04-play-club",
+    "name": "Play Club",
+    "summary": "Bold colour and playful objects, with a grown-up finish.",
+    "palette": [
+      "#263FA7",
+      "#FFF6DE",
+      "#E89132",
+      "#D8ECAF"
+    ],
+    "risk": "Avoid pushing the colour and type into a toy-store caricature.",
+    "image": "04-play-club.png",
+    "approved": false
+  },
+  {
+    "id": "05-studio-supply",
+    "name": "Studio Supply",
+    "summary": "A clean design-shop catalogue that lets the products lead.",
+    "palette": [
+      "#F4F3EF",
+      "#222A29",
+      "#D04B38",
+      "#BFC9C4"
+    ],
+    "risk": "Needs distinctive product imagery to avoid looking like a generic catalogue.",
+    "image": "05-studio-supply.png",
+    "approved": false
+  }
+]
