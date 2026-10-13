@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-bookworm
+        env:
+          POSTGRES_DB: tabletop_supply_test
+          POSTGRES_USER: tabletop_supply
+          POSTGRES_PASSWORD: local_demo_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tabletop_supply -d tabletop_supply_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_DATABASE: tabletop_supply_test
+      DB_USERNAME: tabletop_supply
+      DB_PASSWORD: local_demo_only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_pgsql
+          coverage: none
+      - name: Install PHP dependencies
+        run: composer install --no-interaction --prefer-dist
+      - name: Configure application
+        run: |
+          cp .env.example .env
+          php artisan key:generate --no-interaction
+      - name: Check formatting
+        run: vendor/bin/pint --test
+      - name: Verify PostgreSQL migrations
+        run: php artisan migrate --force --no-interaction
+      - name: Run tests
+        run: composer test
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install and build assets
+        run: |
+          npm ci
+          npm run build

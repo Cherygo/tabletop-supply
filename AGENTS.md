@@ -1,0 +1,155 @@
+# Tabletop Supply — agent instructions
+
+## Product and purpose
+
+Build a personal ecommerce demo for tabletop and gaming accessories: dice sets,
+trays, playmats, sleeves, deck boxes, tokens, and organizers. “Tabletop Supply” is
+a working name. The user selected this theme in T3 thread
+`5dc58bc5-325a-483c-8532-664bd656a631`.
+
+The primary learning goals are DevOps, AWS, CI/CD, containers, background jobs,
+observability, and recovery. All purchases are simulated; use fictional customer
+data and clearly label demo checkout. Read `PROJECT_PLAN.md` for the detailed
+product roadmap, `docs/ARCHITECTURE.md` for stack decisions, and `README.md` for
+the actual setup. The plan describes future work, not implemented features.
+
+## Current foundation and intended stack
+
+- Laravel 13, PHP 8.4+, Composer 2, PostgreSQL 16, PHPUnit, and Laravel Pint.
+- Vite and Tailwind CSS; Node 24 LTS is the recommended build runtime.
+- Vue 3 and Inertia 3 are installed for the storefront. The homepage renders
+  `resources/js/pages/Welcome.vue`, retaining Laravel's scaffold appearance.
+  `resources/views/app.blade.php` is the Inertia document shell. Authentication
+  and store features are not implemented yet. SSR is disabled.
+- Filament administration is planned and not installed. Verify Laravel/PHP
+  compatibility before choosing its version.
+- One application and one PostgreSQL database. Start with database-backed
+  sessions, cache, and queues; local file storage and log mail need no AWS account.
+- `compose.yaml` provides PostgreSQL and optional Mailpit; PHP, the queue worker,
+  and Vite currently run on the host. It is local infrastructure, not an AWS
+  release configuration. A native PostgreSQL helper is available when Docker is
+  unavailable.
+
+Inspect `composer.lock` and `package-lock.json` before relying on package APIs.
+Install reproducibly with `composer install` and `npm ci`. Do not introduce a
+separate API backend, microservices, or an SSR process without a concrete need.
+
+## Delivery scope
+
+Develop one complete shopping journey with 12 products before expanding to about
+75 products and 150–250 variants. Target categories and quantities are demo
+content goals, not infrastructure limits.
+
+First release: catalogue search/filter/sort, variant selection, guest/account
+carts with login merging, account-required simulated checkout, order history,
+variant inventory, admin fulfilment, a game-night kit builder, wishlists, and one
+percentage coupon per order. Kits use explicit eligible variants and ordinary
+cart lines. Begin with one currency, one delivery region, and fixed shipping.
+
+Later: reviews, comparisons, saved/shared kits, payment-provider test mode, and
+advanced AWS exercises. Real sales, multi-vendor commerce, multiple warehouses,
+subscriptions, many currencies, and Kubernetes are outside the initial scope.
+
+## Business rules
+
+- A product is a marketing page; a variant is a purchasable SKU with its own
+  price, options, and stock. Enforce unique SKUs and one cart line per variant.
+- Store money in integer minor units. Recalculate prices, discounts, shipping,
+  eligibility, and stock on the server; never trust client totals.
+- Checkout must atomically validate/lock inventory, create immutable order-item
+  and address snapshots, record stock movements, and decrement stock.
+- Use a unique checkout key scoped to the customer. Retries must return the same
+  order without consuming stock twice. Lock competing variants in a stable order.
+- Cancellation restores stock once and permits only valid order transitions.
+- Declined simulated purchases create no placed order and consume no stock.
+- Validate every kit slot before adding any kit lines; report the unavailable
+  selection without partially adding the kit.
+- Enforce ownership and admin permissions with policies and server-side checks.
+- Dispatch transaction-dependent jobs after commit. Retried imports, emails,
+  and image processing must be idempotent; imports update existing SKUs.
+
+## Implementation conventions
+
+Use existing Laravel structure: Eloquent models and relationships, migrations,
+factories/seeders, Form Requests, policies, thin controllers, and explicit
+application actions/services for checkout, inventory, kits, and imports.
+Create files with the relevant `php artisan make:*` command when available.
+Use PHP parameter/return types, descriptive names, named routes, and pagination.
+
+Keep relational ownership and uniqueness in PostgreSQL constraints. Product
+specifications may use JSONB; promote frequently queried fields to indexed
+columns when measurements justify it. Persist object keys rather than file blobs
+or environment-specific absolute URLs. Keep infrastructure access behind
+Laravel's storage, queue, and mail interfaces.
+
+For the Vue storefront, use Inertia with Laravel routing, authentication,
+validation, and authorization. Keep filter state in URLs and business rules in
+PHP. Build reusable accessible components with keyboard support and clear stock,
+validation, loading, empty, and failure states. Optimize catalogue images and
+document asset provenance. Keep Filament's own frontend independent.
+
+## Verification and local commands
+
+```sh
+composer install
+npm ci
+docker compose up -d postgres              # requires Compose v2 and a daemon
+php artisan migrate --no-interaction
+composer run dev                          # web server, queue, logs, and Vite
+composer test
+vendor/bin/pint
+npm run build
+```
+
+If Docker is unavailable, use `./scripts/local-postgres.sh start`; read its
+local-only credentials and stop/start instructions in `README.md`. Both methods
+default to port 55432 and must not run simultaneously.
+
+Tests use the dedicated `tabletop_supply_test` database; PHPUnit forces its name
+and clears `DB_URL` to prevent migrations from touching the development database.
+Use real PostgreSQL for database tests, never SQLite as a substitute for locking,
+JSONB, constraints, or concurrency. `php artisan migrate --env=testing` does not
+read PHPUnit's overrides: specify the test database explicitly outside PHPUnit.
+
+Add tests for changed business behavior, especially stock races, retry safety,
+price snapshots, cancellation, ownership, coupons, and all-or-nothing kits. Use
+factories and Laravel fakes for external services. Run the affected tests, Pint,
+and asset build as appropriate; report checks that could not run. The scaffold's
+example tests are smoke tests, not proof that store features exist.
+
+## DevOps and AWS direction
+
+Build locally first. Start cloud learning with one small EC2 instance, a release
+container, persistent PostgreSQL storage, a supervised queue worker, HTTPS, and
+backups. Build assets and dependencies in CI, never on the demo instance.
+
+Incrementally add ECR releases, GitHub Actions OIDC, S3 images, SQS imports, SES
+sandbox mail, and CloudWatch logs/alarms. Later use Terraform and short RDS/ECS
+experiments. Use IAM instance/task roles for runtime access and narrow deployment
+roles; do not commit credentials, `.env`, Terraform state, or database dumps.
+
+Deploy the same immutable image tested in CI. Serialize releases, run migrations
+once, verify readiness, and keep the prior image for rollback. Preserve the
+application key across releases, use backward-compatible migrations, restart
+workers, and run the scheduler once per minute. Image rollback does not undo a
+database migration. `/up` is the scaffold's application health check, not proof
+of database/storage/queue readiness.
+
+AWS Free Tier is a temporary learning budget, not a promise of perpetual free
+hosting. Verify current eligibility/pricing before provisioning. Track actual
+credit usage, log/image/backup retention, and teardown instructions; budget alerts
+alone do not stop resources. Cloud provisioning is a future task; this scaffold
+creates no AWS resources.
+
+## Working approach
+
+Keep changes scoped to the current milestone and complete the user's authorized
+work without repeatedly asking for routine implementation approval. Document
+meaningful decisions and update setup instructions when commands change. Never
+claim roadmap features, a container build, a deployment, or CI success without
+having implemented or verified them.
+
+Run setup, development, and verification commands yourself when authorized;
+report what ran and the outcome rather than handing commands to the user.
+Development stays local for now. Keep GitHub Actions limited to CI checks until
+the AWS deployment milestone; automatic deployment and AWS resources are later.
