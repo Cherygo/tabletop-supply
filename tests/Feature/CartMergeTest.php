@@ -74,7 +74,7 @@ class CartMergeTest extends TestCase
         $cart = Cart::first();
         $this->post(route('login.store'), ['email' => 'missing@example.test', 'password' => 'incorrect'])->assertSessionHasErrors('email');
         $this->assertDatabaseHas('carts', ['id' => $cart->id]);
-        $this->assertDatabaseHas('cart_items',['cart_id' => $cart->id, 'quantity' => 2]);
+        $this->assertDatabaseHas('cart_items', ['cart_id' => $cart->id, 'quantity' => 2]);
         $this->assertGuest();
     }
 }

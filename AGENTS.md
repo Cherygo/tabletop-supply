@@ -177,6 +177,17 @@ separate commits. Include the implementation, affected tests, assets, and suppor
 documentation for a change together. Review the diff before committing, respect
 the active branch, and never force-push without explicit authorization.
 
+After every push, wait for the GitHub Actions CI run for that exact commit SHA to
+finish before reporting the work complete or leaving it unchecked. If any job
+fails, notify the user immediately with the failing job/step, the exact cause,
+the file and code fragment responsible, and the intended fix. Inspect the logs,
+apply the fix, run the affected checks locally, commit/push it with Conventional
+Commits, and wait for the replacement run. Continue until CI passes; do not claim
+a cancelled, pending, or failed run succeeded. Report external blockers candidly.
+Use a fresh Pint cache for the final formatting check so cached results cannot
+hide a CI style failure. `pint --repair` fixes formatting but returns exit status
+1 when it changed files; follow it with `pint --test` on a fresh cache.
+
 Keep changes scoped to the current milestone and complete the user's authorized
 work without repeatedly asking for routine implementation approval. Document
 meaningful decisions and update setup instructions when commands change. Never
