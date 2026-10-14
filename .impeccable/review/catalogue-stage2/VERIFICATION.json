@@ -1,0 +1,145 @@
+{
+  "date": "2026-10-14",
+  "shots": [
+    {
+      "name": "home-desktop",
+      "path": "/",
+      "width": 1440,
+      "height": 1806,
+      "overflow": false,
+      "title": "Tabletop Supply — Accessories for game night",
+      "images": true,
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/catalogue-stage2/home-desktop.png"
+    },
+    {
+      "name": "catalogue-desktop",
+      "path": "/accessories",
+      "width": 1440,
+      "height": 1611,
+      "overflow": false,
+      "title": "Accessories — Tabletop Supply",
+      "images": true,
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/catalogue-stage2/catalogue-desktop.png"
+    },
+    {
+      "name": "product-desktop",
+      "path": "/products/walnut-dice-tray",
+      "width": 1440,
+      "height": 1582,
+      "overflow": false,
+      "title": "Walnut Dice Tray — Tabletop Supply",
+      "images": true,
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/catalogue-stage2/product-desktop.png"
+    },
+    {
+      "name": "home-mobile",
+      "path": "/",
+      "width": 390,
+      "height": 1755,
+      "overflow": false,
+      "title": "Tabletop Supply — Accessories for game night",
+      "images": true,
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/catalogue-stage2/home-mobile.png"
+    },
+    {
+      "name": "catalogue-mobile",
+      "path": "/accessories",
+      "width": 390,
+      "height": 1829,
+      "overflow": false,
+      "title": "Accessories — Tabletop Supply",
+      "images": true,
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/catalogue-stage2/catalogue-mobile.png"
+    },
+    {
+      "name": "product-mobile",
+      "path": "/products/walnut-dice-tray",
+      "width": 390,
+      "height": 1898,
+      "overflow": false,
+      "title": "Walnut Dice Tray — Tabletop Supply",
+      "images": true,
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/catalogue-stage2/product-mobile.png"
+    },
+    {
+      "name": "catalogue-user-1280",
+      "path": "/accessories",
+      "width": 1280,
+      "height": 1492,
+      "overflow": false,
+      "title": "Accessories — Tabletop Supply",
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/catalogue-stage2/catalogue-user-1280.png"
+    },
+    {
+      "name": "product-user-1280",
+      "path": "/products/walnut-dice-tray",
+      "width": 1280,
+      "height": 1549,
+      "overflow": false,
+      "title": "Walnut Dice Tray — Tabletop Supply",
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/catalogue-stage2/product-user-1280.png"
+    },
+    {
+      "name": "catalogue-narrow-320",
+      "path": "/accessories",
+      "width": 320,
+      "height": 1826,
+      "overflow": false,
+      "title": "Accessories — Tabletop Supply",
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/catalogue-stage2/catalogue-narrow-320.png"
+    },
+    {
+      "name": "product-narrow-320",
+      "path": "/products/walnut-dice-tray",
+      "width": 320,
+      "height": 1876,
+      "overflow": false,
+      "title": "Walnut Dice Tray — Tabletop Supply",
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/catalogue-stage2/product-narrow-320.png"
+    },
+    {
+      "name": "product-unavailable",
+      "path": "/products/walnut-dice-tray?variant=7",
+      "width": 390,
+      "height": 1830,
+      "overflow": false,
+      "title": "Walnut Dice Tray — Tabletop Supply",
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/catalogue-stage2/product-unavailable.png"
+    },
+    {
+      "name": "catalogue-empty",
+      "path": "/accessories?q=does-not-exist",
+      "width": 390,
+      "height": 971,
+      "overflow": false,
+      "title": "Accessories — Tabletop Supply",
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/catalogue-stage2/catalogue-empty.png"
+    },
+    {
+      "name": "product-missing",
+      "path": "/products/does-not-exist",
+      "width": 390,
+      "height": 900,
+      "overflow": false,
+      "title": "Page not found — Tabletop Supply",
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/catalogue-stage2/product-missing.png"
+    }
+  ],
+  "checks": [
+    "26 PostgreSQL tests, 275 assertions passed",
+    "Category filter submitted with Inertia; two trays, URL preserved, result count focused",
+    "Price-ascending: sleeves first at €9.50; next page retains sort and shows four products",
+    "Invalid min=30 max=20 displays server error and focuses maximum-price field",
+    "Empty search shows recovery; Clear filters restores 12 products",
+    "Dedicated product navigation, gallery image swap, variant URL/price/stock update",
+    "Walnut large variant shows €48, Out of stock and hides quantity; small shows €38 and clamps quantity99 to stock8",
+    "Mobile menu opens with real catalogue/kit links; Escape closes",
+    "No horizontal overflow at widths1440,1280,390,320",
+    "All normal-page images decoded before screenshot",
+    "Header search submits to catalogue and finds Ember; browser Back returns home",
+    "All requested decorative strings absent and promotional banner has no price",
+    "Final accessibility fix: product link announces starting-price qualifier and out-of-stock state; npm build passes; same13 routes/viewports recaptured and checked"
+  ],
+  "detector": "One invocation on changed Vue/CSS. Only advisory design-system color/type ramp findings reported; current DESIGN sidecar predates these pages and already omitted multiple stage-1 sizes. No blocking UI anti-pattern reported. Output was bounded; do not rerun detector.",
+  "scope": "Code-led extension of existing approved Studio Supply identity. Historical comparison-gallery build-state/comp-diffs do not govern these new operational pages."
+}

@@ -1,39 +1,39 @@
 <script setup>
-import { nextTick, ref } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
+import { Link, useForm, usePage } from '@inertiajs/vue3';
 import StoreIcon from './StoreIcon.vue';
+import StoreButton from './StoreButton.vue';
 
-defineProps({ modelValue: { type: String, default: '' } });
-const emit = defineEmits(['update:modelValue']);
+const page = usePage();
+const routes = computed(() => page.props.storeRoutes);
 const menuOpen = ref(false);
 const searchOpen = ref(false);
 const searchInput = ref(null);
 const searchButton = ref(null);
 const menuButton = ref(null);
+const search = useForm({ q: page.props.filters?.q ?? '' });
+watch(() => page.url, () => { search.q = page.props.filters?.q ?? ''; menuOpen.value = false; searchOpen.value = false; });
 
 async function toggleSearch() {
     searchOpen.value = !searchOpen.value;
     menuOpen.value = false;
-    if (searchOpen.value) {
-        await nextTick();
-        searchInput.value?.focus();
-    } else {
-        emit('update:modelValue', '');
-        await nextTick();
-        searchButton.value?.focus();
-    }
+    await nextTick();
+    if (searchOpen.value) searchInput.value?.focus();
+    else searchButton.value?.focus();
 }
 
-function closeMenu() {
+async function closeMenu() {
     menuOpen.value = false;
+    await nextTick();
     menuButton.value?.focus();
 }
 
-function toggleMenu() {
-    menuOpen.value = !menuOpen.value;
-    if (searchOpen.value) {
-        searchOpen.value = false;
-        emit('update:modelValue', '');
-    }
+function submitSearch() {
+    search.q = search.q.trim();
+    search.get(routes.value.catalogue, {
+        onSuccess: () => { searchOpen.value = false; },
+        onError: () => { searchInput.value?.focus(); },
+    });
 }
 </script>
 
@@ -41,32 +41,27 @@ function toggleMenu() {
     <header class="store-header" id="top" @keydown.esc.prevent="searchOpen ? toggleSearch() : closeMenu()">
         <p class="demo-notice">Demo store · Fictional products &amp; prices</p>
         <div class="header-inner page-width">
-            <a class="wordmark" href="#top" aria-label="Tabletop Supply home">Tabletop Supply</a>
+            <Link class="wordmark" :href="routes.home" aria-label="Tabletop Supply home">Tabletop Supply</Link>
             <nav class="desktop-navigation" aria-label="Main navigation">
-                <a href="#accessories">Accessories</a>
-                <a href="#game-night">Game night kits</a>
+                <Link :href="routes.catalogue">Accessories</Link>
+                <a :href="routes.home + '#game-night'">Game night kits</a>
             </nav>
             <div class="header-actions">
-                <button ref="searchButton" type="button" class="icon-button" aria-label="Search preview accessories" :aria-expanded="searchOpen" aria-controls="homepage-search" @click="toggleSearch">
-                    <StoreIcon :name="searchOpen ? 'close' : 'search'" />
-                </button>
-                <button ref="menuButton" type="button" class="icon-button menu-toggle" :aria-label="menuOpen ? 'Close navigation' : 'Open navigation'" :aria-expanded="menuOpen" aria-controls="mobile-navigation" @click="toggleMenu">
-                    <StoreIcon :name="menuOpen ? 'close' : 'menu'" />
-                </button>
+                <button v-if="page.component !== 'Catalogue'" ref="searchButton" type="button" class="icon-button" aria-label="Search accessories" :aria-expanded="searchOpen" aria-controls="store-search" @click="toggleSearch"><StoreIcon :name="searchOpen ? 'close' : 'search'" /></button>
+                <button ref="menuButton" type="button" class="icon-button menu-toggle" :aria-label="menuOpen ? 'Close navigation' : 'Open navigation'" :aria-expanded="menuOpen" aria-controls="mobile-navigation" @click="menuOpen = !menuOpen; searchOpen = false"><StoreIcon :name="menuOpen ? 'close' : 'menu'" /></button>
             </div>
         </div>
         <nav v-if="menuOpen" id="mobile-navigation" class="mobile-navigation page-width" aria-label="Mobile navigation">
-            <a href="#accessories" @click="menuOpen = false">Accessories <StoreIcon /></a>
-            <a href="#game-night" @click="menuOpen = false">Game night kits <StoreIcon /></a>
-            <a href="#about" @click="menuOpen = false">About the demo <StoreIcon /></a>
+            <Link :href="routes.catalogue" @click="menuOpen = false">Accessories <StoreIcon /></Link>
+            <a :href="routes.home + '#game-night'" @click="menuOpen = false">Game night kits <StoreIcon /></a>
         </nav>
-        <div v-if="searchOpen" id="homepage-search" class="search-panel page-width">
-            <label for="accessory-search">Find an accessory</label>
-            <div class="search-field">
-                <StoreIcon name="search" />
-                <input id="accessory-search" ref="searchInput" type="search" :value="modelValue" placeholder="Try dice, a tray, or a playmat" autocomplete="off" @input="emit('update:modelValue', $event.target.value)" />
+        <form v-if="searchOpen" id="store-search" class="search-panel page-width" @submit.prevent="submitSearch">
+            <label for="accessory-search">Search accessories</label>
+            <div class="header-search-row">
+                <div class="search-field"><StoreIcon name="search" /><input id="accessory-search" ref="searchInput" v-model="search.q" type="search" placeholder="Search accessories" maxlength="100" :aria-invalid="!!search.errors.q" :aria-describedby="search.errors.q ? 'header-search-error' : undefined" /></div>
+                <StoreButton type="submit" :disabled="search.processing">{{ search.processing ? 'Searching…' : 'Search' }}</StoreButton>
             </div>
-            <p>Search the four preview products below.</p>
-        </div>
+            <p v-if="search.errors.q" id="header-search-error" class="form-error" role="alert">{{ search.errors.q }}</p>
+        </form>
     </header>
 </template>

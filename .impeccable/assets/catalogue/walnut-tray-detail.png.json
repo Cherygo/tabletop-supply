@@ -1,0 +1,15 @@
+{
+  "origin": "native image_gen.imagegen",
+  "source": "/home/cherygo/.codex/generated_images/01a13af2-fea4-7001-a0ce-43cedf3d5b17/exec-9216c246-cd6a-467f-9d82-cdac3f61d7c4.png",
+  "synthetic": true,
+  "width": 1254,
+  "height": 1254,
+  "sha256": "c86e76cc8f75e96ce1d4d74fee40bb0e15b08d0ecd40a8ee90e606ca7242e938",
+  "prompt_file": ".impeccable/assets/catalogue/walnut-tray-detail.prompt.txt",
+  "reference_images": [
+    ".impeccable/assets/homepage/walnut-tray.png",
+    ".impeccable/assets/homepage/aether-dice.png"
+  ],
+  "generated_at": "2026-10-14",
+  "purpose": "fictional Studio Supply demo catalogue photography"
+}

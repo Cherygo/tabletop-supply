@@ -1,13 +1,21 @@
 <script setup>
+import { computed } from 'vue';
+import { Link, usePage } from '@inertiajs/vue3';
 import StoreIcon from './StoreIcon.vue';
+
+const page = usePage();
+const routes = computed(() => page.props.storeRoutes);
 </script>
 
 <template>
-    <footer class="store-footer" id="about">
+    <footer class="store-footer">
         <div class="footer-main page-width">
-            <div><a class="wordmark" href="#top">Tabletop Supply</a><p>Good company. A considered table.</p></div>
-            <nav aria-label="Footer navigation"><a href="#accessories">Accessories</a><a href="#game-night">Game night kits</a><a href="#top">Back to top <StoreIcon name="up" /></a></nav>
+            <Link class="wordmark" :href="routes.home">Tabletop Supply</Link>
+            <nav aria-label="Footer navigation">
+                <Link :href="routes.catalogue">Accessories</Link>
+                <a :href="routes.home + '#game-night'">Game night kits</a>
+                <a href="#top">Back to top <StoreIcon name="up" /></a>
+            </nav>
         </div>
-        <div class="footer-bottom page-width"><p>A personal demo shop. Products and imagery are fictional; prices are illustrative. No real purchases.</p><span>Made for game night.</span></div>
     </footer>
 </template>

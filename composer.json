@@ -44,6 +44,7 @@
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php -r \"str_contains(file_get_contents('.env'), 'APP_KEY=base64:') || passthru('php artisan key:generate --no-interaction');\"",
             "@php artisan migrate --no-interaction",
+            "@php artisan db:seed --no-interaction",
             "npm ci",
             "npm run build"
         ],

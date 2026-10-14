@@ -1,0 +1,9 @@
+Use case: product-mockup
+Asset type: square ecommerce product photograph for a fictional tabletop accessory catalogue
+Style reference: attached reference image is only a guide to the existing premium product-photography world: pale warm stone tabletop, restrained natural material tones, realistic scale, detailed textures, soft window daylight from upper left and gentle grounding shadow.
+Scene/backdrop: neutral pale cream stone with subtle mineral texture, consistent with the reference. No horizon or props.
+Style/medium: photorealistic premium catalogue photography, crisp tactile detail with natural highlights.
+Composition/framing: square 1:1 photograph, elevated three-quarter view, entire object comfortably inside the frame with at least 12% margin on every side. Product group uses about 65-75% of square, well centered, realistic small tabletop object scale.
+Constraints: no UI, no captions, no labels, no packaging text, no logos, no watermarks, no hands, no unrelated objects. Do not reproduce the subject in a style-only reference.
+
+Primary request: an alternate closer angled detail view of the same walnut dice tray, preserving the reference's square shape, rich walnut wood walls with softly rounded corners and charcoal felt liner. Place three small ivory pearlescent resin dice with engraved gold numbers inside it, matching second reference's dice material. Focus on front walnut grain edge and textured felt, but entire tray silhouette and all edges remain comfortably visible. Slightly lower camera angle than reference with a new composition. Preserve walnut construction and grey charcoal felt exactly, no changed shape or leather.

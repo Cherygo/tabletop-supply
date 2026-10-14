@@ -1,0 +1,65 @@
+<?php
+
+namespace App\Support;
+
+use App\Models\Product;
+use App\Models\ProductImage;
+use App\Models\ProductVariant;
+
+class ProductData
+{
+    public static function image(ProductImage $image): array
+    {
+        return [
+            'src' => '/images/'.$image->path,
+            'srcset' => '/images/'.$image->small_path.' 480w, /images/'.$image->path.' 960w',
+            'alt' => $image->alt,
+            'width' => 960,
+            'height' => 960,
+        ];
+    }
+
+    public static function card(Product $product): array
+    {
+        return [
+            'id' => $product->id,
+            'name' => $product->name,
+            'slug' => $product->slug,
+            'url' => route('products.show', $product, absolute: false),
+            'category' => $product->category->name,
+            'category_slug' => $product->category->slug,
+            'price_minor' => $product->price_minor,
+            'in_stock' => $product->in_stock,
+            'variant_count' => $product->variant_count,
+            'image' => $product->images->isNotEmpty() ? self::image($product->images->first()) : null,
+        ];
+    }
+
+    public static function variant(ProductVariant $variant): array
+    {
+        return [
+            'id' => $variant->id,
+            'sku' => $variant->sku,
+            'name' => $variant->name,
+            'options' => $variant->options,
+            'price_minor' => $variant->price_minor,
+            'stock_quantity' => $variant->stock_quantity,
+        ];
+    }
+
+    public static function detail(Product $product): array
+    {
+        return [
+            'id' => $product->id,
+            'name' => $product->name,
+            'slug' => $product->slug,
+            'url' => route('products.show', $product, absolute: false),
+            'category' => $product->category->name,
+            'category_slug' => $product->category->slug,
+            'description' => $product->description,
+            'specifications' => $product->specifications,
+            'variants' => $product->variants->map(fn (ProductVariant $variant) => self::variant($variant))->values(),
+            'images' => $product->images->map(fn (ProductImage $image) => self::image($image))->values(),
+        ];
+    }
+}

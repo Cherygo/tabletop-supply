@@ -1,0 +1,14 @@
+{
+  "origin": "native image_gen.imagegen",
+  "source": "/home/cherygo/.codex/generated_images/01a13af2-fea4-7001-a0ce-43cedf3d5b17/exec-cf9d6a60-8435-4155-b55f-bfb56df1cad7.png",
+  "synthetic": true,
+  "width": 1254,
+  "height": 1254,
+  "sha256": "0ca1e955de2d6d8b1dc2cc748b61c1b276153fde46d11f17e82da62678c7ee3b",
+  "prompt_file": ".impeccable/assets/catalogue/ember-dice.prompt.txt",
+  "reference_images": [
+    ".impeccable/assets/homepage/aether-dice.png"
+  ],
+  "generated_at": "2026-10-14",
+  "purpose": "fictional Studio Supply demo catalogue photography"
+}

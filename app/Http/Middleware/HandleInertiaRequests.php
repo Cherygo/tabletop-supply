@@ -38,6 +38,10 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'appName' => config('app.name'),
+            'storeRoutes' => [
+                'home' => route('home', absolute: false),
+                'catalogue' => route('catalogue.index', absolute: false),
+            ],
         ];
     }
 }

@@ -21,9 +21,11 @@ until the later AWS milestone.
 ## Operating Context
 
 The storefront uses Laravel 13, Vue 3, Inertia 3, PostgreSQL 16, Vite, and Tailwind.
-The application now has a responsive Studio Supply homepage with four fictional
-display fixtures, local search/product previews, and kit contents. A database
-catalogue, authentication, inventory, cart, and checkout remain future work.
+The application has a responsive Studio Supply homepage, a PostgreSQL catalogue
+with five categories, 12 products and 23 variants, and dedicated product pages.
+Search, URL filters/sort, pagination, galleries, variant selection, EUR prices,
+and demo stock are implemented. Authentication, cart, checkout, and inventory
+transactions remain future work. The next milestone is accounts and carts.
 
 ## Capabilities and Constraints
 
@@ -47,7 +49,10 @@ and exact production tokens/fonts can be finalized during implementation.
 The user approved proceeding with a combination of the original Studio Supply
 and its photography-led composition (options 1 and 2 in the refinement gallery).
 Preserve the homepage's hero → selected products → featured banner rhythm. The
-second banner can highlight a kit, product, or collection; it does not imply an
+user requested removing decorative taglines, the footer disclaimer paragraph,
+and the promotional banner price. Keep the short top demo notice. Products open
+on their own pages rather than inline previews. The second banner can highlight
+a kit, product, or collection; it does not imply an
 unapproved discount. Begin with the kit feature. The implementation sequence is
 recorded in `docs/IMPLEMENTATION_PLAN.md`.
 

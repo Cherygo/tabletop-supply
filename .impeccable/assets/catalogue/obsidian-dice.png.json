@@ -1,0 +1,14 @@
+{
+  "origin": "native image_gen.imagegen",
+  "source": "/home/cherygo/.codex/generated_images/01a13af2-fea4-7001-a0ce-43cedf3d5b17/exec-54b38e3c-3fd3-4a33-a297-d800b7caec31.png",
+  "synthetic": true,
+  "width": 1254,
+  "height": 1254,
+  "sha256": "08dd95af690dc1ecc12d6bc66a7ed299aed78616d59d8b3f37a6086740259fa7",
+  "prompt_file": ".impeccable/assets/catalogue/obsidian-dice.prompt.txt",
+  "reference_images": [
+    ".impeccable/assets/homepage/aether-dice.png"
+  ],
+  "generated_at": "2026-10-14",
+  "purpose": "fictional Studio Supply demo catalogue photography"
+}

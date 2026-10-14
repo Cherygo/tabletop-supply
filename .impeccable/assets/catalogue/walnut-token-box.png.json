@@ -1,0 +1,14 @@
+{
+  "origin": "native image_gen.imagegen",
+  "source": "/home/cherygo/.codex/generated_images/01a13af2-fea4-7001-a0ce-43cedf3d5b17/exec-da690886-09f5-4bd6-a453-3906d58c07ac.png",
+  "synthetic": true,
+  "width": 1254,
+  "height": 1254,
+  "sha256": "38d923700b3a0603ee76e2fffed05c895c463182d9c7aacc46782b5d58a564d3",
+  "prompt_file": ".impeccable/assets/catalogue/walnut-token-box.prompt.txt",
+  "reference_images": [
+    ".impeccable/assets/homepage/walnut-tray.png"
+  ],
+  "generated_at": "2026-10-14",
+  "purpose": "fictional Studio Supply demo catalogue photography"
+}

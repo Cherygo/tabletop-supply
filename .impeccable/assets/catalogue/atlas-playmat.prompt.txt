@@ -1,0 +1,9 @@
+Use case: product-mockup
+Asset type: square ecommerce product photograph for a fictional tabletop accessory catalogue
+Style reference: attached reference image is only a guide to the existing premium product-photography world: pale warm stone tabletop, restrained natural material tones, realistic scale, detailed textures, soft window daylight from upper left and gentle grounding shadow.
+Scene/backdrop: neutral pale cream stone with subtle mineral texture, consistent with the reference. No horizon or props.
+Style/medium: photorealistic premium catalogue photography, crisp tactile detail with natural highlights.
+Composition/framing: square 1:1 photograph, elevated three-quarter view, entire object comfortably inside the frame with at least 12% margin on every side. Product group uses about 65-75% of square, well centered, realistic small tabletop object scale.
+Constraints: no UI, no captions, no labels, no packaging text, no logos, no watermarks, no hands, no unrelated objects. Do not reproduce the subject in a style-only reference.
+
+Primary request: a single charcoal/navy fabric rubber-backed rectangular tabletop playmat, one short end partially rolled to show its flexibility. Restrained sparse gold stars and fine constellation connecting-line pattern across deep navy surface, small geometric stars rather than symbols. Black stitched edge. Entire rectangular mat and rolled end visible. Reference is style and physical mat construction only: replace mountain/moon illustration completely with sparse constellation pattern. No words or large lettering.

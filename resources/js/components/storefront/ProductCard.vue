@@ -1,23 +1,24 @@
 <script setup>
+import { Link } from '@inertiajs/vue3';
 import StoreIcon from './StoreIcon.vue';
 import StoreImage from './StoreImage.vue';
-import { formatPrice } from '../../data/storefront';
+import { formatPrice } from '../../utils/money';
 
 defineProps({
     product: { type: Object, required: true },
-    selected: { type: Boolean, default: false },
+    eager: { type: Boolean, default: false },
 });
-const emit = defineEmits(['preview']);
 </script>
 
 <template>
     <article class="product-card">
-        <button type="button" class="product-link" :aria-label="'Preview ' + product.name + ', ' + formatPrice(product.priceMinor)" :aria-expanded="selected" aria-controls="product-preview" @click="emit('preview', product, $event.currentTarget)">
-            <StoreImage :name="product.id" :alt="product.imageAlt" loading="eager" />
+        <Link :href="product.url" class="product-link" :aria-label="'View ' + product.name + ', ' + (product.variant_count > 1 ? 'from ' : '') + formatPrice(product.price_minor) + (product.in_stock ? '' : ', out of stock')">
+            <StoreImage :image="product.image" :alt="product.name" :loading="eager ? 'eager' : 'lazy'" />
             <span class="product-meta">
-                <span><span class="product-name">{{ product.name }}</span><span class="product-price">{{ formatPrice(product.priceMinor) }}</span></span>
+                <span><span class="product-name">{{ product.name }}</span><span class="product-price"><span v-if="product.variant_count > 1">From </span>{{ formatPrice(product.price_minor) }}</span></span>
                 <span class="product-arrow"><StoreIcon /></span>
             </span>
-        </button>
+            <span v-if="!product.in_stock" class="product-availability">Out of stock</span>
+        </Link>
     </article>
 </template>

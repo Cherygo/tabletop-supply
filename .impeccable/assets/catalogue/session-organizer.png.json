@@ -1,0 +1,15 @@
+{
+  "origin": "native image_gen.imagegen",
+  "source": "/home/cherygo/.codex/generated_images/01a13af2-fea4-7001-a0ce-43cedf3d5b17/exec-7a81b568-67b3-4f3d-87c8-20094a515449.png",
+  "synthetic": true,
+  "width": 1254,
+  "height": 1254,
+  "sha256": "a433ba96712bde3934839c5f30bf089b1d1ce63d1ccbc5ad6656ca00796f89f9",
+  "prompt_file": ".impeccable/assets/catalogue/session-organizer.prompt.txt",
+  "reference_images": [
+    ".impeccable/assets/homepage/walnut-tray.png",
+    ".impeccable/assets/homepage/aether-dice.png"
+  ],
+  "generated_at": "2026-10-14",
+  "purpose": "fictional Studio Supply demo catalogue photography"
+}

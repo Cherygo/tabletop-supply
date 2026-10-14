@@ -9,13 +9,16 @@ features. `PROJECT_PLAN.md` remains the detailed product and business-rule plan;
 - Laravel, PostgreSQL, Vue/Inertia, Vite, and Tailwind are installed.
 - The private GitHub repository and CI workflow exist. CI checks formatting,
   PostgreSQL migrations, backend tests, and the frontend build. Deployment is not
-  configured. The scaffold tests do not yet cover ecommerce behavior.
+  configured. Catalogue and product tests cover stage 2; transactional ecommerce
+  rules are future work.
 - Local PostgreSQL can run through Compose or the native helper. PHP, Vite, and
   the queue worker currently run on the host; there is no release container yet.
 - The Studio Supply homepage and shared Vue components are implemented (stage 1),
   combining the original and photography-led references: hero, selected products,
-  then a featured banner. Four display fixtures support local search and previews.
-  Database catalogue, authentication, cart, and checkout remain future work.
+  then a featured banner. Stage 2 adds five categories, 12 products, 23 variants,
+  and 14 image records in PostgreSQL, URL search/filter/sort and pagination,
+  and dedicated product pages with galleries/specifications/availability.
+  Authentication, cart, and checkout remain future work.
 
 The visual references are `public/designs/05-studio-supply.png` and
 `public/designs/studio-object-led.png`. Preserve their light neutral surfaces,
@@ -26,7 +29,7 @@ does not imply a discount, sale price, scarcity, or other invented claim.
 
 ## Local application development
 
-### 1. Build the storefront foundation and homepage
+### 1. Complete: build the storefront foundation and homepage
 
 Replace the Laravel welcome page with a responsive Vue/Inertia storefront.
 Establish the shared header/footer, spacing, type, colors, buttons, product cards,
@@ -42,14 +45,13 @@ corresponding feature arrives; do not present a nonworking checkout as functiona
 **Complete when:** the homepage matches the chosen direction at desktop/mobile
 sizes, uses accessible controls, and builds successfully.
 
-### 2. Build the catalogue with 12 products
+### 2. Complete: build the catalogue with 12 products
 
 Create categories, products, variants, and product-image records using migrations,
 factories, and seeders. Enforce unique SKUs, store prices as integer minor units,
 and keep variant stock separate from the marketing product. Use optimized images
-and fictional descriptions/specifications. EUR is the proposed demo currency
-from the mockups; currency, region, and fixed shipping must be recorded before
-checkout implementation.
+and fictional descriptions/specifications. EUR is the chosen demo currency.
+Delivery region and fixed shipping must be recorded before checkout implementation.
 
 Build the catalogue and product pages: pagination, URL-based search/filter/sort,
 image galleries, specifications, variant selection, quantities, and availability.
@@ -222,8 +224,8 @@ CI runs on pushes throughout; CD starts only at milestone 12. Recheck current
 package compatibility and AWS details at implementation time. Completion gates
 determine readiness; this plan makes no calendar or cost guarantees.
 
-The next implementation target is milestone 2: the PostgreSQL catalogue and 12
-fictional products, replacing the homepage's temporary display fixtures.
+The next implementation target is milestone 3: accounts and persistent carts.
+The stage-2 catalogue is read-only; quantity selection does not create cart lines.
 
 ## Verified deployment references
 

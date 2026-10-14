@@ -1,14 +1,14 @@
 # Homepage — Studio Supply
 Target: resources/js/pages/Welcome.vue
-Mode: persuade. Scope: stage 1, responsive homepage and shared storefront only.
+Mode: persuade. Scope: stage 2 homepage cleanup and catalogue integration.
 Authority: the user selected a combination of original Studio Supply and Object-led;
 the two screenshots are visual references for this hybrid, not a single identical
 viewport to duplicate. Use their hero → product shelf → featured banner sequence.
-Do not add authentication, stock, purchasing, or persisted catalogue behavior.
+Read featured products from the stage-2 catalogue; authentication and purchasing are later milestones.
 
 ## Direction contract
 THESIS: A contemporary design shop for the table. Physical objects carry the
-identity; useful navigation leads immediately to four clearly labelled previews.
+identity; useful navigation leads immediately to four featured catalogue products.
 OWN-WORLD: Light mineral surfaces, charcoal architectural sans, walnut and ivory
 objects, one clay-red action color, rectangular photography, generous quiet space.
 STORY: Understand the accessories, inspect an object, discover a game-night kit.
@@ -22,9 +22,10 @@ preserving their hierarchy and material identity.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
 ## Behavior and boundaries
-Working same-page navigation, accessible mobile menu, inline product previews,
-and expandable kit contents. Prices are illustrative display amounts; no client
-checkout totals or cart. All four products and imagery are fictional. The featured
-banner promotes the existing three-item €94 demo kit without implying a discount.
-Honor reduced motion and visible keyboard focus; no journal, fake account/cart
-links, invented shipping promises, ratings, stock claims, or form submissions.
+Real catalogue navigation, accessible mobile menu and server-backed search,
+dedicated product links, and expandable kit contents. EUR prices and availability
+come from PostgreSQL. The banner has no price or decorative tagline; its expanded
+contents link to three individual products. No cart, checkout totals, discount,
+shipping promises, or account controls in this milestone. Preserve the short top
+demo notice; remove the requested footer disclaimer and decorative copy. Honor
+reduced motion and visible keyboard focus.

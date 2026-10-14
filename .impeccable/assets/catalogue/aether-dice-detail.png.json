@@ -1,0 +1,14 @@
+{
+  "origin": "native image_gen.imagegen",
+  "source": "/home/cherygo/.codex/generated_images/01a13af2-fea4-7001-a0ce-43cedf3d5b17/exec-c695fa47-894c-4846-8a2e-ded46ca150a8.png",
+  "synthetic": true,
+  "width": 1254,
+  "height": 1254,
+  "sha256": "a004a4bca6f4261b4936e201f061b9997870df280c652573742aaefa746cb13c",
+  "prompt_file": ".impeccable/assets/catalogue/aether-dice-detail.prompt.txt",
+  "reference_images": [
+    ".impeccable/assets/homepage/aether-dice.png"
+  ],
+  "generated_at": "2026-10-14",
+  "purpose": "fictional Studio Supply demo catalogue photography"
+}

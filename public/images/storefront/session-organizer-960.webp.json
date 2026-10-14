@@ -1,0 +1,23 @@
+{
+  "origin": "native image_gen.imagegen",
+  "source": "/home/cherygo/.codex/generated_images/01a13af2-fea4-7001-a0ce-43cedf3d5b17/exec-7a81b568-67b3-4f3d-87c8-20094a515449.png",
+  "synthetic": true,
+  "width": 1254,
+  "height": 1254,
+  "sha256": "a433ba96712bde3934839c5f30bf089b1d1ce63d1ccbc5ad6656ca00796f89f9",
+  "prompt_file": ".impeccable/assets/catalogue/session-organizer.prompt.txt",
+  "reference_images": [
+    ".impeccable/assets/homepage/walnut-tray.png",
+    ".impeccable/assets/homepage/aether-dice.png"
+  ],
+  "generated_at": "2026-10-14",
+  "purpose": "fictional Studio Supply demo catalogue photography",
+  "prompt": "Use case: product-mockup\nAsset type: square ecommerce product photograph for a fictional tabletop accessory catalogue\nStyle reference: attached reference image is only a guide to the existing premium product-photography world: pale warm stone tabletop, restrained natural material tones, realistic scale, detailed textures, soft window daylight from upper left and gentle grounding shadow.\nScene/backdrop: neutral pale cream stone with subtle mineral texture, consistent with the reference. No horizon or props.\nStyle/medium: photorealistic premium catalogue photography, crisp tactile detail with natural highlights.\nComposition/framing: square 1:1 photograph, elevated three-quarter view, entire object comfortably inside the frame with at least 12% margin on every side. Product group uses about 65-75% of square, well centered, realistic small tabletop object scale.\nConstraints: no UI, no captions, no labels, no packaging text, no logos, no watermarks, no hands, no unrelated objects. Do not reproduce the subject in a style-only reference.\n\nPrimary request: a single compact walnut tabletop session organizer with exactly three open rectangular compartments side by side: first holds a small tidy stack of blank ivory playing cards, middle holds three small ivory pearlescent resin dice with gold numbers matching the dice reference, last holds a few plain circular brass tabletop counters. Rich natural walnut grain, low walls, clear practical divisions. Entire organizer visible with ample margin. First reference guides wood and backdrop; second reference guides the ivory/gold dice material only. No text on cards, no logo.",
+  "sourceAsset": ".impeccable/assets/catalogue/session-organizer.png",
+  "transform": {
+    "tool": "sharp-cli@6.1.0",
+    "format": "webp",
+    "width": 960,
+    "quality": 82
+  }
+}

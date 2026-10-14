@@ -46,14 +46,14 @@ add SSR or use Blade for public product pages. SSR adds a supervised runtime and
 deployment checks. [Inertia SSR](https://inertiajs.com/docs/v3/advanced/server-side-rendering).
 
 The user selected Vue/Inertia. Vue 3, Inertia 3, and their Vite plugins are now
-installed; the homepage renders a Vue welcome component through Laravel's Inertia
-middleware and Blade document shell. SSR is disabled. Authentication is the next
-feature foundation, followed by the catalogue. This is adapter integration into
+installed; homepage, catalogue, and product pages render through Laravel's
+Inertia middleware and Blade document shell. SSR is disabled. Accounts and
+persistent carts are next. This is adapter integration into
 the existing scaffold, not the complete official authentication starter kit.
 
 Update, 14 October 2026: the user selected the Studio Supply visual direction.
-Implementation now starts with the responsive homepage/shared storefront, followed
-by the catalogue and authentication. `docs/IMPLEMENTATION_PLAN.md` records the
+Stages 1 and 2 now implement the responsive homepage/shared storefront and a
+PostgreSQL catalogue with dedicated product pages. Accounts and carts follow. `docs/IMPLEMENTATION_PLAN.md` records the
 current delivery sequence; the original research below remains architecture context.
 
 ## Laravel integrates well with AWS

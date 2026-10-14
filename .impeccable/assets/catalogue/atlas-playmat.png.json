@@ -1,0 +1,14 @@
+{
+  "origin": "native image_gen.imagegen",
+  "source": "/home/cherygo/.codex/generated_images/01a13af2-fea4-7001-a0ce-43cedf3d5b17/exec-fd21f087-c67d-44dd-aa8e-96c4302b106c.png",
+  "synthetic": true,
+  "width": 1254,
+  "height": 1254,
+  "sha256": "bb0e40f74adc3d7f2d635e55dfc0d028e04c7dc1e72ef1dbf054aa2325f1eb92",
+  "prompt_file": ".impeccable/assets/catalogue/atlas-playmat.prompt.txt",
+  "reference_images": [
+    ".impeccable/assets/homepage/lunar-playmat.png"
+  ],
+  "generated_at": "2026-10-14",
+  "purpose": "fictional Studio Supply demo catalogue photography"
+}

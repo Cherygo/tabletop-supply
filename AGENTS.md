@@ -20,9 +20,12 @@ the actual setup. The plan describes future work, not implemented features.
 - Vue 3 and Inertia 3 are installed for the storefront. The homepage renders
   `resources/js/pages/Welcome.vue`, implementing the responsive Studio Supply
   homepage with reusable components in `resources/js/components/storefront`.
-  `resources/views/app.blade.php` is the Inertia document shell. Authentication
-  and transactional store features are not implemented yet. Four temporary
-  display fixtures support local product/search/kit previews. SSR is disabled.
+  `resources/views/app.blade.php` is the Inertia document shell. `/accessories`
+  is the database-backed catalogue and `/products/{slug}` is a
+  dedicated product page. Five categories, 12 fictional products, 23 SKU variants,
+  and 14 product images are seeded in PostgreSQL; prices use EUR minor units.
+  URL-based search/filter/sort, pagination, galleries, stock, and variant selection
+  are implemented. Authentication, carts, and checkout are not. SSR is disabled.
 - Five unapproved desktop image mockups live in `.impeccable/mocks/decision/`,
   with a local comparison gallery in `public/designs/index.html`. These are
   exploration artifacts, not implemented storefronts. Read `PRODUCT.md` for the
@@ -32,7 +35,8 @@ the actual setup. The plan describes future work, not implemented features.
   photography-led compositions (options 1 and 2): hero, selected products, then a
   featured banner. Preserve that implemented direction using `DESIGN.md`; source
   and shipping image provenance is documented in `docs/ASSETS.md`. Follow
-  `docs/IMPLEMENTATION_PLAN.md` for delivery order; catalogue data is next.
+  `docs/IMPLEMENTATION_PLAN.md` for delivery order; accounts and persistent carts
+  are next.
 - Filament administration is planned and not installed. Verify Laravel/PHP
   compatibility before choosing its version.
 - One application and one PostgreSQL database. Start with database-backed
@@ -107,6 +111,7 @@ composer install
 npm ci
 docker compose up -d postgres              # requires Compose v2 and a daemon
 php artisan migrate --no-interaction
+php artisan db:seed --no-interaction        # local fictional catalogue
 composer run dev                          # web server, queue, logs, and Vite
 composer test
 vendor/bin/pint
@@ -126,8 +131,10 @@ read PHPUnit's overrides: specify the test database explicitly outside PHPUnit.
 Add tests for changed business behavior, especially stock races, retry safety,
 price snapshots, cancellation, ownership, coupons, and all-or-nothing kits. Use
 factories and Laravel fakes for external services. Run the affected tests, Pint,
-and asset build as appropriate; report checks that could not run. The scaffold's
-example tests are smoke tests, not proof that store features exist.
+and asset build as appropriate; report checks that could not run. The example
+tests are smoke tests. Catalogue tests cover publication, search,
+filters, pagination, variant ownership/selection, seed repeatability, JSONB,
+and database constraints; checkout/concurrency rules remain future work.
 
 ## DevOps and AWS direction
 

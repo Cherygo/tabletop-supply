@@ -1,7 +1,7 @@
 # Storefront asset provenance
 
-The stage-1 homepage uses six independently generated photographs of fictional
-tabletop accessories. None is a crop of a website mockup. All imagery and prices
+The homepage and stage-2 catalogue use sixteen independently generated photographs
+of fictional tabletop accessories. None is a crop of a website mockup. All imagery and prices
 are clearly identified as demo material on the page.
 
 | Asset | Subject | Source dimensions | Shipping widths |
@@ -12,15 +12,26 @@ are clearly identified as demo material on the page.
 | walnut-tray | Walnut frame with charcoal felt | 1254 × 1254 | 480, 960 |
 | lunar-playmat | Slate moon/mountain/lake illustration | 1254 × 1254 | 480, 960 |
 | slate-deck-box | Blue textured box with crescent detail | 1254 × 1254 | 480, 960 |
+| ember-dice | Amber resin dice with dark numerals | 1254 × 1254 | 480, 960 |
+| obsidian-dice | Charcoal dice with gold numerals | 1254 × 1254 | 480, 960 |
+| fold-flat-tray | Suede tray with brass snap corners | 1254 × 1254 | 480, 960 |
+| atlas-playmat | Navy mat with gold constellations | 1254 × 1254 | 480, 960 |
+| clear-sleeves | Transparent card sleeves | 1254 × 1254 | 480, 960 |
+| walnut-token-box | Walnut box with divided compartments | 1254 × 1254 | 480, 960 |
+| brass-tokens | Brass engraved counters | 1254 × 1254 | 480, 960 |
+| session-organizer | Divided walnut tabletop organizer | 1254 × 1254 | 480, 960 |
+| aether-dice-detail | Alternate close view of ivory dice | 1254 × 1254 | 480, 960 |
+| walnut-tray-detail | Alternate close view of felt-lined tray | 1254 × 1254 | 480, 960 |
 
 Generated with the native image-generation tool on 14 October 2026 (local time).
 The exact prompts, native source paths, dimensions, hashes, and generator metadata
-are retained in `.impeccable/assets/homepage/`. Each source PNG also embeds its
+are retained in `.impeccable/assets/homepage/` (six original assets) and
+`.impeccable/assets/catalogue/` (ten stage-2 assets). Each source PNG also embeds its
 prompt. The two selected design comps supplied visual references only.
 
 `public/images/storefront/` contains WebP derivatives at quality 82. Each file
 has a provenance JSON sidecar carrying the original prompt and conversion details.
-All twelve derivatives total approximately 776 KiB on disk. The browser selects
+All 32 derivatives total approximately 2.0 MiB on disk. The browser selects
 their sizes through `srcset`; the hero is prioritized and the kit image is lazy
 loaded. Each image has a defined aspect and an accessible failure fallback.
 
@@ -35,8 +46,8 @@ application dependency. It encodes/downsizes source images without changing thei
 content and writes the JSON sidecars. Native generation originals remain intact.
 
 Synthetic limitations: dice face numerals are not physically reliable, and the
-kit photo shows six loose dice rather than every piece described in the display
-fixture. These images are illustrative, not factual product documentation.
+kit photo shows six loose dice rather than every piece described in the product
+set; the brass-token photo is illustrative rather than an exact pack count. These images are illustrative, not factual product documentation.
 
 ## Typography
 

@@ -11,12 +11,14 @@ Laravel 13, Vue 3/Inertia 3, PostgreSQL 16 configuration, database-backed
 sessions/cache/queues, Vite/Tailwind, lockfiles, local database helpers, and a GitHub Actions
 workflow for formatting, PostgreSQL migrations, tests, and asset builds.
 
-The homepage now implements the Studio Supply design in Vue/Inertia: a photographic
-hero, four preview products, a featured kit banner, and a shared header/footer.
-Navigation, mobile menu, preview-product search, inline product details, and kit
-contents work locally. Product data is temporary display fixtures, not a database
-catalogue. Accounts, inventory, cart, checkout, administration, and AWS deployment
-remain future milestones. SSR is disabled; Alpine and Filament are not installed.
+The Studio Supply homepage reads its featured products from PostgreSQL. Browse
+`/accessories` with search, category and starting-price filters, sorting, and
+pagination. `/products/{slug}` provides galleries, specifications, variant prices,
+stock, and quantity selection. The local seed contains five categories, 12 fictional
+products, 23 variants, and 14 image records, with prices stored as EUR cents.
+Accounts, carts, checkout, administration, and AWS deployment remain future
+milestones. Quantity selection does not yet add anything to a cart. SSR is disabled;
+Alpine and Filament are not installed.
 
 - [Agent instructions](AGENTS.md)
 - [Detailed product and DevOps plan](PROJECT_PLAN.md)
@@ -62,6 +64,7 @@ php artisan key:generate --no-interaction
 npm ci
 docker compose up -d postgres
 php artisan migrate --no-interaction
+php artisan db:seed --no-interaction
 npm run build
 composer run dev
 ```
@@ -82,8 +85,18 @@ If the volume predates that script, create the test database explicitly:
 docker compose exec postgres sh -c 'createdb -U "$POSTGRES_USER" -O "$POSTGRES_USER" tabletop_supply_test'
 ```
 
-`composer run setup` repeats installation, migrations, and the asset build after
-the database is running. It preserves an existing application key.
+`composer run setup` repeats installation, migrations, demo seeding, and the asset
+build after the database is running. It preserves an existing application key.
+Seeding is repeatable by category/product
+slug and variant SKU, so it does not duplicate records. It resets the fictional
+catalogue's prices, options, and stock: use it for local/demo setup, not as a
+production inventory import. It creates no customer or administrator accounts.
+
+Catalogue price ranges and sorting use each product's lowest active variant price,
+including out-of-stock variants. Draft products and products without active SKUs
+are hidden. Search matches product name, description, category, or active SKU;
+`%` and `_` are treated as literal characters. Variant selection has an addressable
+`?variant=<id>` URL; an unknown, inactive, or foreign variant returns 404.
 
 ## Without Docker
 
@@ -94,6 +107,7 @@ the system's default cluster:
 ```sh
 ./scripts/local-postgres.sh start
 php artisan migrate --no-interaction
+php artisan db:seed --no-interaction
 composer run dev
 ```
 
@@ -137,8 +151,8 @@ npm run build
 
 PHPUnit forces PostgreSQL and `tabletop_supply_test`, and clears `DB_URL`. Host,
 port, username, and password come from `.env` or the process environment. Never
-point this test database at shared or production data. Future database tests
-will run migrations/transactions through Laravel's database-testing traits.
+point this test database at shared or production data. Database feature tests use
+Laravel's `RefreshDatabase` trait on that isolated database, including PostgreSQL constraints and JSONB round trips.
 
 Verify migrations on the dedicated test database outside PHPUnit with:
 
@@ -147,9 +161,11 @@ DB_DATABASE=tabletop_supply_test DB_URL= php artisan migrate --env=testing --no-
 ```
 
 CI sets up PostgreSQL before backend testing and builds Vue assets in a separate
-job. Feature tests verify both the initial Inertia page and client page responses;
-domain coverage arrives with features. The workflow is added locally
-and requires a GitHub repository to run.
+job. Tests cover catalogue filtering/search/sorting/pagination, publication,
+product pages and variant selection, seed repeatability, JSONB, foreign keys,
+unique SKUs, and nonnegative stock/prices. Checkout and concurrent inventory
+behavior will be tested when those features are implemented. The connected
+private repository runs this workflow on pushes and pull requests.
 
 `/up` checks Laravel boots, not database/storage/queue readiness. Add a separate
 readiness check when building deployment automation.

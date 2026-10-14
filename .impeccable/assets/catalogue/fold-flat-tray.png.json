@@ -1,0 +1,14 @@
+{
+  "origin": "native image_gen.imagegen",
+  "source": "/home/cherygo/.codex/generated_images/01a13af2-fea4-7001-a0ce-43cedf3d5b17/exec-c3f33fd8-a3ee-473a-b2da-d83195457f1e.png",
+  "synthetic": true,
+  "width": 1254,
+  "height": 1254,
+  "sha256": "eada3da4be132c8617e9ffc2d0cbf222a2bfb484be9cca05f7127fb3e7584a7f",
+  "prompt_file": ".impeccable/assets/catalogue/fold-flat-tray.prompt.txt",
+  "reference_images": [
+    ".impeccable/assets/homepage/walnut-tray.png"
+  ],
+  "generated_at": "2026-10-14",
+  "purpose": "fictional Studio Supply demo catalogue photography"
+}
