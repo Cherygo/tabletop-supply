@@ -11,7 +11,7 @@ Mode: persuade. Scope: stage 2 homepage cleanup and catalogue integration.
 Authority: the user selected a combination of original Studio Supply and Object-led;
 the two screenshots are visual references for this hybrid, not a single identical
 viewport to duplicate. Use their hero → product shelf → featured banner sequence.
-Read featured products from the stage-2 catalogue; authentication and purchasing are later milestones.
+Read featured products from the stage-2 catalogue; stage 3 adds account/cart navigation, while checkout is a later milestone.
 
 ## Direction contract
 THESIS: A contemporary design shop for the table. Physical objects carry the
@@ -32,7 +32,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 Real catalogue navigation, accessible mobile menu and server-backed search,
 dedicated product links, and expandable kit contents. EUR prices and availability
 come from PostgreSQL. The banner has no price or decorative tagline; its expanded
-contents link to three individual products. No cart, checkout totals, discount,
-shipping promises, or account controls in this milestone. Preserve the short top
+contents link to three individual products with plain text actions. Product cards
+use name underline cues rather than circular arrows. Header account/cart links
+are functional. No checkout totals, discount, shipping promises, or kit additions. Preserve the short top
 demo notice; remove the requested footer disclaimer and decorative copy. Honor
 reduced motion and visible keyboard focus.

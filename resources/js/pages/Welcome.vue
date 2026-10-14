@@ -44,7 +44,7 @@ async function toggleKit() {
             <ul class="kit-list"><li v-for="product in kitProducts" :key="product.id">
                 <StoreImage :image="product.image" :alt="product.name" sizes="100px" />
                 <div><h3>{{ product.name }}</h3><p>{{ formatPrice(product.price_minor) }}</p></div>
-                <Link :href="product.url" class="text-button">View product <StoreIcon /></Link>
+                <Link :href="product.url" class="text-button">View product</Link>
             </li></ul>
         </section>
     </StoreLayout>

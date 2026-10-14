@@ -5,6 +5,7 @@ import StoreLayout from '../components/storefront/StoreLayout.vue';
 import StoreImage from '../components/storefront/StoreImage.vue';
 import StoreIcon from '../components/storefront/StoreIcon.vue';
 import ProductCard from '../components/storefront/ProductCard.vue';
+import StoreButton from '../components/storefront/StoreButton.vue';
 import { formatPrice } from '../utils/money';
 
 const props = defineProps({
@@ -15,11 +16,12 @@ const props = defineProps({
 const page = usePage();
 const selection = useForm({ variant: props.selectedVariantId });
 const quantity = ref(1);
+const addition = useForm({ variant_id: props.selectedVariantId, quantity: 1 });
 const imageIndex = ref(0);
 const currentImage = computed(() => props.product.images[imageIndex.value] ?? null);
 const selectedVariant = computed(() => props.product.variants.find(variant => variant.id === props.selectedVariantId));
 const availability = computed(() => selectedVariant.value.stock_quantity > 0);
-watch(() => props.selectedVariantId, id => { selection.variant = id; quantity.value = 1; });
+watch(() => props.selectedVariantId, id => { selection.variant = id; quantity.value = 1; addition.clearErrors(); });
 watch(() => props.product.id, () => { imageIndex.value = 0; });
 
 function chooseVariant() {
@@ -27,8 +29,15 @@ function chooseVariant() {
     selection.get(props.product.url, { preserveScroll: true, preserveState: true, replace: true });
 }
 
+function addToCart() {
+    setQuantity(quantity.value);
+    addition.variant_id = props.selectedVariantId;
+    addition.quantity = quantity.value;
+    addition.post(page.props.storeRoutes.addToCart, { preserveScroll: true, onSuccess: () => { quantity.value = 1; } });
+}
+
 function setQuantity(value) {
-    quantity.value = Math.max(1, Math.min(selectedVariant.value.stock_quantity, Number.isFinite(Number(value)) ? Math.trunc(Number(value)) : 1));
+    quantity.value = Math.max(1, Math.min(Math.min(99, selectedVariant.value.stock_quantity), Number.isFinite(Number(value)) ? Math.trunc(Number(value)) : 1));
 }
 </script>
 
@@ -49,7 +58,7 @@ function setQuantity(value) {
                     <p class="detail-price" aria-live="polite">{{ formatPrice(selectedVariant.price_minor) }}</p>
                     <p class="product-description">{{ product.description }}</p>
                     <form class="variant-form" @submit.prevent="chooseVariant">
-                        <fieldset :disabled="selection.processing"><legend>Choose a variant</legend>
+                        <fieldset :disabled="selection.processing || addition.processing"><legend>Choose a variant</legend>
                             <label v-for="variant in product.variants" :key="variant.id" class="variant-option" :class="{ 'is-selected': selection.variant === variant.id }">
                                 <input v-model="selection.variant" type="radio" name="variant" :value="variant.id" @change="chooseVariant" />
                                 <span>{{ variant.name }}<span v-if="variant.stock_quantity === 0" class="variant-stock">Out of stock</span></span>
@@ -59,10 +68,12 @@ function setQuantity(value) {
                     </form>
                     <p class="availability" role="status">{{ selection.processing ? 'Updating selection…' : availability ? 'In stock · ' + selectedVariant.stock_quantity + ' available' : 'Out of stock' }}</p>
                     <div v-if="availability" class="quantity-field"><label for="product-quantity">Quantity</label><div class="quantity-control">
-                        <button type="button" aria-label="Decrease quantity" :disabled="quantity <= 1 || selection.processing" @click="setQuantity(quantity - 1)"><StoreIcon name="minus" /></button>
-                        <input id="product-quantity" v-model.number="quantity" type="number" min="1" :max="selectedVariant.stock_quantity" :disabled="selection.processing" @change="setQuantity(quantity)" />
-                        <button type="button" aria-label="Increase quantity" :disabled="quantity >= selectedVariant.stock_quantity || selection.processing" @click="setQuantity(quantity + 1)"><StoreIcon name="plus" /></button>
+                        <button type="button" aria-label="Decrease quantity" :disabled="quantity <= 1 || selection.processing || addition.processing" @click="setQuantity(quantity - 1)"><StoreIcon name="minus" /></button>
+                        <input id="product-quantity" v-model.number="quantity" type="number" min="1" :max="Math.min(99, selectedVariant.stock_quantity)" :disabled="selection.processing || addition.processing" @change="setQuantity(quantity)" />
+                        <button type="button" aria-label="Increase quantity" :disabled="quantity >= Math.min(99, selectedVariant.stock_quantity) || selection.processing || addition.processing" @click="setQuantity(quantity + 1)"><StoreIcon name="plus" /></button>
                     </div></div>
+                    <form v-if="availability" class="add-to-cart" @submit.prevent="addToCart"><StoreButton type="submit" :disabled="addition.processing || selection.processing">{{ addition.processing ? 'Adding…' : 'Add to cart' }}</StoreButton><Link :href="page.props.storeRoutes.cart" class="text-button">View cart</Link></form>
+                    <p v-if="addition.errors.quantity || addition.errors.variant_id" class="form-error" role="alert">{{ addition.errors.quantity || addition.errors.variant_id }}</p>
                     <p class="product-sku">SKU {{ selectedVariant.sku }}</p>
                     <section class="product-specifications" aria-labelledby="specifications-title"><h2 id="specifications-title">Specifications</h2><dl><div v-for="(value, label) in product.specifications" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div></dl><dl class="selected-options"><div v-for="(value, label) in selectedVariant.options" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div></dl></section>
                 </section>

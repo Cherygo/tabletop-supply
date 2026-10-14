@@ -57,7 +57,6 @@ typography:
     letterSpacing: ".16em"
 rounded:
   rectangle: "0px"
-  circle: "50%"
 spacing:
   compact: "8px"
   inline: "12px"
@@ -108,11 +107,22 @@ components:
     textColor: "{colors.store-ink}"
     rounded: "{rounded.rectangle}"
     padding: "0"
-  product-arrow:
-    backgroundColor: "{colors.store-accent}"
-    textColor: "{colors.action-text}"
-    rounded: "{rounded.circle}"
-    size: "36px"
+  account-field:
+    backgroundColor: "{colors.store-paper}"
+    textColor: "{colors.store-ink}"
+    rounded: "{rounded.rectangle}"
+    padding: "10px 12px"
+    height: "48px"
+  cart-row:
+    backgroundColor: "transparent"
+    textColor: "{colors.store-ink}"
+    rounded: "{rounded.rectangle}"
+    padding: "24px 0"
+  cart-summary:
+    backgroundColor: "{colors.store-surface}"
+    textColor: "{colors.store-ink}"
+    rounded: "{rounded.rectangle}"
+    padding: "24px"
 ---
 
 # Design System: Tabletop Supply — Studio Supply
@@ -139,8 +149,8 @@ The palette is warm and quiet, leaving the photographs' walnut, ivory, and slate
 
 ### Primary
 
-- **Clay red** (`store-accent`): primary buttons, product-link arrows, selected controls, text actions, keyboard focus, caret, and text selection.
-- **Deep clay** (`store-accent-hover`): the hover response for filled buttons and circular product-link arrows.
+- **Clay red** (`store-accent`): primary buttons, product-name hover/focus underlines, selected controls, text actions, keyboard focus, caret, and text selection.
+- **Deep clay** (`store-accent-hover`): the hover response for filled buttons.
 
 ### Neutral
 
@@ -191,6 +201,8 @@ Wide photographic features position copy in the photograph's open space on deskt
 
 Products open on dedicated pages. The homepage retains expandable kit contents as a list of individual product links; this list changes from a horizontal row to a vertical list at 1100px and below. Footer groups stack and wrap below the desktop navigation breakpoint. Text/image order and readable names are preserved across layouts.
 
+Account forms remain centered in a single readable column; cart and account pages use the shared container. Desktop cart rows pair a 120px square photograph with flexible information and a separate line total; the list sits beside a 300px summary with a 64px gap. The gap reduces to 32px at 1100px. At 1023px and below, the summary is 270px wide with a 24px gap, photographs become 88px, and line totals move beneath the information. At 760px and below, the summary follows the list, page headings reduce from 36px to 30px, form gaps tighten from 24px to 20px, and row names reduce from 18px to 16px. At 380px and below, row photographs become 72px, row gaps 14px, and quantity controls wrap with an 8px gap. These are observed account/cart adaptations within the incumbent world.
+
 ## Elevation & Depth
 
 The interface uses no box shadows. Light tonal differences, thin boundaries, and spacing establish UI separation. Perspective, sunlight, and texture inside the photographs supply the substantial depth. Product cards remain flat at rest and on hover.
@@ -201,9 +213,9 @@ The interface uses no box shadows. Light tonal differences, thin boundaries, and
 
 ## Shapes
 
-Controls, fields, photographs, and content panels have square corners. The deliberate exception is the circular product-link arrow. Thin neutral borders describe secondary controls and separation without enclosing every content block.
+Controls, fields, photographs, and content panels have square corners. Thin neutral borders describe secondary controls and separation without enclosing every content block.
 
-Interface icons are original inline SVG geometry with rounded stroke ends and joins (1.5 stroke width in a 24-unit viewBox). Default icons are 22px; product arrows use 18px icons, reducing to 15px on stacked layouts. Icon-only controls retain a minimum 44px target even when the glyph is smaller. The product arrow is decorative within the full clickable product card, rather than its own smaller hit target.
+Interface icons are original inline SVG geometry with rounded stroke ends and joins (1.5 stroke width in a 24-unit viewBox). Default icons are 22px. Icon-only controls retain a minimum 44px target even when the glyph is smaller. Product cards use the product name itself as the interaction cue, without an inspection icon.
 
 ## Components
 
@@ -227,11 +239,11 @@ Physical objects first, with labels directly underneath.
 - **Shadow Strategy:** none; follow the Object Depth Rule.
 - **Border:** no card enclosure.
 - **Internal Padding:** no outer card padding. Metadata begins below the image (14px on desktop; 12px on stacked layouts).
-- **States:** the entire product image/name/price/arrow region is one link to the dedicated product page. Its accessible name includes the product name, price, “from” for products with multiple variants, and out-of-stock status when applicable. Stock text is also visible below the metadata. Hover gently enlarges only the photo (`scale(1.035)`) over 500ms and deepens the circular arrow's clay fill. The arrow is decorative within the link.
+- **States:** the entire product image/name/price region is one link to the dedicated product page. Its accessible name includes the product name, price, “from” for products with multiple variants, and out-of-stock status when applicable. Stock text is also visible below the metadata. Hover gently enlarges only the photo (`scale(1.035)`) over 500ms. Hover and keyboard focus turn the product name clay and draw a clay underline (1px thick, 5px offset); focus also retains the shared outline around the full link. No replacement inspection icon is used.
 
 ### Inputs / Fields
 
-A plain, labelled search field and rectangular catalogue controls on the paper ground.
+Plain, labelled fields and rectangular controls on the paper ground.
 
 - **Style:** stone-line border (1px), square corners, horizontal inset (14px), and an inline search SVG. The input has vertical padding (14px), charcoal text, muted placeholder text, and a clay caret.
 - **Focus:** a focus-within clay outline (2px) with a 3px offset surrounds the whole field; the internal input does not draw a second ring.
@@ -252,11 +264,27 @@ Product information places the name, selected EUR price, and description before 
 
 Variants are native radio choices in bordered rows with a minimum height (56px). Each row displays its name and EUR price; out-of-stock choices remain selectable for inspection and carry explicit stock text. Selected rows use a clay border and mineral fill, with a clay radio accent. Selecting a variant updates the URL and obtains its price, SKU, options, and stock from the server. During the request, the fieldset disables and status text reads “Updating selection…”.
 
-Availability appears as readable status text with the available count or “Out of stock”. Quantity is a bordered group with labelled numeric input and 44px decrease/increase buttons. It appears only for an in-stock variant, clamps to one through the displayed stock count, and resets to one on variant changes. This is local selection only; carts and purchasing remain future work.
+Availability appears as readable status text with the available count or “Out of stock”. Quantity is a bordered group with labelled numeric input and 44px decrease/increase buttons. It appears only for an in-stock variant, clamps to one through the allowed quantity limit, and resets to one on variant changes. The upper limit is the smaller of 99 and current displayed stock. An in-stock selection exposes a primary “Add to cart” action and a text “View cart” link. While adding, the action reads “Adding…” and disables alongside variant and quantity controls. Quantity or variant failures appear in clay alert text below the action; successful additions reset quantity to one and announce confirmation in the shared status strip. Server validation determines the accepted quantity and current price; adding does not reserve stock.
 
 ### Navigation
 
-The live-text wordmark anchors a quiet inline navigation row with real catalogue and homepage-kit links. Links turn clay red on hover over 160ms. The responsive menu uses 48px-high link rows, stone dividers, and right-aligned SVG arrows. Search and menu controls expose their open state; Escape closes them, and search manages input/opener focus. Header search submits to the catalogue and is omitted on the catalogue page, where the filter form already supplies it. Breadcrumbs link back to all accessories and the product's category. The footer repeats small links and an SVG back-to-top action without a second visual navigation language. The short top demo notice is the retained disclosure; decorative taglines, the footer disclaimer paragraph, and the banner price have been removed.
+The live-text wordmark anchors a quiet inline navigation row with real catalogue and homepage-kit links. Links turn clay red on hover over 160ms. The responsive menu uses 48px-high link rows, stone dividers, and right-aligned SVG arrows. Search and menu controls expose their open state; Escape closes them, and search manages input/opener focus. Desktop header search remains on the homepage and product pages; it submits to the catalogue, where the filter form supplies search instead. Header “Sign in” becomes “Account” for an authenticated customer. “Cart” and its tabular item count remain visible on every screen, with a count-bearing accessible name. At 1023px and below, Account/Sign in moves into the mobile menu and header search is hidden; Cart stays beside the menu control. The catalogue remains the search path on small screens. Breadcrumbs link back to all accessories and the product's category. The footer repeats small links and an SVG back-to-top action without a second visual navigation language. The short top demo notice is the retained disclosure; decorative taglines, the footer disclaimer paragraph, and the banner price have been removed.
+
+### Account Forms and Details
+
+Sign-in, registration, reset-link request, and new-password forms share a centered single column (maximum 460px), medium-weight heading, visible labels, and a full-width clay primary action. Fields reuse the catalogue's square paper-ground controls with a taller target (minimum 48px) and readable input text (16px). Name appears on registration; email appears on all forms; registration and new-password forms include password confirmation and a plain password requirement hint. Sign-in pairs a clay-accented “Remember me” checkbox with the reset path. Alternate sign-in/registration links and return/request-new-link paths are underlined clay text below the form.
+
+Field failures use the shared clay text and invalid-field border, associate the message with its input, and focus the first invalid field after a response. Password fields clear after success or failure. While submitting, the primary action disables and reads “Please wait…”. Reset-token failures use a clay alert. Successful reset requests and other account/cart confirmations appear in the shared mineral status strip (14px text, 16px vertical padding, status role).
+
+Account details show Name and Email in plain ruled label/value rows (maximum 640px), with wrapping email text. A clay “View your cart” link and bordered “Sign out” button follow; sign-out disables and reads “Signing out…” while submitting. This surface shares the storefront header and footer rather than introducing a dashboard shell.
+
+### Cart Rows and Summary
+
+The cart heading pairs “Your cart” with a readable total item count. A populated cart uses a ruled list of square product photographs, linked product names where available, variant names, current EUR unit prices, labelled quantity inputs, secondary “Update” actions, clay “Remove” actions, and tabular line totals. Product names use the same clay underline cue on hover/focus as other inline product links. The server supplies current prices and quantities; these are cart values, not order snapshots.
+
+Quantity accepts one through the smaller of 99 and available stock. Update disables when unchanged or while either row request runs, and reads “Updating…” during submission; remove reads “Removing…”. Rejected quantity edits retain the attempted value, show an associated clay alert, and focus that row's input. Stock changes and unavailable or inactive selections remain visible with an explicit issue. Lines with no available quantity show their retained quantity as text and keep Remove available; the layout never hides them as if removal had succeeded.
+
+The mineral summary panel contains a plain “Summary” heading and ruled Subtotal row, followed by issue feedback when needed and explicit checkout-unavailable/no-stock-reservation copy. Guests see a sign-in explanation and primary “Sign in” link; everyone has “Continue shopping”. There is no checkout action, shipping amount, or invented total. The empty cart replaces rows and summary with a readable heading, brief explanation, and “Browse accessories” recovery action. Guest/account persistence and login/registration merging retain these same controls and visual states.
 
 ### Expandable Kit Contents
 
@@ -288,4 +316,4 @@ Use the implemented responsive image pattern: defined dimensions, `srcset`, obje
 - **Don't** add entrance animations or retain product-photo scaling for reduced-motion users.
 - **Don't** treat this homepage's sequence as a mandatory layout for every future surface.
 
-Extraction sources: `resources/css/app.css`, `resources/js/components/storefront/`, `resources/js/pages/Welcome.vue`, `resources/js/pages/Catalogue.vue`, `resources/js/pages/Product.vue`, `resources/views/errors/404.blade.php`, `vite.config.js`, and `resources/views/app.blade.php`. The original visual system remains grounded in the homepage review; stage-2 behavior and responsive layouts were checked against the final captures and `VERIFICATION.json` in `.impeccable/review/catalogue-stage2/`. Carts, checkout, dialogs, and admin patterns remain unspecified. This extension preserves incumbent frontmatter tokens and sidecar color/type/ramp values; pre-existing detector omissions are reported in `DOCUMENTATION.md` in that review directory rather than silently repaired. Synthetic dice limitations remain asset limitations, not system rules.
+Extraction sources: `resources/css/app.css`, `resources/js/components/storefront/`, `resources/js/pages/Welcome.vue`, `resources/js/pages/Catalogue.vue`, `resources/js/pages/Product.vue`, `resources/js/pages/auth/AuthForm.vue`, `resources/js/pages/Cart.vue`, `resources/js/pages/Account.vue`, `resources/views/errors/404.blade.php`, `vite.config.js`, and `resources/views/app.blade.php`. The original visual system remains grounded in the homepage review; stage-2 behavior and responsive layouts were checked against the final captures and `VERIFICATION.json` in `.impeccable/review/catalogue-stage2/`. Stage-3 account/cart behavior and responsive layouts are recorded against the final captures and `VERIFICATION.json` in `.impeccable/review/accounts-cart/`. Checkout, dialogs, and admin patterns remain unspecified. This extension preserves incumbent palette, fonts, spacing, typography, and sidecar color/type/ramp values; it removes the superseded circular inspection-arrow component and its unused circle token. Pre-existing detector omissions and extraction limits are reported in that review directory's `DOCUMENTATION.md` rather than silently repaired. Synthetic dice limitations remain asset limitations, not system rules.

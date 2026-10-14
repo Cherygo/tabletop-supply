@@ -24,8 +24,10 @@ The storefront uses Laravel 13, Vue 3, Inertia 3, PostgreSQL 16, Vite, and Tailw
 The application has a responsive Studio Supply homepage, a PostgreSQL catalogue
 with five categories, 12 products and 23 variants, and dedicated product pages.
 Search, URL filters/sort, pagination, galleries, variant selection, EUR prices,
-and demo stock are implemented. Authentication, cart, checkout, and inventory
-transactions remain future work. The next milestone is accounts and carts.
+and demo stock are implemented. Registration, session login/logout, password
+reset, account navigation, and PostgreSQL guest/account carts with merging are
+implemented. Checkout and inventory transactions remain future work. The next
+milestone is simulated checkout and orders.
 
 ## Capabilities and Constraints
 
@@ -49,7 +51,9 @@ and exact production tokens/fonts can be finalized during implementation.
 The user approved proceeding with a combination of the original Studio Supply
 and its photography-led composition (options 1 and 2 in the refinement gallery).
 Preserve the homepage's hero → selected products → featured banner rhythm. The
-user requested removing decorative taglines, the footer disclaimer paragraph,
+user requested replacing circular product arrows with product-name hover/focus
+underlines, keeping the whole card clickable. They also requested removing
+decorative taglines, the footer disclaimer paragraph,
 and the promotional banner price. Keep the short top demo notice. Products open
 on their own pages rather than inline previews. The second banner can highlight
 a kit, product, or collection; it does not imply an

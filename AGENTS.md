@@ -25,7 +25,12 @@ the actual setup. The plan describes future work, not implemented features.
   dedicated product page. Five categories, 12 fictional products, 23 SKU variants,
   and 14 product images are seeded in PostgreSQL; prices use EUR minor units.
   URL-based search/filter/sort, pagination, galleries, stock, and variant selection
-  are implemented. Authentication, carts, and checkout are not. SSR is disabled.
+  are implemented. Session authentication, password reset, account navigation,
+  PostgreSQL guest/account carts, and login/registration merging are implemented.
+  Guest cart identifiers use an encrypted HttpOnly cookie lasting 30 days and a
+  hashed database token; account carts persist independently of sessions. Carts
+  use current server prices, validate quantity/stock and do not reserve inventory.
+  Simulated checkout and orders are next. SSR is disabled.
 - Five unapproved desktop image mockups live in `.impeccable/mocks/decision/`,
   with a local comparison gallery in `public/designs/index.html`. These are
   exploration artifacts, not implemented storefronts. Read `PRODUCT.md` for the
@@ -35,7 +40,7 @@ the actual setup. The plan describes future work, not implemented features.
   photography-led compositions (options 1 and 2): hero, selected products, then a
   featured banner. Preserve that implemented direction using `DESIGN.md`; source
   and shipping image provenance is documented in `docs/ASSETS.md`. Follow
-  `docs/IMPLEMENTATION_PLAN.md` for delivery order; accounts and persistent carts
+  `docs/IMPLEMENTATION_PLAN.md` for delivery order; simulated checkout and orders
   are next.
 - Filament administration is planned and not installed. Verify Laravel/PHP
   compatibility before choosing its version.
@@ -134,7 +139,9 @@ factories and Laravel fakes for external services. Run the affected tests, Pint,
 and asset build as appropriate; report checks that could not run. The example
 tests are smoke tests. Catalogue tests cover publication, search,
 filters, pagination, variant ownership/selection, seed repeatability, JSONB,
-and database constraints; checkout/concurrency rules remain future work.
+and database constraints. Account/cart tests cover login/reset, ownership,
+merging, quantity limits, and simultaneous additions on separate PostgreSQL
+connections; checkout inventory races remain future work.
 
 ## DevOps and AWS direction
 

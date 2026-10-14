@@ -1,0 +1,223 @@
+{
+  "date": "2026-10-14",
+  "scope": "Stage 3 accounts and persistent carts; replace product-inspection arrows with product-name underline cues. Code-led extension of Studio Supply; historical comparison-gallery build-state and comp diffs do not apply.",
+  "shots": [
+    {
+      "name": "cart-error-mobile",
+      "path": "/cart",
+      "width": 390,
+      "height": 1542,
+      "overflow": false,
+      "title": "Your cart — Tabletop Supply",
+      "images": true,
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/cart-error-mobile.png"
+    },
+    {
+      "name": "cart-desktop",
+      "path": "/cart",
+      "width": 1440,
+      "height": 1144,
+      "overflow": false,
+      "title": "Your cart — Tabletop Supply",
+      "images": true,
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/cart-desktop.png"
+    },
+    {
+      "name": "cart-mobile",
+      "path": "/cart",
+      "width": 390,
+      "height": 1495,
+      "overflow": false,
+      "title": "Your cart — Tabletop Supply",
+      "images": true,
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/cart-mobile.png"
+    },
+    {
+      "name": "cart-user-1280",
+      "path": "/cart",
+      "width": 1280,
+      "height": 1144,
+      "overflow": false,
+      "title": "Your cart — Tabletop Supply",
+      "images": true,
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/cart-user-1280.png"
+    },
+    {
+      "name": "cart-narrow-320",
+      "path": "/cart",
+      "width": 320,
+      "height": 1731,
+      "overflow": false,
+      "title": "Your cart — Tabletop Supply",
+      "images": true,
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/cart-narrow-320.png"
+    },
+    {
+      "name": "account-desktop",
+      "path": "/account",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "title": "Your account — Tabletop Supply",
+      "images": true,
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/account-desktop.png"
+    },
+    {
+      "name": "account-mobile",
+      "path": "/account",
+      "width": 390,
+      "height": 900,
+      "overflow": false,
+      "title": "Your account — Tabletop Supply",
+      "images": true,
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/account-mobile.png"
+    },
+    {
+      "name": "catalogue-desktop",
+      "path": "/accessories",
+      "width": 1440,
+      "height": 1611,
+      "overflow": false,
+      "title": "Accessories — Tabletop Supply",
+      "images": true,
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/catalogue-desktop.png"
+    },
+    {
+      "name": "catalogue-mobile",
+      "path": "/accessories",
+      "width": 390,
+      "height": 1829,
+      "overflow": false,
+      "title": "Accessories — Tabletop Supply",
+      "images": true,
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/catalogue-mobile.png"
+    },
+    {
+      "name": "catalogue-user-1280",
+      "path": "/accessories",
+      "width": 1280,
+      "height": 1492,
+      "overflow": false,
+      "title": "Accessories — Tabletop Supply",
+      "images": true,
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/catalogue-user-1280.png"
+    },
+    {
+      "name": "product-user-1280",
+      "path": "/products/walnut-dice-tray",
+      "width": 1280,
+      "height": 1621,
+      "overflow": false,
+      "title": "Walnut Dice Tray — Tabletop Supply",
+      "images": true,
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/product-user-1280.png"
+    },
+    {
+      "name": "product-mobile",
+      "path": "/products/walnut-dice-tray",
+      "width": 390,
+      "height": 1970,
+      "overflow": false,
+      "title": "Walnut Dice Tray — Tabletop Supply",
+      "images": true,
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/product-mobile.png"
+    },
+    {
+      "name": "home-desktop",
+      "path": "/",
+      "width": 1440,
+      "height": 1806,
+      "overflow": false,
+      "title": "Tabletop Supply — Accessories for game night",
+      "images": true,
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/home-desktop.png"
+    },
+    {
+      "name": "home-mobile",
+      "path": "/",
+      "width": 390,
+      "height": 1755,
+      "overflow": false,
+      "title": "Tabletop Supply — Accessories for game night",
+      "images": true,
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/home-mobile.png"
+    },
+    {
+      "name": "cart-empty-mobile",
+      "path": "/cart",
+      "width": 390,
+      "height": 900,
+      "overflow": false,
+      "title": "Your cart — Tabletop Supply",
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/cart-empty-mobile.png"
+    },
+    {
+      "name": "login-desktop",
+      "path": "/login",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "title": "Sign in — Tabletop Supply",
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/login-desktop.png"
+    },
+    {
+      "name": "login-mobile",
+      "path": "/login",
+      "width": 390,
+      "height": 900,
+      "overflow": false,
+      "title": "Sign in — Tabletop Supply",
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/login-mobile.png"
+    },
+    {
+      "name": "register-mobile",
+      "path": "/register",
+      "width": 390,
+      "height": 927,
+      "overflow": false,
+      "title": "Create an account — Tabletop Supply",
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/register-mobile.png"
+    },
+    {
+      "name": "forgot-mobile",
+      "path": "/forgot-password",
+      "width": 390,
+      "height": 900,
+      "overflow": false,
+      "title": "Reset your password — Tabletop Supply",
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/forgot-mobile.png"
+    },
+    {
+      "name": "reset-mobile",
+      "path": null,
+      "width": 390,
+      "height": 900,
+      "overflow": false,
+      "title": "Choose a new password — Tabletop Supply",
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/reset-mobile.png"
+    },
+    {
+      "name": "login-error-mobile",
+      "path": "/login",
+      "width": 390,
+      "height": 900,
+      "overflow": false,
+      "title": "Sign in — Tabletop Supply",
+      "screenshot": "/home/cherygo/store-devops/.impeccable/review/accounts-cart/login-error-mobile.png"
+    }
+  ],
+  "checks": [
+    "57 PostgreSQL tests, 525 assertions pass, including two-process simultaneous cart additions, ownership, stock limits, server pricing, merge-once, encrypted guest cookie persistence and password reset expiry/reuse",
+    "Pint passed; final npm production build passed after CartLine focus correction",
+    "Actual native browser product add, quantity update, cart subtotal and badge, registration guest merge and account navigation work",
+    "Actual stock-change validation rejected excessive quantity with no cart update and focused quantity-4 after response; stock restored",
+    "Logout exposes empty guest cart while private account items persist",
+    "Actual password reset requested through form, local log-mail URL followed, password changed and redirect to login confirmed",
+    "No product-card SVG/circular inspection action remains; full image/name/price region links to dedicated product page",
+    "All21 screenshots opened, claimed route/content confirmed, fonts settled; normal-page product images decoded; no overflow1440/1280/390/320",
+    "Login error focuses email and clears password while guest cart stays intact; login-error-mobile is the 21st capture",
+    "Actual reset-password login with uppercase email and Remember me merged guest1 and existing account4 into5 items,3lines,Walnutquantity3,subtotal156EUR"
+  ],
+  "detector": "One invocation saved DETECTOR.json:29 advisory color/type documentation omissions,0 blocking patterns. No re-run.",
+  "references": "DESIGN.md existing identity; public/designs/05-studio-supply.png and public/designs/studio-object-led.png identity critique only. No separate QUALITY BAR card."
+}

@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\CartManager;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -38,9 +39,20 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'appName' => config('app.name'),
+            'auth' => ['user' => fn () => $request->user()?->only('id', 'name', 'email')],
+            'cartQuantity' => fn () => app(CartManager::class)->current($request)?->items()->sum('quantity') ?? 0,
+            'flash' => ['status' => fn () => $request->session()->get('status')],
             'storeRoutes' => [
                 'home' => route('home', absolute: false),
                 'catalogue' => route('catalogue.index', absolute: false),
+                'cart' => route('cart.index', absolute: false),
+                'addToCart' => route('cart.store', absolute: false),
+                'account' => route('account', absolute: false),
+                'login' => route('login', absolute: false),
+                'register' => route('register', absolute: false),
+                'logout' => route('logout', absolute: false),
+                'forgotPassword' => route('password.request', absolute: false),
+                'resetPassword' => route('password.store', absolute: false),
             ],
         ];
     }

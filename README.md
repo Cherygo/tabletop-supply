@@ -16,8 +16,11 @@ The Studio Supply homepage reads its featured products from PostgreSQL. Browse
 pagination. `/products/{slug}` provides galleries, specifications, variant prices,
 stock, and quantity selection. The local seed contains five categories, 12 fictional
 products, 23 variants, and 14 image records, with prices stored as EUR cents.
-Accounts, carts, checkout, administration, and AWS deployment remain future
-milestones. Quantity selection does not yet add anything to a cart. SSR is disabled;
+Registration, session login/logout, password reset, account navigation, and
+PostgreSQL carts are implemented. Products add selected variants to the cart;
+quantities can be updated and items removed. Guest carts merge on registration
+or login. Checkout, administration, and AWS deployment remain future milestones.
+SSR is disabled;
 Alpine and Filament are not installed.
 
 - [Agent instructions](AGENTS.md)
@@ -125,6 +128,40 @@ Stop the native cluster before starting the Compose database; both use port
 55432. Switching methods changes the data store: export/import if you need to
 carry records between them. Run the helper after a machine restart.
 
+## Accounts and carts
+
+Use `/register` to create a fictional demo account, `/login` to sign in,
+`/account` to inspect it and sign out, and `/cart` to inspect your selections.
+No account is pre-seeded. Passwords require at least 12 characters, a letter,
+and a number. Emails are normalized to lowercase with a PostgreSQL unique index;
+login/reset requests are rate-limited. Authentication uses Laravel's session
+guard and password broker rather than adding a separate API authentication stack.
+Implementation follows the official [session authentication](https://github.com/laravel/docs/blob/13.x/authentication.md)
+and [password reset](https://github.com/laravel/docs/blob/13.x/passwords.md) documentation.
+
+Guest cart identity uses an encrypted HttpOnly, SameSite=Lax cookie lasting 30
+days; the database stores its SHA-256 token hash. It survives an expired login
+session while the cookie remains. Account carts belong to the user, so they return
+on later sign-ins. Login/registration merges duplicate variants, caps combined
+quantities at available stock and 99, and consumes the guest cart and its cookie
+once. Unavailable selections stay visible for removal. Logout clears the session
+and exposes an empty guest cart, preserving the private account cart.
+
+Cart mutations use ownership policies, session blocking, PostgreSQL parent-cart
+locks, and a unique cart/variant constraint. Prices and subtotals are read from
+current server data; a cart is not a price snapshot or a stock reservation.
+Out-of-stock, inactive, unpublished, or excessive additions are rejected without
+partially changing the cart. Existing stock reductions are shown for correction.
+Shipping, payment simulation, and immutable order snapshots are stage 4; coupons
+and kits come later.
+
+Password-reset mail uses Laravel's log mailer locally. Request a link at
+`/forgot-password` and inspect `storage/logs/laravel.log`, or enable Mailpit below.
+The same confirmation appears for unknown emails. Reset tokens expire after 60
+minutes and work once; reset rotates the remember token and removes existing
+Laravel database sessions. Reset-link contents in logs are local development
+material, not public application output.
+
 ## Mail and queues
 
 Mail defaults to the log driver; inspect `storage/logs/laravel.log`. To use the
@@ -163,9 +200,13 @@ DB_DATABASE=tabletop_supply_test DB_URL= php artisan migrate --env=testing --no-
 CI sets up PostgreSQL before backend testing and builds Vue assets in a separate
 job. Tests cover catalogue filtering/search/sorting/pagination, publication,
 product pages and variant selection, seed repeatability, JSONB, foreign keys,
-unique SKUs, and nonnegative stock/prices. Checkout and concurrent inventory
-behavior will be tested when those features are implemented. The connected
-private repository runs this workflow on pushes and pull requests.
+unique SKUs, and nonnegative stock/prices. Account/cart coverage includes password
+reset, rate limits, ownership, cookie persistence, merge-once behavior, server
+pricing, stock validation, and simultaneous additions from separate PostgreSQL
+connections. The concurrency test uses `tests/Support/cart-writer.php` and
+committed test records; it requires `proc_open` in the PHP test runtime. Checkout
+and concurrent inventory behavior will be tested when those features are
+implemented. The connected private repository runs this workflow on pushes and pull requests.
 
 `/up` checks Laravel boots, not database/storage/queue readiness. Add a separate
 readiness check when building deployment automation.

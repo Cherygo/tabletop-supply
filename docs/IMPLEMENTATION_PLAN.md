@@ -9,8 +9,8 @@ features. `PROJECT_PLAN.md` remains the detailed product and business-rule plan;
 - Laravel, PostgreSQL, Vue/Inertia, Vite, and Tailwind are installed.
 - The private GitHub repository and CI workflow exist. CI checks formatting,
   PostgreSQL migrations, backend tests, and the frontend build. Deployment is not
-  configured. Catalogue and product tests cover stage 2; transactional ecommerce
-  rules are future work.
+  configured. Catalogue, accounts and cart tests cover stages 2 and 3, including
+  separate-connection cart races. Checkout inventory rules are future work.
 - Local PostgreSQL can run through Compose or the native helper. PHP, Vite, and
   the queue worker currently run on the host; there is no release container yet.
 - The Studio Supply homepage and shared Vue components are implemented (stage 1),
@@ -18,7 +18,8 @@ features. `PROJECT_PLAN.md` remains the detailed product and business-rule plan;
   then a featured banner. Stage 2 adds five categories, 12 products, 23 variants,
   and 14 image records in PostgreSQL, URL search/filter/sort and pagination,
   and dedicated product pages with galleries/specifications/availability.
-  Authentication, cart, and checkout remain future work.
+  Stage 3 adds session accounts, password reset, guest/account carts and login
+  merging. Simulated checkout remains future work.
 
 The visual references are `public/designs/05-studio-supply.png` and
 `public/designs/studio-object-led.png`. Preserve their light neutral surfaces,
@@ -60,7 +61,7 @@ Read featured homepage products from the same catalogue data.
 **Complete when:** a visitor can find a product and select a purchasable variant,
 including clear empty, unavailable, invalid-filter, and validation states.
 
-### 3. Add accounts and persistent carts
+### 3. Complete: add accounts and persistent carts
 
 Implement Laravel session authentication through Inertia: registration, login,
 logout, password reset, and account navigation. Guests can browse and build a
@@ -224,8 +225,9 @@ CI runs on pushes throughout; CD starts only at milestone 12. Recheck current
 package compatibility and AWS details at implementation time. Completion gates
 determine readiness; this plan makes no calendar or cost guarantees.
 
-The next implementation target is milestone 3: accounts and persistent carts.
-The stage-2 catalogue is read-only; quantity selection does not create cart lines.
+The next implementation target is milestone 4: simulated checkout, atomic
+inventory changes, and orders. Product quantity selection now adds real cart
+lines; current carts never reserve or decrement stock.
 
 ## Verified deployment references
 
