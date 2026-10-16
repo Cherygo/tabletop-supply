@@ -19,14 +19,21 @@ class AuthenticationTest extends TestCase
         $this->withoutVite();
     }
 
-    public function test_registration_authenticates_and_normalizes_email_without_exposing_password(): void
+    public function test_registration_accepts_eight_characters_and_normalizes_email_without_exposing_password(): void
     {
-        $this->post(route('register.store'), ['name' => 'Demo Player', 'email' => 'PLAYER@EXAMPLE.TEST', 'password' => 'tabletop-demo123', 'password_confirmation' => 'tabletop-demo123'])->assertRedirect(route('cart.index'));
+        $this->post(route('register.store'), ['name' => 'Demo Player', 'email' => 'PLAYER@EXAMPLE.TEST', 'password' => 'demo1234', 'password_confirmation' => 'demo1234'])->assertRedirect(route('cart.index'));
         $user = User::first();
         $this->assertAuthenticatedAs($user);
         $this->assertSame('player@example.test', $user->email);
-        $this->assertTrue(Hash::check('tabletop-demo123', $user->password));
+        $this->assertTrue(Hash::check('demo1234', $user->password));
         $this->get(route('account'))->assertInertia(fn (Assert $page) => $page->component('Account')->where('auth.user.email', 'player@example.test')->missing('auth.user.password')->missing('auth.user.remember_token'));
+    }
+
+    public function test_registration_rejects_seven_character_passwords(): void
+    {
+        $this->post(route('register.store'), ['name' => 'Demo Player', 'email' => 'player@example.test', 'password' => 'demo123', 'password_confirmation' => 'demo123'])->assertSessionHasErrors('password');
+        $this->assertDatabaseCount('users', 0);
+        $this->assertGuest();
     }
 
     public function test_registration_rejects_duplicate_email_case_and_weak_or_unconfirmed_passwords(): void

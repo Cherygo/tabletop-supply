@@ -134,7 +134,7 @@ carry records between them. Run the helper after a machine restart.
 
 Use `/register` to create a fictional demo account, `/login` to sign in,
 `/account` to inspect it and sign out, and `/cart` to inspect your selections.
-No account is pre-seeded. Passwords require at least 12 characters, a letter,
+No account is pre-seeded. Passwords require at least 8 characters, a letter,
 and a number. Emails are normalized to lowercase with a PostgreSQL unique index;
 login/reset requests are rate-limited. Authentication uses Laravel's session
 guard and password broker rather than adding a separate API authentication stack.
@@ -153,7 +153,8 @@ Cart mutations use ownership policies, session blocking, PostgreSQL parent-cart
 locks, and a unique cart/variant constraint. Prices and subtotals are read from
 current server data; a cart is not a price snapshot or a stock reservation.
 Out-of-stock, inactive, unpublished, or excessive additions are rejected without
-partially changing the cart. Existing stock reductions are shown for correction.
+partially changing the cart. Existing stock reductions are shown for correction. Quantity arrows save changes
+automatically; typed quantities save when leaving the field or pressing Enter.
 Checkout uses current server prices and checks stock again; coupons and kits
 come later.
 
