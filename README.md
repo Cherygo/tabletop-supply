@@ -24,7 +24,7 @@ or login. Account-required simulated checkout, order receipts/history, stock
 movements, and cancellation are implemented. Delivery is limited to Bulgaria with
 €5.00 flat shipping. Filament 5 administration manages catalogue content, kit
 components, inventory adjustments, and order fulfilment at `/admin`.
-Stage 6 adds the account wishlist and percentage coupons with immutable redemption history.
+Stage 6 adds percentage coupons with immutable redemption history.
 SSR is disabled. Filament uses its own Livewire/Alpine frontend; the storefront
 remains Vue/Inertia. AWS deployment is a future milestone.
 
@@ -268,16 +268,13 @@ the previous schema cannot represent their audit history. After real adjustments
 roll forward or restore a compatible backup instead of deleting audit records.
 Never use `migrate:fresh` on data you need to retain.
 
-## Next session and coupons
+## Coupons
 
-Sign in and choose a specific product option, then use the heart on its card or
-**Save for next session** on the product page. **Next session** is available from
-Account and the signed-in mobile menu at `/wishlist`. Each account saves a variant
-once; different options remain separate. Saved options show current EUR prices and
-availability, including out-of-stock or subsequently unpublished options. Adding
-an available option to the cart keeps it saved. Remove it explicitly when finished.
-Kits use ordinary component variants; saving a configured kit remains future work.
-Saving never reserves or deducts stock.
+The wishlist has been removed. Existing installs run the new forward migration
+with `php artisan migrate --no-interaction`; it deletes saved wishlist entries
+without changing coupons, carts or order history. Rolling it back recreates an
+empty wishlist table; deleted saves are not restored. Restock subscriptions and
+queued notifications are future work.
 
 Enter a coupon in the checkout order summary and press **Apply**. Applying another
 valid code replaces the previous one; **Remove coupon** returns to the ordinary
@@ -354,8 +351,8 @@ connections. The concurrency test uses `tests/Support/cart-writer.php` and
 committed test records; it requires `proc_open` in the PHP test runtime. Checkout, concurrent inventory changes, kit eligibility and all-or-nothing kit
 additions are also covered. Admin tests cover role enforcement, uploads, EUR entry,
 kit eligibility, immutable receipts, fulfil/cancel transitions, adjustment retries,
-and separate-process adjustment/checkout and fulfil/cancel races. Wishlist/coupon
-coverage includes ownership, uniqueness, unavailable saves, minimum/expiry rules,
+and separate-process adjustment/checkout and fulfil/cancel races. Coupon
+coverage includes minimum/expiry rules,
 half-up rounding, immutable discounts/redemptions, declines, retry safety, rollback
 guards, last-unit coupon purchases and concurrent rule deactivation. The connected
 private repository runs this workflow on pushes and pull requests.
@@ -390,7 +387,7 @@ Reference: [GitHub Actions overview](https://docs.github.com/en/actions/get-star
 ## Next milestone
 
 Stages 1–6 provide the storefront, catalogue, accounts/carts, simulated checkout,
-protected administration, kits, wishlists and percentage coupons. Stage 7 adds
+protected administration, kits and percentage coupons. Stage 7 adds
 after-commit order mail, queued image processing, idempotent CSV imports and the
 local release review. Development remains local; follow the sequence and completion gates
 in `docs/IMPLEMENTATION_PLAN.md` before provisioning AWS.

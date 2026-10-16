@@ -354,17 +354,7 @@ confirmation dialogs guard fulfilment/cancellation. Refresh status and remove
 completed transition actions immediately. On narrow screens the sidebar collapses,
 forms stack, and wide tables scroll inside their container without page overflow.
 
-### Next Session and Coupons
-
-Next session extends the account/cart row layout: square 112px product photographs,
-variant names, current prices and explicit stock labels in ruled rows. On phones,
-photographs become 88px and purchase/removal actions stack beside the text. An
-empty list has a heading, one explanation and a catalog action. The account page
-and signed-in mobile menu expose the list without adding desktop header clutter.
-Product cards and product pages use the same geometric heart SVG as the existing
-icon system; a filled clay heart and pressed state identify a saved option. Select
-an option before saving a multi-variant product. Unavailable saved options remain
-readable and removable; their cart action is disabled.
+### Coupons
 
 Checkout adds a labelled coupon input with Apply and Remove in the existing quiet
 summary. Errors appear beside the input, with a clear recovery action. A successful

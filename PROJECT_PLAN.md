@@ -10,7 +10,7 @@ Build a convincing ecommerce demo for people preparing a tabletop session or org
 
 The store uses fictional products, prices, customers, stock, and orders. Checkout simulates purchases. The application should feel complete enough for a portfolio walkthrough, with reproducible infrastructure and operational evidence alongside the UI.
 
-Wood Furniture is the reference for complexity, rather than a requirement to reuse its code. Its local copy has Laravel, Vue/Inertia, PostgreSQL, Filament, accounts, catalogue filtering, persistent carts, Docker packaging, and GitHub Actions test/lint workflows. Its seeder creates 30 products. This project adds variants, quantities, inventory, orders, richer product information, wishlists, and one distinctive shopping workflow.
+Wood Furniture is the reference for complexity, rather than a requirement to reuse its code. Its local copy has Laravel, Vue/Inertia, PostgreSQL, Filament, accounts, catalogue filtering, persistent carts, Docker packaging, and GitHub Actions test/lint workflows. Its seeder creates 30 products. This project adds variants, quantities, inventory, orders, richer product information, and one distinctive shopping workflow.
 
 Start with 12 products to develop the whole shopping journey. Expand to approximately 75 products across five categories once the journey works. An eventual 150–250 variants is an illustrative content target, not a hosting capacity limit.
 
@@ -64,12 +64,14 @@ For a card-night template, eligibility can be a simple explicit card-size match.
 
 ### After the core journey
 
-- Wishlist named “Next session,” with availability indicators.
+- Future restock subscriptions for unavailable variants, with product-page controls
+  and queued notifications once the subscription and delivery flow exists.
 - One coupon type, such as a percentage discount with a minimum subtotal and expiry. Permit one coupon per order.
 - Customer reviews linked to a fulfilled demo order; administrators can moderate them.
 - Compare up to three products within the same category using shared specification keys.
 
-For the first portfolio release, implement the wishlist and the single percentage-coupon type. Reviews and product comparison form a backlog.
+For the first portfolio release, implement the single percentage-coupon type. The wishlist was removed at
+the user’s request; restock notifications are a future queued-mail extension. Reviews and product comparison form a backlog.
 
 ## 5. Administration
 
@@ -103,7 +105,6 @@ For public portfolio access, use a demo-admin role with limited permissions, or 
 | InventoryMovement | Variant, quantity delta, reason, actor, and optional order reference |
 | KitTemplate / KitSlot | Template, required slots, eligible products, and explicit compatibility constraints |
 | SavedKit / SavedKitItem | Customer's chosen template and variants; add if saving kits is included |
-| WishlistItem | Unique customer/variant pair; enhancement |
 | Coupon / CouponRedemption | Discount rule and its usage; enhancement |
 | Review | Customer, product, rating, text, related order, moderation state; enhancement |
 
@@ -119,7 +120,7 @@ Index catalogue sort/filter fields and foreign keys. Keep assets in file/object 
 - A unique checkout key makes repeated submissions return the existing order rather than create another order or decrement stock again.
 - The order retains its original item prices and names after catalogue edits.
 - Cancelling an eligible order restores stock once. Repeating cancellation has no additional effect.
-- Customers access only their own cart, wishlist, saved kits, and orders.
+- Customers access only their own cart, saved kits, and orders.
 - Invalid order transitions fail; an already cancelled order cannot be shipped.
 - Whole-kit additions fail clearly if a selected item cannot be added.
 - Retried jobs do not duplicate emails, imports, or processed image records. Test failure recovery, not just happy-path execution.
@@ -219,7 +220,7 @@ GitHub Actions usage has its own allowance/billing and is outside the AWS credit
 | 1. Foundations | Repository, local containers, schema, 12 products, initial CI | Another developer can start the app from documented steps |
 | 2. Shopping | Catalogue, variants, accounts, cart | Core browsing/cart browser test passes |
 | 3. Orders | Demo checkout, inventory, order history, admin transitions | Idempotency, concurrency, ownership, and cancellation tests pass |
-| 4. Store identity | Game-night kit builder, wishlist, and percentage coupons | A complete kit can be purchased as a simulated order |
+| 4. Store identity | Game-night kit builder and percentage coupons | A complete kit can be purchased as a simulated order |
 | 5. Cloud release | EC2 demo, release image, automated deployment | A tagged release deploys with a verified health check |
 | 6. AWS workflows | S3, SQS, SES, monitoring | Demonstrated upload, background job, test email, and observable failure |
 | 7. Operations | Terraform, backups, restore, rollback, shutdown schedule | Environment recreation, restore, and failed-release exercise documented |

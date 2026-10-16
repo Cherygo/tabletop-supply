@@ -32,13 +32,16 @@ implemented. Account-required simulated checkout, immutable orders/history,
 stock movements, and cancellation are implemented. EUR, Bulgaria and €5.00 flat
 shipping are the confirmed checkout settings. Filament administration manages
 catalogue content, kit components, audited inventory and order fulfilment.
-Account wishlists and percentage coupons are implemented. The next milestone is
-background work and the local release review; the kit is already implemented.
+Percentage coupons are implemented. The user removed wishlists because they add
+little to this shopping journey; targeted restock notifications are a future
+queued-mail feature, with no notification controls implemented yet. The next
+milestone is background work and the local release review; the kit is already
+implemented.
 
 ## Capabilities and Constraints
 
 The roadmap includes variant inventory, carts, account-required demo checkout,
-orders, a game-night kit builder, wishlists, and percentage coupons. Start with
+orders, a game-night kit builder, and percentage coupons. Start with
 12 products and expand only after the complete shopping journey works.
 
 For the first five visual explorations the user confirmed: shopping individual

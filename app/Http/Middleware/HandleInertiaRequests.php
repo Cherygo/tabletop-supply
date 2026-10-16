@@ -41,13 +41,11 @@ class HandleInertiaRequests extends Middleware
             'appName' => config('app.name'),
             'auth' => ['user' => fn () => $request->user()?->only('id', 'name', 'email')],
             'cartQuantity' => fn () => app(CartManager::class)->current($request)?->items()->sum('quantity') ?? 0,
-            'wishlistVariantIds' => fn () => $request->user()?->wishlistItems()->pluck('product_variant_id')->all() ?? [],
             'flash' => ['status' => fn () => $request->session()->get('status')],
             'storeRoutes' => [
                 'home' => route('home', absolute: false),
                 'catalogue' => route('catalogue.index', absolute: false),
                 'checkout' => route('checkout.create', absolute: false),
-                'wishlist' => route('wishlist.index', absolute: false),
                 'applyCoupon' => route('checkout.coupon.store', absolute: false),
                 'removeCoupon' => route('checkout.coupon.destroy', absolute: false),
                 'placeOrder' => route('checkout.store', absolute: false),

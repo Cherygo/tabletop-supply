@@ -58,8 +58,8 @@ the actual setup. The plan describes future work, not implemented features.
   seeded images use the catalogue disk. Preserve old files for receipt snapshots.
   Do not roll back the adjustment schema after audit records exist; roll forward
   or restore a compatible backup.
-- Stage 6 adds the account-only “Next session” wishlist (unique user/variant),
-  coupon management and read-only redemptions in Filament, and checkout Apply/Remove.
+- Stage 6 adds coupon management and read-only redemptions in Filament, and
+  checkout Apply/Remove.
   DemoCouponSeeder creates NEXT10 (10%, minimum €30, no default expiry) without
   resetting existing rule edits. Coupon codes are normalized uppercase. Discount
   arithmetic uses integer cents, half-up rounding on product subtotal, excluding
@@ -68,8 +68,8 @@ the actual setup. The plan describes future work, not implemented features.
   includes its rule in the quote fingerprint and snapshots code/percentage/discount.
   Redemptions are unique per order and immutable, retained on cancellation. Declines
   consume no redemption; retries after expiry still return the original order.
-  Coupon-schema rollback refuses discounted history. Wishlists never reserve stock;
-  saved unavailable variants remain removable. Saving configured kits is out of scope.
+  Coupon-schema rollback refuses discounted history. The wishlist was removed at
+  the user’s request; targeted restock notifications are a future queued-mail feature.
 - One application and one PostgreSQL database. Start with database-backed
   sessions, cache, and queues; local file storage and log mail need no AWS account.
 - `compose.yaml` provides PostgreSQL and optional Mailpit; PHP, the queue worker,
@@ -89,7 +89,7 @@ content goals, not infrastructure limits.
 
 First release: catalogue search/filter/sort, variant selection, guest/account
 carts with login merging, account-required simulated checkout, order history,
-variant inventory, admin fulfilment, a game-night kit builder, wishlists, and one
+variant inventory, admin fulfilment, a game-night kit builder, and one
 percentage coupon per order. Kits use explicit eligible variants and ordinary
 cart lines. Begin with one currency, one delivery region, and fixed shipping.
 

@@ -77,5 +77,5 @@ keys with administrator-supplied descriptions. The original upload is served unt
 stage 7 adds queued derivatives. Replaced originals are retained for order receipts.
 PHPUnit fake upload fixtures are test-only and are not shipping catalogue assets.
 
-Stage 6 reuses existing catalogue photographs. The wishlist heart is an authored
-geometric SVG path in `StoreIcon.vue`; no additional raster assets were generated.
+Coupon controls reuse existing catalogue photographs and the storefront icon
+system; no additional raster assets were generated.

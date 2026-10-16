@@ -13,7 +13,6 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\KitCartController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
-use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -38,9 +37,6 @@ Route::middleware('guest')->group(function (): void {
     Route::post('/reset-password', [NewPasswordController::class, 'store'])->middleware('throttle:10,1')->name('password.store');
 });
 Route::middleware('auth')->group(function (): void {
-    Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
-    Route::post('/wishlist', [WishlistController::class, 'store'])->middleware('throttle:60,1')->block(10, 10)->name('wishlist.store');
-    Route::delete('/wishlist/{variant}', [WishlistController::class, 'destroy'])->middleware('throttle:60,1')->block(10, 10)->name('wishlist.destroy');
     Route::post('/checkout/coupon', [CheckoutCouponController::class, 'store'])->middleware('throttle:30,1')->block(10, 10)->name('checkout.coupon.store');
     Route::delete('/checkout/coupon', [CheckoutCouponController::class, 'destroy'])->middleware('throttle:30,1')->block(10, 10)->name('checkout.coupon.destroy');
     Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');

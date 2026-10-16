@@ -54,7 +54,6 @@ function submitSearch() {
             </div>
         </div>
         <nav v-if="menuOpen" id="mobile-navigation" class="mobile-navigation page-width" aria-label="Mobile navigation">
-            <Link v-if="page.props.auth.user" :href="routes.wishlist" @click="menuOpen = false">Next session <StoreIcon name="heart" /></Link>
             <Link v-if="page.props.auth.user" :href="routes.orders" @click="menuOpen = false">Order history <StoreIcon /></Link>
             <Link :href="page.props.auth.user ? routes.account : routes.login" @click="menuOpen = false">{{ page.props.auth.user ? 'Account' : 'Sign in' }}</Link>
             <Link :href="routes.catalogue" @click="menuOpen = false">Catalog <StoreIcon /></Link>

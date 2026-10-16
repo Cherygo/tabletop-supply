@@ -9,7 +9,7 @@ Laravel 13/PHP 8.4 and PostgreSQL 16.
 Use Vue for the storefront and Inertia to connect pages to Laravel controllers.
 The kit builder is the deciding feature: coordinated variant selections,
 eligibility rules, running totals, stock messages, and cart updates benefit from
-component state. Filters, galleries, wishlists, and coupon feedback add more uses
+component state. Filters, galleries, and coupon feedback add more uses
 for reusable components. This follows the familiar Wood Furniture stack while
 supporting a richer store.
 

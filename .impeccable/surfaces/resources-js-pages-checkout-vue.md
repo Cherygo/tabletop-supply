@@ -27,9 +27,12 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 ## Boundaries
 Account-required simulated checkout. Server totals/stock, unique customer checkout
 key, atomic inventory changes, immutable price/address snapshots, movement ledger,
-owned order history, cancel-once restocking. No real payment, shipping promise,
-admin fulfilment, coupon or queued mail yet. Cards display the lowest active SKU
-price without From; multi-variant card cart action opens options, single-variant
+owned order history, cancel-once restocking. No real payment, carrier integration
+or queued mail yet. Admin fulfilment and percentage coupons are implemented.
+Coupon Apply/Remove stays in the summary, with inline errors and saved receipt
+discounts; pressing Enter applies the code without placing an order.
+Cards display the lowest active SKU
+price without From; multi-variant cards expose option dropdowns, single-variant
 available cards can add directly. Unavailable photos fade and stock label stands
 out; product Add to cart remains visible but disabled grey for unavailable SKU.
 

@@ -33,5 +33,5 @@ policies, login/register merge. Duplicate lines combine up to stock/99; unavaila
 lines remain visible for removal. Cart does not reserve stock. Stage 4 checkout
 and orders are implemented: show configured Bulgaria/€5.00 shipping and a working
 checkout link (sign-in continuation for guests), disabled for invalid lines.
-Kit additions, wishlists and coupons remain later. Show empty/error/loading/success,
+Kit additions and checkout coupons are implemented separately. Show empty/error/loading/success,
 stock reductions and inactive products.
