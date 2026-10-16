@@ -9,7 +9,8 @@ related_targets: ["resources/js/pages/auth/AuthForm.vue", "resources/js/pages/Ac
 Mode: Operate. Scope: stage 3 inside the existing Studio Supply storefront.
 User authorized accounts/carts and replacing product inspection arrows. Use
 plain product names as the link cue, with a clay underline on hover/focus; the
-photograph and metadata remain one accessible link. No replacement icon.
+photograph and metadata remain one accessible link. Stage 4 adds a separate cart
+glyph for purchase actions, with two-decimal prices and visible stock states.
 
 ## Direction contract
 THESIS: Keep selections across visits and carry them into an account without
@@ -29,6 +30,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 Registration/login/logout/password reset/account navigation; PostgreSQL guest
 and user carts, one line per variant, server prices/quantity validation, ownership
 policies, login/register merge. Duplicate lines combine up to stock/99; unavailable
-lines remain visible for removal. Cart does not reserve stock. Checkout, orders,
-kit additions, wishlists and coupons are later. Show empty/error/loading/success,
-stock reductions and inactive products. No dead checkout button or shipping price.
+lines remain visible for removal. Cart does not reserve stock. Stage 4 checkout
+and orders are implemented: show configured Bulgaria/€5.00 shipping and a working
+checkout link (sign-in continuation for guests), disabled for invalid lines.
+Kit additions, wishlists and coupons remain later. Show empty/error/loading/success,
+stock reductions and inactive products.

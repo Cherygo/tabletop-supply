@@ -19,7 +19,9 @@ products, 23 variants, and 14 image records, with prices stored as EUR cents.
 Registration, session login/logout, password reset, account navigation, and
 PostgreSQL carts are implemented. Products add selected variants to the cart;
 quantities can be updated and items removed. Guest carts merge on registration
-or login. Checkout, administration, and AWS deployment remain future milestones.
+or login. Account-required simulated checkout, order receipts/history, stock
+movements, and cancellation are implemented. Delivery is limited to Bulgaria with
+€5.00 flat shipping. Administration and AWS deployment remain future milestones.
 SSR is disabled;
 Alpine and Filament are not installed.
 
@@ -152,8 +154,8 @@ locks, and a unique cart/variant constraint. Prices and subtotals are read from
 current server data; a cart is not a price snapshot or a stock reservation.
 Out-of-stock, inactive, unpublished, or excessive additions are rejected without
 partially changing the cart. Existing stock reductions are shown for correction.
-Shipping, payment simulation, and immutable order snapshots are stage 4; coupons
-and kits come later.
+Checkout uses current server prices and checks stock again; coupons and kits
+come later.
 
 Password-reset mail uses Laravel's log mailer locally. Request a link at
 `/forgot-password` and inspect `storage/logs/laravel.log`, or enable Mailpit below.
@@ -161,6 +163,46 @@ The same confirmation appears for unknown emails. Reset tokens expire after 60
 minutes and work once; reset rotates the remember token and removes existing
 Laravel database sessions. Reset-link contents in logs are local development
 material, not public application output.
+
+## Simulated checkout, orders, and inventory
+
+Add an accessory, open `/cart`, and continue to `/checkout`. Guests sign in first;
+their cart merges into the account. Checkout has contact and delivery fields,
+product totals, and a clearly labelled demo-payment simulator. **Use example
+details** fills fictional information. Choose approval or decline, acknowledge
+the demo, and place the order. No card data, payment or delivery is involved.
+
+EUR, Bulgaria (`BG`), and €5.00 flat shipping are configured in `config/store.php`.
+Amounts are integer cents in PostgreSQL and always display two decimals. Cards
+show the lowest active SKU price without “From”; their cart icon opens options
+when a product has several variants, or adds one when it has a single variant.
+Sold-out cards fade their photograph and label availability; the product-page
+Add to cart button stays visible, grey and disabled for an unavailable selection.
+
+Successful checkout saves `orders`, `order_items`, and `stock_movements` in the
+same PostgreSQL database as the catalogue and carts. Order items retain SKU,
+name, options, quantity and prices; the order retains its contact/address and
+shipping/total snapshots. Later catalogue changes do not rewrite these records.
+PostgreSQL constraints/triggers protect totals, customer checkout-key uniqueness,
+immutable snapshots, movement balance and valid status transitions.
+
+Carts do **not** reserve stock: with ten units available, putting two in a cart
+leaves ten. Approving checkout reduces stock to eight and logs a `-2` movement.
+A decline leaves stock and the cart unchanged. Cancelling a placed order restores
+ten and logs `+2` once. Deducting on cart addition would need expiring reservations
+and a release process so abandoned carts do not permanently exhaust inventory.
+
+The checkout action locks the customer and cart, then variants in ascending ID
+order. It validates every line before writing anything. Server-issued checkout
+keys make retries return the same order without deducting twice. A changed cart,
+price or shipping quote requires reviewing the new totals. Stock itself is checked
+under the lock, rather than treated as reserved by an earlier quote.
+
+Receipts live at `/orders/{number}` and owned, paginated history at `/orders` (also
+linked from Account). A placed order can be cancelled with an inline confirmation;
+its record remains in the database. Fulfilment administration is the next milestone.
+Tests include real separate-process PostgreSQL last-unit, checkout-retry and
+cancellation races. Keep using the dedicated `tabletop_supply_test` database.
 
 ## Mail and queues
 
@@ -237,7 +279,7 @@ Reference: [GitHub Actions overview](https://docs.github.com/en/actions/get-star
 
 ## Next milestone
 
-Stage 1 provides the responsive Studio Supply homepage and shared components.
-Next, model the catalogue and seed 12 fictional products. Complete browsing,
-accounts, variants, cart, and simulated checkout before provisioning AWS. Follow
-the sequence and completion gates in `docs/IMPLEMENTATION_PLAN.md`.
+Stages 1–4 provide the storefront, catalogue, accounts/carts and complete simulated
+checkout with orders/inventory. Stage 5 adds protected administration and order
+fulfilment. Development remains local; follow the sequence and completion gates
+in `docs/IMPLEMENTATION_PLAN.md` before provisioning AWS.

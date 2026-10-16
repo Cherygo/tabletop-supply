@@ -123,6 +123,31 @@ components:
     textColor: "{colors.store-ink}"
     rounded: "{rounded.rectangle}"
     padding: "24px"
+  card-cart-action:
+    backgroundColor: "transparent"
+    textColor: "{colors.store-accent}"
+    rounded: "{rounded.rectangle}"
+    size: "44px"
+  purchase-disabled:
+    backgroundColor: "{colors.store-line}"
+    textColor: "{colors.store-muted}"
+    rounded: "{rounded.rectangle}"
+  checkout-field:
+    backgroundColor: "transparent"
+    textColor: "{colors.store-ink}"
+    rounded: "{rounded.rectangle}"
+    padding: "10px 12px"
+    height: "48px"
+  checkout-summary:
+    backgroundColor: "{colors.store-surface}"
+    textColor: "{colors.store-ink}"
+    rounded: "{rounded.rectangle}"
+    padding: "28px"
+  receipt-row:
+    backgroundColor: "transparent"
+    textColor: "{colors.store-ink}"
+    rounded: "{rounded.rectangle}"
+    padding: "24px 0"
 ---
 
 # Design System: Tabletop Supply — Studio Supply
@@ -185,7 +210,7 @@ The palette is warm and quiet, leaving the photographs' walnut, ivory, and slate
 - **Navigation:** quiet links, small text actions, and related interface text.
 - **Wordmark:** semibold uppercase identity. It reduces to 16px with `.13em` tracking below the desktop navigation breakpoint, then 13px with `.14em` tracking at 460px and below.
 
-Prices use tabular numerals. Supporting text is smaller than product labels; demo disclosure remains normal readable copy rather than a decorative eyebrow.
+Prices use tabular numerals and exactly two decimals throughout the storefront, cart, checkout, and order records. Display EUR with its symbol and no “From” prefix; catalogue cards show the lowest active variant price. Supporting text is smaller than product labels; demo disclosure remains normal readable copy rather than a decorative eyebrow.
 
 ## Layout
 
@@ -203,6 +228,8 @@ Products open on dedicated pages. The homepage retains expandable kit contents a
 
 Account forms remain centered in a single readable column; cart and account pages use the shared container. Desktop cart rows pair a 120px square photograph with flexible information and a separate line total; the list sits beside a 300px summary with a 64px gap. The gap reduces to 32px at 1100px. At 1023px and below, the summary is 270px wide with a 24px gap, photographs become 88px, and line totals move beneath the information. At 760px and below, the summary follows the list, page headings reduce from 36px to 30px, form gaps tighten from 24px to 20px, and row names reduce from 18px to 16px. At 380px and below, row photographs become 72px, row gaps 14px, and quantity controls wrap with an 8px gap. These are observed account/cart adaptations within the incumbent world.
 
+Checkout and receipts reuse the shared container with a flexible detail column beside a 380px summary and a 72px gap. At 1023px and below, the summary becomes 320px with a 32px gap; at 760px and below, it follows the details in one column with a 36px gap. Checkout details have a 600px maximum measure on wider screens. Contact, delivery, and demo-payment fieldsets use a 36px separation; city/postal fields share two columns with a 20px gap, tightening to 14px on small screens. Summary padding steps from 28px to 24px to 20px at these breakpoints. Checkout/order headings reduce from 36px to 30px on small screens. Receipt rows use 88px photographs and 20px gaps; on small screens they use 64px photographs, 14px gaps, and move line totals below the item information. Order-history rows move from four columns to two at 760px and below, preserving number, date, status, total, and receipt link.
+
 ## Elevation & Depth
 
 The interface uses no box shadows. Light tonal differences, thin boundaries, and spacing establish UI separation. Perspective, sunlight, and texture inside the photographs supply the substantial depth. Product cards remain flat at rest and on hover.
@@ -215,20 +242,21 @@ The interface uses no box shadows. Light tonal differences, thin boundaries, and
 
 Controls, fields, photographs, and content panels have square corners. Thin neutral borders describe secondary controls and separation without enclosing every content block.
 
-Interface icons are original inline SVG geometry with rounded stroke ends and joins (1.5 stroke width in a 24-unit viewBox). Default icons are 22px. Icon-only controls retain a minimum 44px target even when the glyph is smaller. Product cards use the product name itself as the interaction cue, without an inspection icon.
+Interface icons are original inline SVG geometry with rounded stroke ends and joins (1.5 stroke width in a 24-unit viewBox). Default icons are 22px. Icon-only controls retain a minimum 44px target even when the glyph is smaller. Product names retain the hover/focus inspection cue; a separate cart SVG identifies purchase actions on cards and the product page.
 
 ## Components
 
 ### Buttons
 
-Direct, rectangular actions with enough room for an arrow.
+Direct, rectangular actions with room for a contextual SVG.
 
-- **Primary:** clay fill, white text, square corners, minimum height (48px), and the frontmatter padding. An inline arrow shares the text color.
+- **Primary:** clay fill, white text, square corners, minimum height (48px), and the frontmatter padding. Inline arrows identify navigation; cart SVGs identify product purchase actions and share the text color.
 - **Secondary:** transparent fill, charcoal text, and a stone-line border (1px). Hover uses the mineral surface.
 - **Hover / Focus:** filled actions deepen their clay color. Background and color transition over 180ms using the shared easing. Keyboard focus uses a clay outline (2px) offset outside the control (5px).
 - **Icon-only:** transparent, square control with minimum width and height (44px), compact padding, and mineral-surface hover over 160ms.
 - **Text action:** clay text, no enclosing border, minimum height (44px), and an underline on hover with a 5px offset.
 - **Disabled:** the shared button rule lowers opacity to .5 and uses a not-allowed cursor. Filter submission and quantity controls use this state while requests run or quantity reaches a limit.
+- **Purchase disabled:** the product Add to cart action stays visible for unavailable variants with stone-line fill/border, muted text, full opacity, and a not-allowed cursor. Disabled checkout submission uses the same neutral treatment.
 
 ### Cards / Containers
 
@@ -239,7 +267,9 @@ Physical objects first, with labels directly underneath.
 - **Shadow Strategy:** none; follow the Object Depth Rule.
 - **Border:** no card enclosure.
 - **Internal Padding:** no outer card padding. Metadata begins below the image (14px on desktop; 12px on stacked layouts).
-- **States:** the entire product image/name/price region is one link to the dedicated product page. Its accessible name includes the product name, price, “from” for products with multiple variants, and out-of-stock status when applicable. Stock text is also visible below the metadata. Hover gently enlarges only the photo (`scale(1.035)`) over 500ms. Hover and keyboard focus turn the product name clay and draw a clay underline (1px thick, 5px offset); focus also retains the shared outline around the full link. No replacement inspection icon is used.
+- **States:** the entire product image/name/price region is one link to the dedicated product page. Its accessible name includes the product name, two-decimal price, and out-of-stock status when applicable. Hover gently enlarges only the photo (`scale(1.035)`) over 500ms. Hover and keyboard focus turn the product name clay and draw a clay underline (1px thick, 5px offset); focus also retains the shared outline around the full link.
+- **Purchase action:** a separate square cart-SVG target (44px) sits below the metadata beside a readable “Choose options” or “Add to cart” hint. Multiple active variants link to the product page for selection; a single available variant adds one item. The target uses clay text, a stone-line border, and mineral hover with a clay border. Processing disables direct addition; server failures appear as clay alerts beneath the actions.
+- **Unavailable:** fade only the image to .45 opacity with .65 grayscale, keeping product text readable. “Out of stock” uses semibold clay text; the cart target stays visible, muted, disabled, and on a mineral surface. The image/metadata link remains available for inspection.
 
 ### Inputs / Fields
 
@@ -264,7 +294,7 @@ Product information places the name, selected EUR price, and description before 
 
 Variants are native radio choices in bordered rows with a minimum height (56px). Each row displays its name and EUR price; out-of-stock choices remain selectable for inspection and carry explicit stock text. Selected rows use a clay border and mineral fill, with a clay radio accent. Selecting a variant updates the URL and obtains its price, SKU, options, and stock from the server. During the request, the fieldset disables and status text reads “Updating selection…”.
 
-Availability appears as readable status text with the available count or “Out of stock”. Quantity is a bordered group with labelled numeric input and 44px decrease/increase buttons. It appears only for an in-stock variant, clamps to one through the allowed quantity limit, and resets to one on variant changes. The upper limit is the smaller of 99 and current displayed stock. An in-stock selection exposes a primary “Add to cart” action and a text “View cart” link. While adding, the action reads “Adding…” and disables alongside variant and quantity controls. Quantity or variant failures appear in clay alert text below the action; successful additions reset quantity to one and announce confirmation in the shared status strip. Server validation determines the accepted quantity and current price; adding does not reserve stock.
+Availability appears as readable status text with the available count or a semibold clay “Out of stock”. Quantity is a bordered group with labelled numeric input and 44px decrease/increase buttons. It appears only for an in-stock variant, clamps to one through the allowed quantity limit, and resets to one on variant changes. The upper limit is the smaller of 99 and current displayed stock. “Add to cart” uses a cart SVG; the action and text “View cart” link stay visible for every selection. Unavailable variants retain a grey disabled purchase action. While adding, the action reads “Adding…” and disables alongside variant and quantity controls. Quantity or variant failures appear in clay alert text below the action; successful additions reset quantity to one and announce confirmation in the shared status strip. Server validation determines the accepted quantity and current price; adding does not reserve stock.
 
 ### Navigation
 
@@ -276,7 +306,7 @@ Sign-in, registration, reset-link request, and new-password forms share a center
 
 Field failures use the shared clay text and invalid-field border, associate the message with its input, and focus the first invalid field after a response. Password fields clear after success or failure. While submitting, the primary action disables and reads “Please wait…”. Reset-token failures use a clay alert. Successful reset requests and other account/cart confirmations appear in the shared mineral status strip (14px text, 16px vertical padding, status role).
 
-Account details show Name and Email in plain ruled label/value rows (maximum 640px), with wrapping email text. A clay “View your cart” link and bordered “Sign out” button follow; sign-out disables and reads “Signing out…” while submitting. This surface shares the storefront header and footer rather than introducing a dashboard shell.
+Account details show Name and Email in plain ruled label/value rows (maximum 640px), with wrapping email text. A clay “View your cart” link and bordered “Order history” and “Sign out” actions follow; sign-out disables and reads “Signing out…” while submitting. This surface shares the storefront header and footer rather than introducing a dashboard shell.
 
 ### Cart Rows and Summary
 
@@ -284,7 +314,23 @@ The cart heading pairs “Your cart” with a readable total item count. A popul
 
 Quantity accepts one through the smaller of 99 and available stock. Update disables when unchanged or while either row request runs, and reads “Updating…” during submission; remove reads “Removing…”. Rejected quantity edits retain the attempted value, show an associated clay alert, and focus that row's input. Stock changes and unavailable or inactive selections remain visible with an explicit issue. Lines with no available quantity show their retained quantity as text and keep Remove available; the layout never hides them as if removal had succeeded.
 
-The mineral summary panel contains a plain “Summary” heading and ruled Subtotal row, followed by issue feedback when needed and explicit checkout-unavailable/no-stock-reservation copy. Guests see a sign-in explanation and primary “Sign in” link; everyone has “Continue shopping”. There is no checkout action, shipping amount, or invented total. The empty cart replaces rows and summary with a readable heading, brief explanation, and “Browse accessories” recovery action. Guest/account persistence and login/registration merging retain these same controls and visual states.
+The mineral summary panel contains a plain “Summary” heading and ruled Subtotal row, followed by issue feedback when needed. Supporting text names €5.00 shipping within Bulgaria and explains that stock is checked when placing the demo order. A primary “Continue to checkout” action appears for account holders; guests see the sign-in explanation and “Sign in to checkout”. Carts with issues retain a disabled “Checkout unavailable” action. Everyone has “Continue shopping”. The cart shows its subtotal rather than a checkout grand total. The empty cart replaces rows and summary with a readable heading, brief explanation, and “Browse accessories” recovery action. Guest/account persistence and login/registration merging retain these same controls and visual states.
+
+### Demo Checkout
+
+The conventional single-page form continues the existing Studio Supply system. A clear demo disclosure states that no payment is taken, nothing is shipped, and fictional details should be used. The form contains Contact, Delivery address, and Demo payment fieldsets; “Use example details” supplies a fictional identity and Sofia address. Country is the ordinary single-option Bulgaria select. Approve/decline radio choices simulate a result without collecting card details.
+
+Fields have visible labels (14px), square stone-line boundaries, transparent fill, charcoal text, 48px height, and 10px/12px insets. Clay invalid borders and associated error text identify problems. Native inputs and selects retain visible keyboard focus; fieldsets disable while placing the order. A clay-bordered “Review your checkout” alert provides recovery copy and a return-to-cart link for cart issues; failed submissions focus the first invalid field or the alert.
+
+The mineral “Your order” panel shows square product thumbnails (56px), names, variants, quantities, line totals, and a ruled Subtotal / Shipping · Bulgaria / Total breakdown. A larger total (20px) is separated with a neutral rule. A labelled demo-acknowledgement checkbox precedes the full-width “Place demo order” action with its two-decimal EUR total; submission reads “Placing order…” and disables. “Edit cart” remains the recovery path. Declines and invalid details return actionable feedback within this same form.
+
+### Order Receipts and History
+
+Receipts show the order number, date, a neutral bordered status label, immutable item details, SKU/unit price/quantity/line totals, and the saved contact/delivery address. Their mineral summary repeats the saved subtotal, shipping, and total. Placed receipts reiterate the simulation; cancelled receipts state that stock was restored and the record remains.
+
+Eligible receipts expose “Cancel demo order” as an inline text action. It expands into a plain confirmation with a secondary “Confirm cancellation” button and “Keep order” recovery action, rather than opening a dialog. Submitting reads “Cancelling…” and disables the confirmation controls; failures use the existing clay alert treatment. “Continue shopping” follows the summary.
+
+Order history uses ruled rows with an underlined order-number link, date, readable status, tabular total, and “View order” action. Its empty state uses a plain heading, brief guidance, and “Browse accessories”; longer histories reuse the established pagination treatment. No new dashboard chrome, palette, or motion language is introduced.
 
 ### Expandable Kit Contents
 
@@ -307,6 +353,7 @@ Use the implemented responsive image pattern: defined dimensions, `srcset`, obje
 - **Do** use the same locally served Albert Sans family for display, body, and interface text.
 - **Do** preserve visible keyboard focus, accessible expanded states, and reduced-motion behavior.
 - **Do** visibly identify fictional products, imagery, and illustrative prices as demo content.
+- **Do** show EUR prices with exactly two decimals, keep purchase cart SVGs separate from product inspection links, and preserve explicit unavailable states.
 
 ### Don't:
 
@@ -315,5 +362,6 @@ Use the implemented responsive image pattern: defined dimensions, `srcset`, obje
 - **Don't** replace material photography with decorative interface texture.
 - **Don't** add entrance animations or retain product-photo scaling for reduced-motion users.
 - **Don't** treat this homepage's sequence as a mandatory layout for every future surface.
+- **Don't** add a “From” prefix, hide an unavailable product's purchase action, or collect real payment details in demo checkout.
 
-Extraction sources: `resources/css/app.css`, `resources/js/components/storefront/`, `resources/js/pages/Welcome.vue`, `resources/js/pages/Catalogue.vue`, `resources/js/pages/Product.vue`, `resources/js/pages/auth/AuthForm.vue`, `resources/js/pages/Cart.vue`, `resources/js/pages/Account.vue`, `resources/views/errors/404.blade.php`, `vite.config.js`, and `resources/views/app.blade.php`. The original visual system remains grounded in the homepage review; stage-2 behavior and responsive layouts were checked against the final captures and `VERIFICATION.json` in `.impeccable/review/catalogue-stage2/`. Stage-3 account/cart behavior and responsive layouts are recorded against the final captures and `VERIFICATION.json` in `.impeccable/review/accounts-cart/`. Checkout, dialogs, and admin patterns remain unspecified. This extension preserves incumbent palette, fonts, spacing, typography, and sidecar color/type/ramp values; it removes the superseded circular inspection-arrow component and its unused circle token. Pre-existing detector omissions and extraction limits are reported in that review directory's `DOCUMENTATION.md` rather than silently repaired. Synthetic dice limitations remain asset limitations, not system rules.
+Extraction sources: `resources/css/app.css`, `resources/js/components/storefront/`, `resources/js/pages/Welcome.vue`, `resources/js/pages/Catalogue.vue`, `resources/js/pages/Product.vue`, `resources/js/pages/auth/AuthForm.vue`, `resources/js/pages/Cart.vue`, `resources/js/pages/Account.vue`, `resources/js/pages/Checkout.vue`, `resources/js/pages/orders/`, `resources/js/utils/money.js`, `config/store.php`, `resources/views/errors/404.blade.php`, `vite.config.js`, and `resources/views/app.blade.php`. The original visual system remains grounded in the homepage review; stage-2 behavior and responsive layouts were checked against the final captures and `VERIFICATION.json` in `.impeccable/review/catalogue-stage2/`. Stage-3 account/cart behavior and responsive layouts are recorded against the final captures and `VERIFICATION.json` in `.impeccable/review/accounts-cart/`. Stage-4 checkout/order, price, cart-action, and unavailable patterns are derived from the shipped source and the ship verdict in `.impeccable/review/checkout-stage4/FINISH_REVIEW.md`, which records the 16 supplied captures; this documentation pass did not run a browser. Dialog and admin patterns remain unspecified. This extension preserves incumbent palette, fonts, spacing, typography, sidecar ramps, and image provenance. Pre-existing detector omissions and extraction limits remain reported in the review documentation rather than silently repaired. Synthetic dice limitations remain asset limitations, not system rules.

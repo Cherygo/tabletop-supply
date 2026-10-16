@@ -1,0 +1,145 @@
+{
+  "capture_tool": "T3 collaborative preview_snapshot(save=true)",
+  "capture_note": "Desktop screenshots are normalized by the preview tool to 1280px PNG width. For example desktop.png was captured at CSS viewport 1440\u00d71581 and saved by the tool as 1280\u00d71405; the parent copied the PNG unchanged. user-1280.png is an independent 1280px viewport capture. Fonts/images were settled and the document scrolled to top before captures. Primary review captures were made 14 October; final code checks and the direct-add browser check completed 16 October 2026.",
+  "captures": [
+    {
+      "file": "desktop.png",
+      "css_viewport_width": 1440,
+      "png_width": 1280,
+      "png_height": 1405,
+      "full_page": true,
+      "horizontal_overflow": false
+    },
+    {
+      "file": "user-1280.png",
+      "css_viewport_width": 1280,
+      "png_width": 1280,
+      "png_height": 1581,
+      "full_page": true,
+      "horizontal_overflow": false
+    },
+    {
+      "file": "mobile.png",
+      "css_viewport_width": 390,
+      "png_width": 780,
+      "png_height": 4514,
+      "full_page": true,
+      "horizontal_overflow": false
+    },
+    {
+      "file": "narrow-320.png",
+      "css_viewport_width": 320,
+      "png_width": 640,
+      "png_height": 4738,
+      "full_page": true,
+      "horizontal_overflow": false
+    },
+    {
+      "file": "validation-mobile.png",
+      "css_viewport_width": 390,
+      "png_width": 780,
+      "png_height": 4654,
+      "full_page": true,
+      "horizontal_overflow": false
+    },
+    {
+      "file": "declined-mobile.png",
+      "css_viewport_width": 390,
+      "png_width": 780,
+      "png_height": 4906,
+      "full_page": true,
+      "horizontal_overflow": false
+    },
+    {
+      "file": "receipt-desktop.png",
+      "css_viewport_width": 1440,
+      "png_width": 1280,
+      "png_height": 1080,
+      "full_page": true,
+      "horizontal_overflow": false
+    },
+    {
+      "file": "receipt-mobile.png",
+      "css_viewport_width": 390,
+      "png_width": 780,
+      "png_height": 3324,
+      "full_page": true,
+      "horizontal_overflow": false
+    },
+    {
+      "file": "receipt-narrow-320.png",
+      "css_viewport_width": 320,
+      "png_width": 640,
+      "png_height": 3226,
+      "full_page": true,
+      "horizontal_overflow": false
+    },
+    {
+      "file": "history-mobile.png",
+      "css_viewport_width": 390,
+      "png_width": 780,
+      "png_height": 1600,
+      "full_page": true,
+      "horizontal_overflow": false
+    },
+    {
+      "file": "catalogue-desktop.png",
+      "css_viewport_width": 1440,
+      "png_width": 1280,
+      "png_height": 1541,
+      "full_page": true,
+      "horizontal_overflow": false
+    },
+    {
+      "file": "catalogue-mobile.png",
+      "css_viewport_width": 390,
+      "png_width": 780,
+      "png_height": 4004,
+      "full_page": true,
+      "horizontal_overflow": false
+    },
+    {
+      "file": "catalogue-narrow-320.png",
+      "css_viewport_width": 320,
+      "png_width": 640,
+      "png_height": 3852,
+      "full_page": true,
+      "horizontal_overflow": false
+    },
+    {
+      "file": "out-of-stock-mobile.png",
+      "css_viewport_width": 390,
+      "png_width": 780,
+      "png_height": 3558,
+      "full_page": true,
+      "horizontal_overflow": false
+    },
+    {
+      "file": "cancelled-mobile.png",
+      "css_viewport_width": 390,
+      "png_width": 780,
+      "png_height": 3152,
+      "full_page": true,
+      "horizontal_overflow": false
+    },
+    {
+      "file": "cart-mobile.png",
+      "css_viewport_width": 390,
+      "png_width": 780,
+      "png_height": 2078,
+      "full_page": true,
+      "horizontal_overflow": false
+    }
+  ],
+  "browser_checks": [
+    "Example details fill fictional checkout fields.",
+    "Missing demo acknowledgement returns a friendly field message and focused error summary.",
+    "Declined simulated payment preserves cart and stock, with approval recovery.",
+    "Approval creates owned receipt/history and clears cart.",
+    "Cancellation retains order and restores stock once.",
+    "Unavailable product Add to cart is disabled with rgb(213,214,207) background.",
+    "Multi-variant cart icon opens product options.",
+    "Single-variant card icon adds one item, displays \u20ac12.50 and leaves stock unchanged; temporary local fixture removed after verification."
+  ],
+  "detector": "Ran once; detector.json contains advisory incumbent design-system palette/type drift. No primary findings."
+}

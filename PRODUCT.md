@@ -26,8 +26,9 @@ with five categories, 12 products and 23 variants, and dedicated product pages.
 Search, URL filters/sort, pagination, galleries, variant selection, EUR prices,
 and demo stock are implemented. Registration, session login/logout, password
 reset, account navigation, and PostgreSQL guest/account carts with merging are
-implemented. Checkout and inventory transactions remain future work. The next
-milestone is simulated checkout and orders.
+implemented. Account-required simulated checkout, immutable orders/history,
+stock movements, and cancellation are implemented. EUR, Bulgaria and €5.00 flat
+shipping are the confirmed checkout settings. The next milestone is administration.
 
 ## Capabilities and Constraints
 
@@ -52,7 +53,11 @@ The user approved proceeding with a combination of the original Studio Supply
 and its photography-led composition (options 1 and 2 in the refinement gallery).
 Preserve the homepage's hero → selected products → featured banner rhythm. The
 user requested replacing circular product arrows with product-name hover/focus
-underlines, keeping the whole card clickable. They also requested removing
+underlines, keeping the photograph and metadata clickable. Cart glyphs identify
+purchase actions separately: choose options for multiple variants, add directly
+for a single variant. Prices always have two decimals without “From”; out-of-stock
+cards fade imagery and show a clear label, while product purchase buttons stay
+visible, grey and disabled for unavailable variants. They also requested removing
 decorative taglines, the footer disclaimer paragraph,
 and the promotional banner price. Keep the short top demo notice. Products open
 on their own pages rather than inline previews. The second banner can highlight

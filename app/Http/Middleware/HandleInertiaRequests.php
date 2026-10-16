@@ -45,6 +45,9 @@ class HandleInertiaRequests extends Middleware
             'storeRoutes' => [
                 'home' => route('home', absolute: false),
                 'catalogue' => route('catalogue.index', absolute: false),
+                'checkout' => route('checkout.create', absolute: false),
+                'placeOrder' => route('checkout.store', absolute: false),
+                'orders' => route('orders.index', absolute: false),
                 'cart' => route('cart.index', absolute: false),
                 'addToCart' => route('cart.store', absolute: false),
                 'account' => route('account', absolute: false),

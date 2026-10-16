@@ -31,6 +31,7 @@ class ProductData
             'price_minor' => $product->price_minor,
             'in_stock' => $product->in_stock,
             'variant_count' => $product->variant_count,
+            'cart_variant_id' => $product->variant_count === 1 ? (int) $product->cart_variant_id : null,
             'image' => $product->images->isNotEmpty() ? self::image($product->images->first()) : null,
         ];
     }

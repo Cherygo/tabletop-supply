@@ -18,7 +18,7 @@ class CartData
             $issue = ! $published ? 'This item is no longer available.' : ($variant->stock_quantity === 0 ? 'Out of stock.' : ($item->quantity > $variant->stock_quantity ? 'Only '.$variant->stock_quantity.($variant->stock_quantity === 1 ? ' is' : ' are').' available. Reduce the quantity.' : null));
 
             return [
-                'id' => $item->id, 'name' => $product->name, 'variant_name' => $variant->name,
+                'id' => $item->id, 'variant_id' => $variant->id, 'name' => $product->name, 'variant_name' => $variant->name,
                 'product_url' => $published ? route('products.show', ['product' => $product, 'variant' => $variant->id], absolute: false) : null,
                 'image' => $product->images->isNotEmpty() ? ProductData::image($product->images->first()) : null,
                 'quantity' => $item->quantity, 'price_minor' => $variant->price_minor,

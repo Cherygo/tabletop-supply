@@ -132,4 +132,15 @@ class CatalogueTest extends TestCase
             ->where('products.0.name', 'Updated Aether Set')
             ->where('products.0.url', '/products/aether-dice-set'));
     }
+
+    public function test_cards_offer_direct_add_only_for_one_active_variant(): void
+    {
+        $product = $this->product('Single', 1200);
+        $variant = $product->variants()->first();
+        $this->get(route('catalogue.index'))->assertInertia(fn (Assert $page) => $page->where('products.data.0.cart_variant_id', $variant->id));
+        ProductVariant::factory()->for($product)->create(['name' => 'Archived', 'is_active' => false]);
+        $this->get(route('catalogue.index'))->assertInertia(fn (Assert $page) => $page->where('products.data.0.cart_variant_id', $variant->id));
+        ProductVariant::factory()->for($product)->create(['name' => 'Large']);
+        $this->get(route('catalogue.index'))->assertInertia(fn (Assert $page) => $page->where('products.data.0.cart_variant_id', null));
+    }
 }

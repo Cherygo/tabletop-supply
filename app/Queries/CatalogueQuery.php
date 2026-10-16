@@ -13,12 +13,12 @@ class CatalogueQuery
     {
         $prices = ProductVariant::query()
             ->where('is_active', true)
-            ->selectRaw('product_id, MIN(price_minor) AS price_minor, BOOL_OR(stock_quantity > 0) AS in_stock, COUNT(*) AS variant_count')
+            ->selectRaw('product_id, MIN(price_minor) AS price_minor, BOOL_OR(stock_quantity > 0) AS in_stock, COUNT(*) AS variant_count, MIN(id) AS cart_variant_id')
             ->groupBy('product_id');
 
         $query = Product::query()
             ->joinSub($prices, 'variant_prices', 'products.id', '=', 'variant_prices.product_id')
-            ->select('products.*', 'variant_prices.price_minor', 'variant_prices.in_stock', 'variant_prices.variant_count')
+            ->select('products.*', 'variant_prices.price_minor', 'variant_prices.in_stock', 'variant_prices.variant_count', 'variant_prices.cart_variant_id')
             ->where('products.is_published', true)
             ->with(['category', 'images']);
 

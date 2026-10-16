@@ -11,7 +11,7 @@ Mode: persuade. Scope: stage 2 homepage cleanup and catalogue integration.
 Authority: the user selected a combination of original Studio Supply and Object-led;
 the two screenshots are visual references for this hybrid, not a single identical
 viewport to duplicate. Use their hero → product shelf → featured banner sequence.
-Read featured products from the stage-2 catalogue; stage 3 adds account/cart navigation, while checkout is a later milestone.
+Read featured products from the stage-2 catalogue; stages 3–4 add account/cart navigation and simulated checkout.
 
 ## Direction contract
 THESIS: A contemporary design shop for the table. Physical objects carry the

@@ -1,6 +1,6 @@
 # Tabletop Supply — implementation sequence
 
-Updated 14 October 2026. This is the execution roadmap, not a report of finished
+Updated 16 October 2026. This is the execution roadmap, not a report of finished
 features. `PROJECT_PLAN.md` remains the detailed product and business-rule plan;
 `README.md` describes what can actually run today.
 
@@ -9,8 +9,8 @@ features. `PROJECT_PLAN.md` remains the detailed product and business-rule plan;
 - Laravel, PostgreSQL, Vue/Inertia, Vite, and Tailwind are installed.
 - The private GitHub repository and CI workflow exist. CI checks formatting,
   PostgreSQL migrations, backend tests, and the frontend build. Deployment is not
-  configured. Catalogue, accounts and cart tests cover stages 2 and 3, including
-  separate-connection cart races. Checkout inventory rules are future work.
+  configured. Catalogue, account, cart and checkout/order tests cover stages 2–4,
+  including separate-connection cart, last-unit checkout, retry and cancellation races.
 - Local PostgreSQL can run through Compose or the native helper. PHP, Vite, and
   the queue worker currently run on the host; there is no release container yet.
 - The Studio Supply homepage and shared Vue components are implemented (stage 1),
@@ -19,7 +19,8 @@ features. `PROJECT_PLAN.md` remains the detailed product and business-rule plan;
   and 14 image records in PostgreSQL, URL search/filter/sort and pagination,
   and dedicated product pages with galleries/specifications/availability.
   Stage 3 adds session accounts, password reset, guest/account carts and login
-  merging. Simulated checkout remains future work.
+  merging. Stage 4 adds Bulgaria/€5.00 demo checkout, immutable order snapshots,
+  history, stock movements and cancellation. Administration is next.
 
 The visual references are `public/designs/05-studio-supply.png` and
 `public/designs/studio-object-led.png`. Preserve their light neutral surfaces,
@@ -52,7 +53,7 @@ Create categories, products, variants, and product-image records using migration
 factories, and seeders. Enforce unique SKUs, store prices as integer minor units,
 and keep variant stock separate from the marketing product. Use optimized images
 and fictional descriptions/specifications. EUR is the chosen demo currency.
-Delivery region and fixed shipping must be recorded before checkout implementation.
+The confirmed delivery region is Bulgaria, with €5.00 flat shipping.
 
 Build the catalogue and product pages: pagination, URL-based search/filter/sort,
 image galleries, specifications, variant selection, quantities, and availability.
@@ -71,7 +72,7 @@ cart line per variant and server-side ownership, quantities, and pricing.
 **Complete when:** cart changes persist, duplicate variants combine correctly,
 guest/account merging works, and another user cannot access the cart.
 
-### 4. Implement simulated checkout, inventory, and orders
+### 4. Complete: implement simulated checkout, inventory, and orders
 
 Build contact/address entry, server-calculated totals, fixed shipping, confirmation,
 and order history. Clearly label the demo purchase and use fictional customer data.
@@ -225,9 +226,10 @@ CI runs on pushes throughout; CD starts only at milestone 12. Recheck current
 package compatibility and AWS details at implementation time. Completion gates
 determine readiness; this plan makes no calendar or cost guarantees.
 
-The next implementation target is milestone 4: simulated checkout, atomic
-inventory changes, and orders. Product quantity selection now adds real cart
-lines; current carts never reserve or decrement stock.
+The next implementation target is milestone 5: protected administration and order
+fulfilment. Stage 4 checkout is local and simulated, with Bulgaria/€5.00 shipping.
+Carts do not reserve stock; successful checkout deducts inventory atomically,
+and cancellation restores it once. No AWS resources or deployment are configured.
 
 ## Verified deployment references
 

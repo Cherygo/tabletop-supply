@@ -29,7 +29,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 12 fictional products, 5 categories, 23 active SKU variants, EUR integer prices,
 PostgreSQL JSONB and constraints. URL filters and variant selection. Show loading,
 empty/error, unavailable, out-of-stock and missing-image states. Stock is demo
-data. Stage 3 adds accounts/carts; checkout and real transactions are absent.
+data. Stages 3–4 add accounts/carts and simulated checkout; real transactions are absent.
 Product cards use name underline cues instead of circular arrows; whole cards
 remain links. Product pages can add available variants to persistent carts. Preserve
 the small top demo notice, remove requested footer/tagline/banner-price text.

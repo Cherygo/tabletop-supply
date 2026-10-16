@@ -66,13 +66,13 @@ function setQuantity(value) {
                             </label>
                         </fieldset>
                     </form>
-                    <p class="availability" role="status">{{ selection.processing ? 'Updating selection…' : availability ? 'In stock · ' + selectedVariant.stock_quantity + ' available' : 'Out of stock' }}</p>
+                    <p :class="{ 'availability--unavailable': !availability }" class="availability" role="status">{{ selection.processing ? 'Updating selection…' : availability ? 'In stock · ' + selectedVariant.stock_quantity + ' available' : 'Out of stock' }}</p>
                     <div v-if="availability" class="quantity-field"><label for="product-quantity">Quantity</label><div class="quantity-control">
                         <button type="button" aria-label="Decrease quantity" :disabled="quantity <= 1 || selection.processing || addition.processing" @click="setQuantity(quantity - 1)"><StoreIcon name="minus" /></button>
                         <input id="product-quantity" v-model.number="quantity" type="number" min="1" :max="Math.min(99, selectedVariant.stock_quantity)" :disabled="selection.processing || addition.processing" @change="setQuantity(quantity)" />
                         <button type="button" aria-label="Increase quantity" :disabled="quantity >= Math.min(99, selectedVariant.stock_quantity) || selection.processing || addition.processing" @click="setQuantity(quantity + 1)"><StoreIcon name="plus" /></button>
                     </div></div>
-                    <form v-if="availability" class="add-to-cart" @submit.prevent="addToCart"><StoreButton type="submit" :disabled="addition.processing || selection.processing">{{ addition.processing ? 'Adding…' : 'Add to cart' }}</StoreButton><Link :href="page.props.storeRoutes.cart" class="text-button">View cart</Link></form>
+                    <form class="add-to-cart" @submit.prevent="addToCart"><StoreButton type="submit" :disabled="!availability || addition.processing || selection.processing"><StoreIcon name="cart" />{{ addition.processing ? 'Adding…' : 'Add to cart' }}</StoreButton><Link :href="page.props.storeRoutes.cart" class="text-button">View cart</Link></form>
                     <p v-if="addition.errors.quantity || addition.errors.variant_id" class="form-error" role="alert">{{ addition.errors.quantity || addition.errors.variant_id }}</p>
                     <p class="product-sku">SKU {{ selectedVariant.sku }}</p>
                     <section class="product-specifications" aria-labelledby="specifications-title"><h2 id="specifications-title">Specifications</h2><dl><div v-for="(value, label) in product.specifications" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div></dl><dl class="selected-options"><div v-for="(value, label) in selectedVariant.options" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div></dl></section>

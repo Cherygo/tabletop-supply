@@ -30,7 +30,10 @@ the actual setup. The plan describes future work, not implemented features.
   Guest cart identifiers use an encrypted HttpOnly cookie lasting 30 days and a
   hashed database token; account carts persist independently of sessions. Carts
   use current server prices, validate quantity/stock and do not reserve inventory.
-  Simulated checkout and orders are next. SSR is disabled.
+  Account-required simulated checkout, immutable order snapshots/history,
+  atomic stock deductions, movement records and cancel-once restocking are
+  implemented. Bulgaria is the chosen delivery region, with EUR and €5.00 flat
+  shipping configured in `config/store.php`. SSR is disabled.
 - Five unapproved desktop image mockups live in `.impeccable/mocks/decision/`,
   with a local comparison gallery in `public/designs/index.html`. These are
   exploration artifacts, not implemented storefronts. Read `PRODUCT.md` for the
@@ -40,8 +43,7 @@ the actual setup. The plan describes future work, not implemented features.
   photography-led compositions (options 1 and 2): hero, selected products, then a
   featured banner. Preserve that implemented direction using `DESIGN.md`; source
   and shipping image provenance is documented in `docs/ASSETS.md`. Follow
-  `docs/IMPLEMENTATION_PLAN.md` for delivery order; simulated checkout and orders
-  are next.
+  `docs/IMPLEMENTATION_PLAN.md` for delivery order; administration is next.
 - Filament administration is planned and not installed. Verify Laravel/PHP
   compatibility before choosing its version.
 - One application and one PostgreSQL database. Start with database-backed
@@ -75,13 +77,26 @@ subscriptions, many currencies, and Kubernetes are outside the initial scope.
 
 - A product is a marketing page; a variant is a purchasable SKU with its own
   price, options, and stock. Enforce unique SKUs and one cart line per variant.
+- Present EUR prices with exactly two decimals and no “From” prefix. Catalogue
+  cards show the lowest active variant price; multiple variants require selecting
+  options before addition. Use a cart glyph for purchase actions, fade unavailable
+  card imagery while preserving text contrast, and keep the unavailable product
+  Add to cart button visible, grey and disabled.
 - Store money in integer minor units. Recalculate prices, discounts, shipping,
   eligibility, and stock on the server; never trust client totals.
+- Carts do not reserve or decrement stock. Deduct on successful simulated
+  checkout; declines consume nothing. A future reservation feature would require
+  expiry and reliable release of abandoned reservations.
 - Checkout must atomically validate/lock inventory, create immutable order-item
   and address snapshots, record stock movements, and decrement stock.
 - Use a unique checkout key scoped to the customer. Retries must return the same
   order without consuming stock twice. Lock competing variants in a stable order.
 - Cancellation restores stock once and permits only valid order transitions.
+  PostgreSQL triggers protect order snapshots, order-item and stock-movement
+  updates; recreate trigger functions with `CREATE OR REPLACE` because Laravel
+  `migrate:fresh` drops tables but leaves PostgreSQL functions. Keep migration
+  rollback order valid. Test checkout and cancellation races with committed
+  fixtures and independent PostgreSQL connections.
 - Declined simulated purchases create no placed order and consume no stock.
 - Validate every kit slot before adding any kit lines; report the unavailable
   selection without partially adding the kit.
@@ -141,7 +156,8 @@ tests are smoke tests. Catalogue tests cover publication, search,
 filters, pagination, variant ownership/selection, seed repeatability, JSONB,
 and database constraints. Account/cart tests cover login/reset, ownership,
 merging, quantity limits, and simultaneous additions on separate PostgreSQL
-connections; checkout inventory races remain future work.
+connections. Checkout/order tests cover server quotes, snapshots, ownership,
+last-unit races, simultaneous retries and cancel-once restocking.
 
 ## DevOps and AWS direction
 

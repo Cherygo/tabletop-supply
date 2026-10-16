@@ -17,7 +17,7 @@ class CartController extends Controller
 {
     public function index(Request $request, CartManager $carts): Response
     {
-        return Inertia::render('Cart', ['cart' => CartData::from($carts->current($request))]);
+        return Inertia::render('Cart', ['cart' => CartData::from($carts->current($request)), 'shippingMinor' => (int) config('store.shipping_minor'), 'deliveryCountryName' => config('store.delivery_country_name')]);
     }
 
     public function store(AddCartItemRequest $request, CartManager $carts): RedirectResponse
