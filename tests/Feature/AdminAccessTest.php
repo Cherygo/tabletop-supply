@@ -53,6 +53,14 @@ class AdminAccessTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_admin_sign_out_returns_to_the_homepage_and_ends_the_session(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+        $this->post(route('filament.admin.auth.logout'))->assertRedirect(route('home'));
+        $this->assertGuest();
+        $this->get('/admin')->assertRedirect('/admin/login');
+    }
+
     public function test_registration_cannot_assign_admin_fields(): void
     {
         $this->post(route('register.store'), ['name' => 'Demo Player', 'email' => 'player@example.test', 'password' => 'demo1234', 'password_confirmation' => 'demo1234', 'is_admin' => true, 'username' => 'admin'])->assertSessionHasNoErrors();

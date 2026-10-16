@@ -12,7 +12,7 @@ sessions/cache/queues, Vite/Tailwind, lockfiles, local database helpers, and a G
 workflow for formatting, PostgreSQL migrations, tests, and asset builds.
 
 The Studio Supply homepage reads its featured products from PostgreSQL. Browse
-`/accessories` with search, category and starting-price filters, sorting, and
+`/catalog` with search, category and starting-price filters, sorting, and
 pagination. `/products/{slug}` provides galleries, specifications, variant prices,
 stock, and quantity selection. The local seed contains six categories, 12 fictional
 individual products plus the Game Night Kit, 23 variants, and 14 image records, with prices stored as EUR cents.
@@ -231,6 +231,7 @@ refuses username/email collisions, and cannot run in production. Ordinary custom
 registration/reset still requires at least eight characters, a letter, and a number.
 Registration cannot grant administrator access. The default account is created
 explicitly, never by migrations or catalogue seeding.
+Admin sign-out ends the session and returns to the storefront homepage.
 
 Filament **5.10.2** and Livewire **4.4.7** are locked with Laravel 13.36.0/PHP 8.4.
 `composer install` publishes Filament's compiled assets through `filament:upgrade`;

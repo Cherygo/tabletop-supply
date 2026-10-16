@@ -30,6 +30,7 @@ class CatalogueTest extends TestCase
 
     public function test_the_seeded_catalogue_is_paginated_and_filters_are_preserved(): void
     {
+        $this->assertSame('/catalog', route('catalogue.index', absolute: false));
         $this->seed(CatalogueSeeder::class);
         $this->get(route('catalogue.index', ['sort' => 'price-asc']))
             ->assertOk()->assertInertia(fn (Assert $page) => $page

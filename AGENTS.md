@@ -20,7 +20,7 @@ the actual setup. The plan describes future work, not implemented features.
 - Vue 3 and Inertia 3 are installed for the storefront. The homepage renders
   `resources/js/pages/Welcome.vue`, implementing the responsive Studio Supply
   homepage with reusable components in `resources/js/components/storefront`.
-  `resources/views/app.blade.php` is the Inertia document shell. `/accessories`
+  `resources/views/app.blade.php` is the Inertia document shell. `/catalog`
   is the database-backed catalogue and `/products/{slug}` is a
   dedicated product page. Six categories, 12 individual products plus a configurable
   Game Night Kit, 23 SKU variants,
