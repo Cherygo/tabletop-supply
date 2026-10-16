@@ -20,10 +20,12 @@ class CatalogueSchemaTest extends TestCase
     {
         $this->seed(CatalogueSeeder::class);
         $this->seed(CatalogueSeeder::class);
-        $this->assertDatabaseCount('categories', 5);
-        $this->assertDatabaseCount('products', 12);
+        $this->assertDatabaseCount('categories', 6);
+        $this->assertDatabaseCount('products', 13);
         $this->assertDatabaseCount('product_variants', 23);
         $this->assertDatabaseCount('product_images', 14);
+        $this->assertDatabaseCount('kit_slots', 3);
+        $this->assertDatabaseCount('kit_slot_variants', 6);
         $this->assertSame(23, ProductVariant::query()->distinct()->count('sku'));
         $this->assertSame(950, ProductVariant::whereHas('product', fn ($query) => $query->where('slug', 'clear-card-sleeves'))->first()->price_minor);
     }

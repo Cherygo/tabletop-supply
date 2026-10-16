@@ -48,16 +48,27 @@ class CartManager
 
     public function add(Cart $cart, int $variantId, int $quantity): void
     {
-        DB::transaction(function () use ($cart, $variantId, $quantity): void {
+        $this->addMany($cart, [$variantId => $quantity]);
+    }
+
+    public function addMany(Cart $cart, array $quantities): void
+    {
+        DB::transaction(function () use ($cart, $quantities): void {
             $locked = Cart::whereKey($cart->id)->lockForUpdate()->firstOrFail();
-            $variant = ProductVariant::with('product')->find($variantId);
-            if (! $variant) {
-                throw ValidationException::withMessages(['variant_id' => 'This variant is no longer available.']);
+            $variants = ProductVariant::with('product')->whereIn('id', array_keys($quantities))->orderBy('id')->sharedLock()->get()->keyBy('id');
+            $totals = [];
+            foreach ($quantities as $variantId => $quantity) {
+                $variant = $variants->get($variantId);
+                if (! $variant) {
+                    throw ValidationException::withMessages(['variant_id' => 'This variant is no longer available.']);
+                }
+                $line = $locked->items()->where('product_variant_id', $variantId)->first();
+                $totals[$variantId] = ($line?->quantity ?? 0) + $quantity;
+                $this->validateSelection($variant, $totals[$variantId]);
             }
-            $line = $locked->items()->where('product_variant_id', $variantId)->first();
-            $totalQuantity = ($line?->quantity ?? 0) + $quantity;
-            $this->validateSelection($variant, $totalQuantity);
-            $locked->items()->updateOrCreate(['product_variant_id' => $variantId], ['quantity' => $totalQuantity]);
+            foreach ($totals as $variantId => $totalQuantity) {
+                $locked->items()->updateOrCreate(['product_variant_id' => $variantId], ['quantity' => $totalQuantity]);
+            }
         }, 3);
     }
 
@@ -82,13 +93,13 @@ class CartManager
     private function validateSelection(ProductVariant $variant, int $quantity): void
     {
         if (! $variant->is_active || ! $variant->product->is_published) {
-            throw ValidationException::withMessages(['quantity' => 'This item is no longer available. Remove it from your cart.']);
+            throw ValidationException::withMessages(['quantity' => $variant->product->name.' is no longer available. Your cart has not changed.']);
         }
         if ($quantity < 1 || $quantity > self::MAX_QUANTITY) {
             throw ValidationException::withMessages(['quantity' => 'Choose a quantity between 1 and 99.']);
         }
         if ($quantity > $variant->stock_quantity) {
-            throw ValidationException::withMessages(['quantity' => $variant->stock_quantity === 0 ? 'This variant is out of stock.' : 'Only '.$variant->stock_quantity.($variant->stock_quantity === 1 ? ' is' : ' are').' available. Your cart has not changed.']);
+            throw ValidationException::withMessages(['quantity' => $variant->stock_quantity === 0 ? $variant->product->name.' · '.$variant->name.' is out of stock.' : $variant->product->name.' · '.$variant->name.': only '.$variant->stock_quantity.($variant->stock_quantity === 1 ? ' is' : ' are').' available. Your cart has not changed.']);
         }
     }
 

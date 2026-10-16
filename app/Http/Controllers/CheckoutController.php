@@ -35,6 +35,7 @@ class CheckoutController extends Controller
     {
         $order = $place->execute($request->user(), $request->validated(), $request->session()->get('checkout_context'));
         $request->session()->forget('checkout_context');
+        Inertia::clearHistory();
 
         return to_route('orders.show', $order)->with('status', 'Demo order placed. No payment was taken.');
     }

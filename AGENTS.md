@@ -22,10 +22,12 @@ the actual setup. The plan describes future work, not implemented features.
   homepage with reusable components in `resources/js/components/storefront`.
   `resources/views/app.blade.php` is the Inertia document shell. `/accessories`
   is the database-backed catalogue and `/products/{slug}` is a
-  dedicated product page. Five categories, 12 fictional products, 23 SKU variants,
+  dedicated product page. Six categories, 12 individual products plus a configurable
+  Game Night Kit, 23 SKU variants,
   and 14 product images are seeded in PostgreSQL; prices use EUR minor units.
   URL-based search/filter/sort, pagination, galleries, stock, and variant selection
-  are implemented. Session authentication, password reset, account navigation,
+  and card dropdown quick-add are implemented. The kit uses explicitly eligible
+  component variants and atomic additions as ordinary cart lines. Session authentication, password reset, account navigation,
   PostgreSQL guest/account carts, and login/registration merging are implemented.
   Guest cart identifiers use an encrypted HttpOnly cookie lasting 30 days and a
   hashed database token; account carts persist independently of sessions. Carts

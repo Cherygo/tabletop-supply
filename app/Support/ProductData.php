@@ -32,8 +32,22 @@ class ProductData
             'in_stock' => $product->in_stock,
             'variant_count' => $product->variant_count,
             'cart_variant_id' => $product->variant_count === 1 ? (int) $product->cart_variant_id : null,
+            'variants' => $product->variants->map(fn (ProductVariant $variant) => self::variant($variant))->values(),
+            'kit_slots' => self::kitSlots($product),
+            'kit_cart_url' => route('kits.store', $product, absolute: false),
             'image' => $product->images->isNotEmpty() ? self::image($product->images->first()) : null,
         ];
+    }
+
+    public static function kitSlots(Product $product): array
+    {
+        return $product->kitSlots->map(fn ($slot) => [
+            'id' => $slot->id, 'name' => $slot->name, 'quantity' => $slot->quantity,
+            'product_name' => $slot->component->name,
+            'product_url' => route('products.show', $slot->component, absolute: false),
+            'image' => $slot->component->images->isNotEmpty() ? self::image($slot->component->images->first()) : null,
+            'variants' => $slot->component->is_published ? $slot->variants->map(fn ($variant) => self::variant($variant))->values()->all() : [],
+        ])->all();
     }
 
     public static function variant(ProductVariant $variant): array

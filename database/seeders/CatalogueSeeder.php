@@ -13,7 +13,7 @@ class CatalogueSeeder extends Seeder
     {
         DB::transaction(function (): void {
             $categories = [];
-            foreach (['dice' => 'Dice', 'trays' => 'Trays', 'playmats' => 'Playmats', 'card-storage' => 'Card storage', 'tokens-organizers' => 'Tokens & organizers'] as $slug => $name) {
+            foreach (['dice' => 'Dice', 'trays' => 'Trays', 'playmats' => 'Playmats', 'card-storage' => 'Card storage', 'tokens-organizers' => 'Tokens & organizers', 'kits' => 'Kits'] as $slug => $name) {
                 $categories[$slug] = Category::updateOrCreate(['slug' => $slug], ['name' => $name, 'sort_order' => count($categories)]);
             }
 
@@ -47,6 +47,7 @@ class CatalogueSeeder extends Seeder
                     ]);
                 }
             }
+            $this->call(GameNightKitSeeder::class);
         });
     }
 

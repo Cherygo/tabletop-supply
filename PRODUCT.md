@@ -22,7 +22,9 @@ until the later AWS milestone.
 
 The storefront uses Laravel 13, Vue 3, Inertia 3, PostgreSQL 16, Vite, and Tailwind.
 The application has a responsive Studio Supply homepage, a PostgreSQL catalogue
-with five categories, 12 products and 23 variants, and dedicated product pages.
+with six categories, 12 individual products plus a configurable Game Night Kit,
+23 variants, and dedicated product pages. Card selectors support quick additions
+and retain the selected SKU when opening its product page.
 Search, URL filters/sort, pagination, galleries, variant selection, EUR prices,
 and demo stock are implemented. Registration, session login/logout, password
 reset, account navigation, and PostgreSQL guest/account carts with merging are

@@ -33,14 +33,14 @@ class CatalogueTest extends TestCase
         $this->seed(CatalogueSeeder::class);
         $this->get(route('catalogue.index', ['sort' => 'price-asc']))
             ->assertOk()->assertInertia(fn (Assert $page) => $page
-            ->component('Catalogue')->has('products.data', 8)->where('products.total', 12)
+            ->component('Catalogue')->has('products.data', 8)->where('products.total', 13)
             ->where('products.data.0.name', 'Clear Card Sleeves')
             ->where('products.data.0.price_minor', 950)
             ->where('filters.sort', 'price-asc')
             ->where('products.next_page_url', fn ($url) => str_contains($url, 'sort=price-asc') && str_contains($url, 'page=2'))
-            ->has('categories', 5));
+            ->has('categories', 6));
 
-        $this->get(route('catalogue.index', ['page' => 2]))->assertInertia(fn (Assert $page) => $page->has('products.data', 4));
+        $this->get(route('catalogue.index', ['page' => 2]))->assertInertia(fn (Assert $page) => $page->has('products.data', 5));
     }
 
     public function test_category_search_price_and_sort_work_together(): void
@@ -128,19 +128,19 @@ class CatalogueTest extends TestCase
         $this->seed(CatalogueSeeder::class);
         Product::where('slug', 'aether-dice-set')->update(['name' => 'Updated Aether Set']);
         $this->get(route('home'))->assertInertia(fn (Assert $page) => $page
-            ->component('Welcome')->has('products', 4)->has('kitProducts', 3)
+            ->component('Welcome')->has('products', 4)->where('kitUrl', '/products/game-night-kit')
             ->where('products.0.name', 'Updated Aether Set')
             ->where('products.0.url', '/products/aether-dice-set'));
     }
 
-    public function test_cards_offer_direct_add_only_for_one_active_variant(): void
+    public function test_cards_expose_only_active_variants_for_quick_add(): void
     {
         $product = $this->product('Single', 1200);
         $variant = $product->variants()->first();
         $this->get(route('catalogue.index'))->assertInertia(fn (Assert $page) => $page->where('products.data.0.cart_variant_id', $variant->id));
         ProductVariant::factory()->for($product)->create(['name' => 'Archived', 'is_active' => false]);
         $this->get(route('catalogue.index'))->assertInertia(fn (Assert $page) => $page->where('products.data.0.cart_variant_id', $variant->id));
-        ProductVariant::factory()->for($product)->create(['name' => 'Large']);
-        $this->get(route('catalogue.index'))->assertInertia(fn (Assert $page) => $page->where('products.data.0.cart_variant_id', null));
+        $large = ProductVariant::factory()->for($product)->create(['name' => 'Large', 'price_minor' => 2400]);
+        $this->get(route('catalogue.index'))->assertInertia(fn (Assert $page) => $page->where('products.data.0.cart_variant_id', null)->has('products.data.0.variants', 2)->where('products.data.0.variants.1.id', $large->id)->where('products.data.0.variants.1.price_minor', 2400));
     }
 }

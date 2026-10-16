@@ -14,7 +14,18 @@ class ProductController extends Controller
     public function __invoke(Request $request, Product $product, CatalogueQuery $catalogue): Response
     {
         abort_unless($product->is_published, 404);
-        $product->load(['category', 'images', 'variants' => fn ($query) => $query->where('is_active', true)]);
+        $product->load(['category', 'images', 'kitSlots.component.images', 'kitSlots.variants' => fn ($query) => $query->where('is_active', true), 'variants' => fn ($query) => $query->where('is_active', true)]);
+        if ($product->kitSlots->isNotEmpty()) {
+            $slots = ProductData::kitSlots($product);
+            $selection = $request->query('slots', []);
+            abort_unless(is_array($selection), 404);
+            foreach ($selection as $slotId => $variantId) {
+                $slot = collect($slots)->firstWhere('id', (int) $slotId);
+                abort_unless($slot && is_string($variantId) && ctype_digit($variantId) && collect($slot['variants'])->contains('id', (int) $variantId), 404);
+            }
+
+            return Inertia::render('Kit', ['product' => ProductData::detail($product), 'slots' => $slots, 'selectedSlots' => (object) $selection, 'addUrl' => route('kits.store', $product, absolute: false)]);
+        }
         abort_if($product->variants->isEmpty(), 404);
 
         $requestedVariant = $request->query('variant');

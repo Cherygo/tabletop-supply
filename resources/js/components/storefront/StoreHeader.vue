@@ -46,13 +46,15 @@ function submitSearch() {
                 <Link :href="routes.catalogue">Catalog</Link>
             </nav>
             <div class="header-actions">
-                <Link class="header-account" :href="page.props.auth.user ? routes.account : routes.login">{{ page.props.auth.user ? 'Account' : 'Sign in' }}</Link>
                 <Link class="header-cart" :href="routes.cart" :aria-label="'Cart, ' + page.props.cartQuantity + ' items'"><StoreIcon name="cart" /><span class="cart-count">{{ page.props.cartQuantity }}</span></Link>
+                <Link v-if="page.props.auth.user" class="header-orders" :href="routes.orders">Orders</Link>
+                <Link class="header-account" :href="page.props.auth.user ? routes.account : routes.login">{{ page.props.auth.user ? 'Account' : 'Sign in' }}</Link>
                 <button v-if="page.component === 'Welcome' || page.component === 'Product'" ref="searchButton" type="button" class="icon-button" aria-label="Search accessories" :aria-expanded="searchOpen" aria-controls="store-search" @click="toggleSearch"><StoreIcon :name="searchOpen ? 'close' : 'search'" /></button>
                 <button ref="menuButton" type="button" class="icon-button menu-toggle" :aria-label="menuOpen ? 'Close navigation' : 'Open navigation'" :aria-expanded="menuOpen" aria-controls="mobile-navigation" @click="menuOpen = !menuOpen; searchOpen = false"><StoreIcon :name="menuOpen ? 'close' : 'menu'" /></button>
             </div>
         </div>
         <nav v-if="menuOpen" id="mobile-navigation" class="mobile-navigation page-width" aria-label="Mobile navigation">
+            <Link v-if="page.props.auth.user" :href="routes.orders" @click="menuOpen = false">Order history <StoreIcon /></Link>
             <Link :href="page.props.auth.user ? routes.account : routes.login" @click="menuOpen = false">{{ page.props.auth.user ? 'Account' : 'Sign in' }}</Link>
             <Link :href="routes.catalogue" @click="menuOpen = false">Catalog <StoreIcon /></Link>
         </nav>

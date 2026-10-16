@@ -63,3 +63,8 @@ License is retained in `docs/licenses/Albert-Sans-OFL.txt`, sourced from
 
 The wordmark is live text. Small interface icons are original geometric SVG paths
 in `StoreIcon.vue`, with a consistent stroke; no external icon package is used.
+
+The configurable Game Night Kit page and catalogue card reuse the existing `kit`
+WebP scene and the three component product photographs. No additional raster
+assets were generated or downloaded for this change; their provenance and demo
+limitations remain as recorded above.

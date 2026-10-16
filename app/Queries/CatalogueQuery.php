@@ -6,6 +6,7 @@ use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Support\PriceInput;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 
 class CatalogueQuery
 {
@@ -16,11 +17,24 @@ class CatalogueQuery
             ->selectRaw('product_id, MIN(price_minor) AS price_minor, BOOL_OR(stock_quantity > 0) AS in_stock, COUNT(*) AS variant_count, MIN(id) AS cart_variant_id')
             ->groupBy('product_id');
 
+        $slotPrices = DB::table('kit_slots')
+            ->join('kit_slot_variants', 'kit_slots.id', '=', 'kit_slot_variants.kit_slot_id')
+            ->join('product_variants', 'product_variants.id', '=', 'kit_slot_variants.product_variant_id')
+            ->join('products', 'products.id', '=', 'kit_slots.component_product_id')
+            ->where('product_variants.is_active', true)->where('products.is_published', true)
+            ->selectRaw('kit_slots.id, kit_slots.product_id, MIN(price_minor) * kit_slots.quantity AS price_minor, BOOL_OR(stock_quantity >= kit_slots.quantity) AS in_stock')
+            ->groupBy('kit_slots.id');
+        $kitPrices = DB::query()->fromSub($slotPrices, 'slot_prices')
+            ->selectRaw('product_id, SUM(price_minor) AS price_minor, BOOL_AND(in_stock) AS in_stock, 0 AS variant_count, NULL::bigint AS cart_variant_id')
+            ->groupBy('product_id')
+            ->havingRaw('COUNT(*) = (SELECT COUNT(*) FROM kit_slots WHERE kit_slots.product_id = slot_prices.product_id)');
+        $prices->unionAll($kitPrices);
+
         $query = Product::query()
             ->joinSub($prices, 'variant_prices', 'products.id', '=', 'variant_prices.product_id')
             ->select('products.*', 'variant_prices.price_minor', 'variant_prices.in_stock', 'variant_prices.variant_count', 'variant_prices.cart_variant_id')
             ->where('products.is_published', true)
-            ->with(['category', 'images']);
+            ->with(['category', 'images', 'variants' => fn ($query) => $query->where('is_active', true), 'kitSlots.component.images', 'kitSlots.variants' => fn ($query) => $query->where('is_active', true)]);
 
         if (isset($filters['q']) && $filters['q'] !== '') {
             $search = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $filters['q']).'%';

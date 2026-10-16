@@ -98,9 +98,11 @@ demo order; customers cannot access administrative operations.
 
 ### 6. Add kits, wishlists, and coupons
 
-Build the game-night kit from explicit eligible variants and ordinary cart lines.
-Validate all slots before adding anything; an unavailable slot produces an error
-without partially changing the cart. Add a wishlist and one percentage coupon per
+The user requested the game-night kit before administration. It is implemented
+with explicit eligible variants, ordinary cart lines, a configurable product page,
+and catalogue quick-add. All slots and existing quantities are validated before
+any additions; unavailable selections leave the cart unchanged. Wishlist and
+coupon work remain pending. Add a wishlist and one percentage coupon per
 order, with server-side eligibility, expiry/minimum rules, integer rounding, and
 redemption recording.
 

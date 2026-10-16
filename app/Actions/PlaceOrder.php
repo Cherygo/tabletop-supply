@@ -44,7 +44,7 @@ class PlaceOrder
             if (! hash_equals($context['fingerprint'], CheckoutData::fingerprint(CartData::from($cart)))) {
                 throw ValidationException::withMessages(['cart' => 'Your cart or prices changed. Review the updated totals and try again.']);
             }
-            if ($input['payment_outcome'] === 'decline') {
+            if (($input['payment_outcome'] ?? 'approve') === 'decline') {
                 throw ValidationException::withMessages(['payment_outcome' => 'Demo payment declined. Your cart and stock are unchanged. Choose approval to try again.']);
             }
             $subtotal = $items->sum(fn ($item) => $variants[$item->product_variant_id]->price_minor * $item->quantity);

@@ -41,6 +41,11 @@ class Product extends Model
         return $this->hasMany(ProductVariant::class)->orderBy('position')->orderBy('id');
     }
 
+    public function kitSlots(): HasMany
+    {
+        return $this->hasMany(KitSlot::class)->orderBy('position')->orderBy('id');
+    }
+
     public function images(): HasMany
     {
         return $this->hasMany(ProductImage::class)->orderBy('position')->orderBy('id');

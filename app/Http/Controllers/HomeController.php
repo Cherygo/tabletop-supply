@@ -15,8 +15,7 @@ class HomeController extends Controller
 
         return Inertia::render('Welcome', [
             'products' => $products->map(fn ($product) => ProductData::card($product)),
-            'kitProducts' => $catalogue->build()->whereIn('products.slug', ['aether-dice-set', 'walnut-dice-tray', 'lunar-playmat'])
-                ->get()->map(fn ($product) => ProductData::card($product)),
+            'kitUrl' => route('products.show', ['product' => 'game-night-kit'], absolute: false),
         ]);
     }
 }

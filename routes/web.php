@@ -9,6 +9,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CatalogueController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\KitCartController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
@@ -16,6 +17,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', HomeController::class)->name('home');
 Route::get('/accessories', CatalogueController::class)->name('catalogue.index');
 Route::get('/products/{product:slug}', ProductController::class)->name('products.show');
+
+Route::post('/kits/{product:slug}/cart', KitCartController::class)->middleware('throttle:60,1')->block(10, 10)->name('kits.store');
 
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 Route::post('/cart/items', [CartController::class, 'store'])->middleware('throttle:60,1')->block(10, 10)->name('cart.store');

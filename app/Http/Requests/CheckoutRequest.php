@@ -25,7 +25,7 @@ class CheckoutRequest extends FormRequest
             'address_line_1' => ['required', 'string', 'max:180'], 'address_line_2' => ['nullable', 'string', 'max:180'],
             'city' => ['required', 'string', 'max:100'], 'postal_code' => ['required', 'regex:/^[0-9]{4}$/'],
             'country' => ['required', Rule::in([config('store.delivery_country')])],
-            'payment_outcome' => ['required', Rule::in(['approve', 'decline'])], 'demo_acknowledged' => ['accepted'],
+            'payment_outcome' => ['sometimes', Rule::in(['approve', 'decline'])], 'demo_acknowledged' => ['accepted'],
         ];
     }
 }

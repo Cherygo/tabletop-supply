@@ -8,7 +8,7 @@ import CheckoutField from '../components/storefront/CheckoutField.vue';
 import { formatPrice } from '../utils/money';
 const props = defineProps({ cart: { type: Object, required: true }, checkoutKey: { type: String, required: true }, shippingMinor: { type: Number, required: true }, deliveryCountry: { type: String, required: true }, deliveryCountryName: { type: String, required: true } });
 const page = usePage();
-const form = useForm({ checkout_key: props.checkoutKey, email: page.props.auth.user.email, full_name: page.props.auth.user.name, phone: '', address_line_1: '', address_line_2: '', city: '', postal_code: '', country: props.deliveryCountry, payment_outcome: 'approve', demo_acknowledged: false });
+const form = useForm({ checkout_key: props.checkoutKey, email: page.props.auth.user.email, full_name: page.props.auth.user.name, phone: '', address_line_1: '', address_line_2: '', city: '', postal_code: '', country: props.deliveryCountry, demo_acknowledged: false });
 const total = computed(() => props.cart.subtotal_minor + props.shippingMinor);
 watch(() => props.checkoutKey, key => { form.checkout_key = key; });
 function example() {
@@ -38,7 +38,7 @@ function submit() {
                     <div class="checkout-field"><label for="country">Country</label><select id="country" v-model="form.country" name="country" autocomplete="country" :aria-invalid="form.errors.country ? 'true' : undefined" :aria-describedby="form.errors.country ? 'country-error' : undefined"><option :value="deliveryCountry">{{ deliveryCountryName }}</option></select><p v-if="form.errors.country" id="country-error" class="form-error">{{ form.errors.country }}</p></div>
                     <CheckoutField v-model="form.phone" name="phone" label="Phone (optional)" type="tel" autocomplete="tel" :maxlength="30" :error="form.errors.phone" />
                 </fieldset>
-                <fieldset :disabled="form.processing"><legend>Demo payment</legend><p class="checkout-hint">Choose a simulated result. No card details are needed.</p><div class="payment-choices"><label><input v-model="form.payment_outcome" type="radio" name="payment_outcome" value="approve" :aria-invalid="form.errors.payment_outcome ? 'true' : undefined" :aria-describedby="form.errors.payment_outcome ? 'payment-error' : undefined" />Approve demo payment</label><label><input v-model="form.payment_outcome" type="radio" name="payment_outcome" value="decline" />Decline demo payment</label></div><p v-if="form.errors.payment_outcome" id="payment-error" class="form-error">{{ form.errors.payment_outcome }}</p></fieldset>
+
             </div>
             <aside class="checkout-summary" aria-labelledby="checkout-summary-title"><h2 id="checkout-summary-title">Your order</h2><ul class="checkout-items"><li v-for="item in cart.items" :key="item.id"><StoreImage :image="item.image" :alt="item.name" sizes="64px" /><div><strong>{{ item.name }}</strong><span>{{ item.variant_name }} · Qty {{ item.quantity }}</span><p v-if="item.issue" class="form-error">{{ item.issue }}</p></div><span class="money">{{ formatPrice(item.total_minor) }}</span></li></ul>
                 <dl class="order-totals"><div><dt>Subtotal</dt><dd>{{ formatPrice(cart.subtotal_minor) }}</dd></div><div><dt>Shipping · {{ deliveryCountryName }}</dt><dd>{{ formatPrice(shippingMinor) }}</dd></div><div class="order-grand-total"><dt>Total</dt><dd>{{ formatPrice(total) }}</dd></div></dl>

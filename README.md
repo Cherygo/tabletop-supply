@@ -14,10 +14,11 @@ workflow for formatting, PostgreSQL migrations, tests, and asset builds.
 The Studio Supply homepage reads its featured products from PostgreSQL. Browse
 `/accessories` with search, category and starting-price filters, sorting, and
 pagination. `/products/{slug}` provides galleries, specifications, variant prices,
-stock, and quantity selection. The local seed contains five categories, 12 fictional
-products, 23 variants, and 14 image records, with prices stored as EUR cents.
+stock, and quantity selection. The local seed contains six categories, 12 fictional
+individual products plus the Game Night Kit, 23 variants, and 14 image records, with prices stored as EUR cents.
 Registration, session login/logout, password reset, account navigation, and
-PostgreSQL carts are implemented. Products add selected variants to the cart;
+PostgreSQL carts are implemented. Card dropdowns select variants for direct cart addition and carry the selection
+into the product page;
 quantities can be updated and items removed. Guest carts merge on registration
 or login. Account-required simulated checkout, order receipts/history, stock
 movements, and cancellation are implemented. Delivery is limited to Bulgaria with
@@ -155,8 +156,17 @@ current server data; a cart is not a price snapshot or a stock reservation.
 Out-of-stock, inactive, unpublished, or excessive additions are rejected without
 partially changing the cart. Existing stock reductions are shown for correction. Quantity arrows save changes
 automatically; typed quantities save when leaving the field or pressing Enter.
-Checkout uses current server prices and checks stock again; coupons and kits
-come later.
+Checkout uses current server prices and checks stock again; coupons come later.
+
+The Game Night Kit appears under Kits and at `/products/game-night-kit`. It combines
+Aether Dice Set, Walnut Dice Tray, and Lunar Playmat. Choose their eligible SKU
+options on the card or kit page; its cart action validates every slot and combined
+existing quantity before writing any lines. It uses ordinary cart lines and the
+sum of current component prices, with no separate kit stock or discount. Removing
+one component does not remove the others. Stock is still deducted only at checkout.
+The homepage banner opens this page. Existing catalogues can add the kit without
+resetting component inventory with `php artisan db:seed --class=GameNightKitSeeder`.
+Run migrations first; the ordinary catalogue seeder also seeds the kit.
 
 Password-reset mail uses Laravel's log mailer locally. Request a link at
 `/forgot-password` and inspect `storage/logs/laravel.log`, or enable Mailpit below.
@@ -169,9 +179,9 @@ material, not public application output.
 
 Add an accessory, open `/cart`, and continue to `/checkout`. Guests sign in first;
 their cart merges into the account. Checkout has contact and delivery fields,
-product totals, and a clearly labelled demo-payment simulator. **Use example
-details** fills fictional information. Choose approval or decline, acknowledge
-the demo, and place the order. No card data, payment or delivery is involved.
+product totals, and a demo acknowledgement. **Use example details** fills fictional
+information. Acknowledge the demo and place the order; no payment-choice section
+is shown. No card data, payment or delivery is involved.
 
 EUR, Bulgaria (`BG`), and €5.00 flat shipping are configured in `config/store.php`.
 Amounts are integer cents in PostgreSQL and always display two decimals. Cards
@@ -200,8 +210,11 @@ price or shipping quote requires reviewing the new totals. Stock itself is check
 under the lock, rather than treated as reserved by an earlier quote.
 
 Receipts live at `/orders/{number}` and owned, paginated history at `/orders` (also
-linked from Account). A placed order can be cancelled with an inline confirmation;
-its record remains in the database. Fulfilment administration is the next milestone.
+linked from Account and the signed-in header). A placed order can be cancelled
+after confirmation in a keyboard-accessible popup;
+its record remains in the database. Successful checkout clears purchased cart
+lines and invalidates encrypted Inertia history, so Back reloads current server
+data rather than showing the purchased items again. Fulfilment administration is the next milestone.
 Tests include real separate-process PostgreSQL last-unit, checkout-retry and
 cancellation races. Keep using the dedicated `tabletop_supply_test` database.
 
@@ -247,9 +260,8 @@ unique SKUs, and nonnegative stock/prices. Account/cart coverage includes passwo
 reset, rate limits, ownership, cookie persistence, merge-once behavior, server
 pricing, stock validation, and simultaneous additions from separate PostgreSQL
 connections. The concurrency test uses `tests/Support/cart-writer.php` and
-committed test records; it requires `proc_open` in the PHP test runtime. Checkout
-and concurrent inventory behavior will be tested when those features are
-implemented. The connected private repository runs this workflow on pushes and pull requests.
+committed test records; it requires `proc_open` in the PHP test runtime. Checkout, concurrent inventory changes, kit eligibility and all-or-nothing kit
+additions are also covered. The connected private repository runs this workflow on pushes and pull requests.
 
 `/up` checks Laravel boots, not database/storage/queue readiness. Add a separate
 readiness check when building deployment automation.

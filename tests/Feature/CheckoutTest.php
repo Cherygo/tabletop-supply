@@ -59,6 +59,17 @@ class CheckoutTest extends TestCase
         $this->assertNull(session('checkout_context'));
     }
 
+    public function test_checkout_without_payment_controls_clears_history_and_returns_an_empty_cart(): void
+    {
+        [$user, $cart, $variant, $input, $context] = $this->checkoutFixture();
+        unset($input['payment_outcome']);
+        $this->actingAs($user)->withSession(['checkout_context' => $context])->post(route('checkout.store'), $input)->assertSessionHasNoErrors();
+        $order = Order::firstOrFail();
+        $this->get(route('orders.show', $order))->assertOk()->assertViewHas('page', fn (array $page) => $page['encryptHistory'] && $page['clearHistory'] && $page['props']['cartQuantity'] === 0);
+        $this->get(route('cart.index'))->assertInertia(fn (Assert $page) => $page->where('cart.quantity', 0)->has('cart.items', 0));
+        $this->get(route('checkout.create'))->assertRedirect(route('cart.index'));
+    }
+
     public function test_retry_returns_the_same_order_without_consuming_stock_or_a_new_cart(): void
     {
         [$user, $cart, $variant, $input, $context] = $this->checkoutFixture();
