@@ -32,7 +32,8 @@ implemented. Account-required simulated checkout, immutable orders/history,
 stock movements, and cancellation are implemented. EUR, Bulgaria and €5.00 flat
 shipping are the confirmed checkout settings. Filament administration manages
 catalogue content, kit components, audited inventory and order fulfilment.
-The next milestone is wishlists and coupons; the kit is already implemented.
+Account wishlists and percentage coupons are implemented. The next milestone is
+background work and the local release review; the kit is already implemented.
 
 ## Capabilities and Constraints
 

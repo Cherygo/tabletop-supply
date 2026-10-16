@@ -354,6 +354,27 @@ confirmation dialogs guard fulfilment/cancellation. Refresh status and remove
 completed transition actions immediately. On narrow screens the sidebar collapses,
 forms stack, and wide tables scroll inside their container without page overflow.
 
+### Next Session and Coupons
+
+Next session extends the account/cart row layout: square 112px product photographs,
+variant names, current prices and explicit stock labels in ruled rows. On phones,
+photographs become 88px and purchase/removal actions stack beside the text. An
+empty list has a heading, one explanation and a catalog action. The account page
+and signed-in mobile menu expose the list without adding desktop header clutter.
+Product cards and product pages use the same geometric heart SVG as the existing
+icon system; a filled clay heart and pressed state identify a saved option. Select
+an option before saving a multi-variant product. Unavailable saved options remain
+readable and removable; their cart action is disabled.
+
+Checkout adds a labelled coupon input with Apply and Remove in the existing quiet
+summary. Errors appear beside the input, with a clear recovery action. A successful
+application names the code and percentage; the totals show the negative discount
+before shipping and the revised total. Receipt totals retain the saved code,
+percentage and amount. The input's Enter key applies the code without placing an
+order. Controls expose loading, disabled and validation states. Admin coupon forms
+and read-only redemptions use native Filament conventions. No new color, font,
+shadow or motion tokens are introduced.
+
 ### Material Photography
 
 Use the implemented responsive image pattern: defined dimensions, `srcset`, object-fit cover, descriptive alt text, and a readable “Image unavailable” fallback. Hero imagery is prioritized; the second feature is lazy loaded. Shipping WebP widths are 768/1536 for wide scenes and 480/960 for individual objects. Keep source and derivative provenance as recorded in `docs/ASSETS.md`; photography is illustrative demo content.
@@ -382,4 +403,4 @@ Use the implemented responsive image pattern: defined dimensions, `srcset`, obje
 - **Don't** treat this homepage's sequence as a mandatory layout for every future surface.
 - **Don't** add a “From” prefix, hide an unavailable product's purchase action, or collect real payment details in demo checkout.
 
-Extraction sources: `resources/css/app.css`, `resources/js/components/storefront/`, `resources/js/pages/Welcome.vue`, `resources/js/pages/Catalogue.vue`, `resources/js/pages/Product.vue`, `resources/js/pages/auth/AuthForm.vue`, `resources/js/pages/Cart.vue`, `resources/js/pages/Account.vue`, `resources/js/pages/Checkout.vue`, `resources/js/pages/orders/`, `resources/js/utils/money.js`, `config/store.php`, `resources/views/errors/404.blade.php`, `vite.config.js`, and `resources/views/app.blade.php`. The original visual system remains grounded in the homepage review; stage-2 behavior and responsive layouts were checked against the final captures and `VERIFICATION.json` in `.impeccable/review/catalogue-stage2/`. Stage-3 account/cart behavior and responsive layouts are recorded against the final captures and `VERIFICATION.json` in `.impeccable/review/accounts-cart/`. Stage-4 checkout/order, price, cart-action, and unavailable patterns are derived from the shipped source and the ship verdict in `.impeccable/review/checkout-stage4/FINISH_REVIEW.md`, which records the 16 supplied captures; this documentation pass did not run a browser. Filament admin patterns are documented below. This extension preserves incumbent palette, fonts, spacing, typography, sidecar ramps, and image provenance. Pre-existing detector omissions and extraction limits remain reported in the review documentation rather than silently repaired. Synthetic dice limitations remain asset limitations, not system rules.
+Extraction sources: `resources/css/app.css`, `resources/js/components/storefront/`, `resources/js/pages/Welcome.vue`, `resources/js/pages/Catalogue.vue`, `resources/js/pages/Product.vue`, `resources/js/pages/auth/AuthForm.vue`, `resources/js/pages/Cart.vue`, `resources/js/pages/Account.vue`, `resources/js/pages/Checkout.vue`, `resources/js/pages/orders/`, `resources/js/utils/money.js`, `config/store.php`, `resources/views/errors/404.blade.php`, `vite.config.js`, and `resources/views/app.blade.php`. The original visual system remains grounded in the homepage review; stage-2 behavior and responsive layouts were checked against the final captures and `VERIFICATION.json` in `.impeccable/review/catalogue-stage2/`. Stage-3 account/cart behavior and responsive layouts are recorded against the final captures and `VERIFICATION.json` in `.impeccable/review/accounts-cart/`. Stage-4 checkout/order, price, cart-action, and unavailable patterns are derived from the shipped source and the ship verdict in `.impeccable/review/checkout-stage4/FINISH_REVIEW.md`, which records the 16 supplied captures; this documentation pass did not run a browser. Filament admin patterns are documented above. This extension preserves incumbent palette, fonts, spacing, typography, sidecar ramps, and image provenance. Pre-existing detector omissions and extraction limits remain reported in the review documentation rather than silently repaired. Synthetic dice limitations remain asset limitations, not system rules.

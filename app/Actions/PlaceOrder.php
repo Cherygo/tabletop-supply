@@ -3,11 +3,13 @@
 namespace App\Actions;
 
 use App\Models\Cart;
+use App\Models\CouponRedemption;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Models\StockMovement;
 use App\Models\User;
+use App\Services\CouponQuote;
 use App\Support\CartData;
 use App\Support\CheckoutData;
 use Illuminate\Support\Facades\DB;
@@ -41,20 +43,25 @@ class PlaceOrder
                     throw ValidationException::withMessages(['cart' => $products[$variant->product_id]->name.' is unavailable in that quantity. Return to your cart to update or remove it.']);
                 }
             }
-            if (! hash_equals($context['fingerprint'], CheckoutData::fingerprint(CartData::from($cart)))) {
+            $subtotal = $items->sum(fn ($item) => $variants[$item->product_variant_id]->price_minor * $item->quantity);
+            $coupon = app(CouponQuote::class)->forCode($context['coupon_code'] ?? null, $subtotal, lock: true);
+            if (! hash_equals($context['fingerprint'], CheckoutData::fingerprint(CartData::from($cart), $coupon))) {
                 throw ValidationException::withMessages(['cart' => 'Your cart or prices changed. Review the updated totals and try again.']);
             }
             if (($input['payment_outcome'] ?? 'approve') === 'decline') {
                 throw ValidationException::withMessages(['payment_outcome' => 'Demo payment declined. Your cart and stock are unchanged. Choose approval to try again.']);
             }
-            $subtotal = $items->sum(fn ($item) => $variants[$item->product_variant_id]->price_minor * $item->quantity);
+            $discount = $coupon['discount_minor'] ?? 0;
             $shipping = (int) config('store.shipping_minor');
             $address = collect($input)->only(['full_name', 'phone', 'address_line_1', 'address_line_2', 'city', 'postal_code', 'country'])->all();
             $order = Order::create([
                 'user_id' => $user->id, 'number' => 'TS-'.Str::upper(Str::random(12)), 'checkout_key' => $input['checkout_key'], 'status' => 'placed',
-                'currency' => config('store.currency'), 'subtotal_minor' => $subtotal, 'shipping_minor' => $shipping, 'total_minor' => $subtotal + $shipping,
+                'currency' => config('store.currency'), 'subtotal_minor' => $subtotal, 'shipping_minor' => $shipping, 'discount_minor' => $discount, 'coupon_code' => $coupon['code'] ?? null, 'coupon_percentage' => $coupon['percentage'] ?? null, 'total_minor' => $subtotal - $discount + $shipping,
                 'contact_email' => $input['email'], 'address_snapshot' => $address,
             ]);
+            if ($coupon) {
+                CouponRedemption::create(['coupon_id' => $coupon['id'], 'user_id' => $user->id, 'order_id' => $order->id, 'discount_minor' => $discount]);
+            }
             foreach ($items as $item) {
                 $variant = $variants[$item->product_variant_id];
                 $product = $products[$variant->product_id];

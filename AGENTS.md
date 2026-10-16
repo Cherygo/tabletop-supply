@@ -45,7 +45,7 @@ the actual setup. The plan describes future work, not implemented features.
   photography-led compositions (options 1 and 2): hero, selected products, then a
   featured banner. Preserve that implemented direction using `DESIGN.md`; source
   and shipping image provenance is documented in `docs/ASSETS.md`. Follow
-  `docs/IMPLEMENTATION_PLAN.md` for delivery order; wishlists/coupons are next.
+  `docs/IMPLEMENTATION_PLAN.md` for delivery order; background jobs and local release review are next.
 - Filament 5.10.2/Livewire 4.4.7 administration is installed at `/admin`, with
   customer/admin policies and a separate compiled frontend. Manage products,
   categories, variants, images, kit eligibility, inventory and order fulfilment.
@@ -58,6 +58,18 @@ the actual setup. The plan describes future work, not implemented features.
   seeded images use the catalogue disk. Preserve old files for receipt snapshots.
   Do not roll back the adjustment schema after audit records exist; roll forward
   or restore a compatible backup.
+- Stage 6 adds the account-only “Next session” wishlist (unique user/variant),
+  coupon management and read-only redemptions in Filament, and checkout Apply/Remove.
+  DemoCouponSeeder creates NEXT10 (10%, minimum €30, no default expiry) without
+  resetting existing rule edits. Coupon codes are normalized uppercase. Discount
+  arithmetic uses integer cents, half-up rounding on product subtotal, excluding
+  shipping. Rules are active/unexpired/minimum-based, with one coupon per order
+  and no per-user/global usage limits. Checkout locks the coupon for a shared read,
+  includes its rule in the quote fingerprint and snapshots code/percentage/discount.
+  Redemptions are unique per order and immutable, retained on cancellation. Declines
+  consume no redemption; retries after expiry still return the original order.
+  Coupon-schema rollback refuses discounted history. Wishlists never reserve stock;
+  saved unavailable variants remain removable. Saving configured kits is out of scope.
 - One application and one PostgreSQL database. Start with database-backed
   sessions, cache, and queues; local file storage and log mail need no AWS account.
 - `compose.yaml` provides PostgreSQL and optional Mailpit; PHP, the queue worker,

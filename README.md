@@ -24,6 +24,7 @@ or login. Account-required simulated checkout, order receipts/history, stock
 movements, and cancellation are implemented. Delivery is limited to Bulgaria with
 €5.00 flat shipping. Filament 5 administration manages catalogue content, kit
 components, inventory adjustments, and order fulfilment at `/admin`.
+Stage 6 adds the account wishlist and percentage coupons with immutable redemption history.
 SSR is disabled. Filament uses its own Livewire/Alpine frontend; the storefront
 remains Vue/Inertia. AWS deployment is a future milestone.
 
@@ -159,7 +160,7 @@ current server data; a cart is not a price snapshot or a stock reservation.
 Out-of-stock, inactive, unpublished, or excessive additions are rejected without
 partially changing the cart. Existing stock reductions are shown for correction. Quantity arrows save changes
 automatically; typed quantities save when leaving the field or pressing Enter.
-Checkout uses current server prices and checks stock again; coupons come later.
+Checkout uses current server prices and checks stock and coupon eligibility again.
 
 The Game Night Kit appears under Kits and at `/products/game-night-kit`. It combines
 Aether Dice Set, Walnut Dice Tray, and Lunar Playmat. Choose their eligible SKU
@@ -267,6 +268,47 @@ the previous schema cannot represent their audit history. After real adjustments
 roll forward or restore a compatible backup instead of deleting audit records.
 Never use `migrate:fresh` on data you need to retain.
 
+## Next session and coupons
+
+Sign in and choose a specific product option, then use the heart on its card or
+**Save for next session** on the product page. **Next session** is available from
+Account and the signed-in mobile menu at `/wishlist`. Each account saves a variant
+once; different options remain separate. Saved options show current EUR prices and
+availability, including out-of-stock or subsequently unpublished options. Adding
+an available option to the cart keeps it saved. Remove it explicitly when finished.
+Kits use ordinary component variants; saving a configured kit remains future work.
+Saving never reserves or deducts stock.
+
+Enter a coupon in the checkout order summary and press **Apply**. Applying another
+valid code replaces the previous one; **Remove coupon** returns to the ordinary
+total. The local `DemoCouponSeeder` creates **NEXT10**: 10% off a product subtotal
+of at least **€30.00**, with no expiry by default. It uses `firstOrCreate`, so
+repeating the seed preserves an administrator's edits. On an existing checkout,
+run `php artisan db:seed --class=DemoCouponSeeder --no-interaction` after migration;
+new setup's normal database seed includes it.
+
+Codes ignore letter case. A coupon must be active, unexpired and meet its minimum
+product subtotal. All ordinary variants and kit component lines are eligible.
+Only one percentage coupon applies per order, from 1% to 100%. Integer-cent
+rounding is half up on the full product subtotal; shipping is excluded. For example,
+€49.00 less 10% (€4.90), plus €5.00 shipping, gives **€49.10**. There are no global
+or per-customer redemption limits in this first coupon type.
+
+The quote and checkout action both validate the rule. An expired/inactive coupon
+or a subtotal below its minimum must be removed or replaced; the interface does
+not silently place the order at full price. Rule or price changes require reviewing
+the new total. Checkout holds a shared coupon-row lock, records its code, percentage
+and discount on the immutable order, and creates one immutable redemption in the
+same transaction as inventory deduction. Retries return the original order even
+if its coupon later expires. Declines record no order/redemption. Cancellation
+restores inventory and retains the historical discount and redemption.
+
+Administrators create/edit/deactivate codes under **Orders → Coupons**, specify
+minimum subtotal and optional expiry (Bulgaria time), and inspect the read-only
+redemption list. Past snapshots do not change when a rule or code changes. Default
+coupon seeding does not reset admin changes. The coupon migration refuses rollback
+after discounted orders exist; roll forward or restore a compatible backup.
+
 ## Mail and queues
 
 Mail defaults to the log driver; inspect `storage/logs/laravel.log`. To use the
@@ -312,7 +354,10 @@ connections. The concurrency test uses `tests/Support/cart-writer.php` and
 committed test records; it requires `proc_open` in the PHP test runtime. Checkout, concurrent inventory changes, kit eligibility and all-or-nothing kit
 additions are also covered. Admin tests cover role enforcement, uploads, EUR entry,
 kit eligibility, immutable receipts, fulfil/cancel transitions, adjustment retries,
-and separate-process adjustment/checkout and fulfil/cancel races. The connected
+and separate-process adjustment/checkout and fulfil/cancel races. Wishlist/coupon
+coverage includes ownership, uniqueness, unavailable saves, minimum/expiry rules,
+half-up rounding, immutable discounts/redemptions, declines, retry safety, rollback
+guards, last-unit coupon purchases and concurrent rule deactivation. The connected
 private repository runs this workflow on pushes and pull requests.
 
 `/up` checks Laravel boots, not database/storage/queue readiness. Add a separate
@@ -344,7 +389,8 @@ Reference: [GitHub Actions overview](https://docs.github.com/en/actions/get-star
 
 ## Next milestone
 
-Stages 1–5 provide the storefront, catalogue, accounts/carts, simulated checkout,
-and protected administration. Stage 6 adds wishlists and percentage coupons;
-the configurable kit is already implemented. Development remains local; follow the sequence and completion gates
+Stages 1–6 provide the storefront, catalogue, accounts/carts, simulated checkout,
+protected administration, kits, wishlists and percentage coupons. Stage 7 adds
+after-commit order mail, queued image processing, idempotent CSV imports and the
+local release review. Development remains local; follow the sequence and completion gates
 in `docs/IMPLEMENTATION_PLAN.md` before provisioning AWS.

@@ -9,7 +9,7 @@ class OrderData
 {
     public static function summary(Order $order): array
     {
-        return ['number' => $order->number, 'status' => $order->status, 'created_at' => $order->created_at->toIso8601String(), 'subtotal_minor' => $order->subtotal_minor, 'shipping_minor' => $order->shipping_minor, 'total_minor' => $order->total_minor, 'url' => route('orders.show', $order, absolute: false)];
+        return ['number' => $order->number, 'status' => $order->status, 'created_at' => $order->created_at->toIso8601String(), 'subtotal_minor' => $order->subtotal_minor, 'shipping_minor' => $order->shipping_minor, 'discount_minor' => $order->discount_minor, 'coupon_code' => $order->coupon_code, 'coupon_percentage' => $order->coupon_percentage, 'total_minor' => $order->total_minor, 'url' => route('orders.show', $order, absolute: false)];
     }
 
     public static function detail(Order $order): array

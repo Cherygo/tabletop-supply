@@ -25,6 +25,9 @@ class OrderInfolist
             ])->columns(3)->columnSpanFull(),
             Section::make('Saved totals')->schema([
                 TextEntry::make('subtotal_minor')->label('Subtotal')->money('EUR', divideBy: 100),
+                TextEntry::make('coupon_code')->label('Coupon')->placeholder('No coupon'),
+                TextEntry::make('coupon_percentage')->label('Saved percentage')->suffix('%')->placeholder('—'),
+                TextEntry::make('discount_minor')->label('Discount')->money('EUR', divideBy: 100),
                 TextEntry::make('shipping_minor')->label('Shipping')->money('EUR', divideBy: 100),
                 TextEntry::make('total_minor')->label('Total')->money('EUR', divideBy: 100),
             ])->columns(3)->columnSpanFull(),

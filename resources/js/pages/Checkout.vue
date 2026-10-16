@@ -5,11 +5,12 @@ import StoreLayout from '../components/storefront/StoreLayout.vue';
 import StoreButton from '../components/storefront/StoreButton.vue';
 import StoreImage from '../components/storefront/StoreImage.vue';
 import CheckoutField from '../components/storefront/CheckoutField.vue';
+import CheckoutCoupon from '../components/storefront/CheckoutCoupon.vue';
 import { formatPrice } from '../utils/money';
-const props = defineProps({ cart: { type: Object, required: true }, checkoutKey: { type: String, required: true }, shippingMinor: { type: Number, required: true }, deliveryCountry: { type: String, required: true }, deliveryCountryName: { type: String, required: true } });
+const props = defineProps({ coupon: { type: Object, default: null }, appliedCouponCode: { type: String, default: null }, couponIssue: { type: String, default: null }, cart: { type: Object, required: true }, checkoutKey: { type: String, required: true }, shippingMinor: { type: Number, required: true }, deliveryCountry: { type: String, required: true }, deliveryCountryName: { type: String, required: true } });
 const page = usePage();
 const form = useForm({ checkout_key: props.checkoutKey, email: page.props.auth.user.email, full_name: page.props.auth.user.name, phone: '', address_line_1: '', address_line_2: '', city: '', postal_code: '', country: props.deliveryCountry, demo_acknowledged: false });
-const total = computed(() => props.cart.subtotal_minor + props.shippingMinor);
+const total = computed(() => props.cart.subtotal_minor - (props.coupon?.discount_minor ?? 0) + props.shippingMinor);
 watch(() => props.checkoutKey, key => { form.checkout_key = key; });
 function example() {
     Object.assign(form, { email: 'alex@example.test', full_name: 'Alex Example', phone: '', address_line_1: '12 Demo Street', address_line_2: 'Apartment 3', city: 'Sofia', postal_code: '1000' });
@@ -26,7 +27,7 @@ function submit() {
         <div class="checkout-heading"><h1 id="checkout-title">Checkout</h1><p>Demo checkout. No payment is taken and nothing is shipped. Use fictional details.</p></div>
         <form class="checkout-layout" @submit.prevent="submit">
             <div class="checkout-details">
-                <div v-if="Object.keys(form.errors).length || cart.has_issues" class="checkout-errors" role="alert" tabindex="-1"><h2>Review your checkout</h2><p>{{ form.errors.cart || (cart.has_issues ? 'Some items are unavailable. Update your cart before placing an order.' : 'Check the highlighted fields and try again.') }}</p><Link v-if="form.errors.cart || cart.has_issues" :href="page.props.storeRoutes.cart" class="text-button">Return to cart</Link></div>
+                <div v-if="Object.keys(form.errors).length || cart.has_issues" class="checkout-errors" role="alert" tabindex="-1"><h2>Review your checkout</h2><p>{{ form.errors.coupon || form.errors.cart || (cart.has_issues ? 'Some items are unavailable. Update your cart before placing an order.' : 'Check the highlighted fields and try again.') }}</p><Link v-if="form.errors.cart || cart.has_issues" :href="page.props.storeRoutes.cart" class="text-button">Return to cart</Link></div>
                 <fieldset :disabled="form.processing"><legend>Contact</legend><button type="button" class="text-button example-details" @click="example">Use example details</button>
                     <CheckoutField v-model="form.email" name="email" label="Email" type="email" autocomplete="email" required :error="form.errors.email" />
                 </fieldset>
@@ -41,9 +42,10 @@ function submit() {
 
             </div>
             <aside class="checkout-summary" aria-labelledby="checkout-summary-title"><h2 id="checkout-summary-title">Your order</h2><ul class="checkout-items"><li v-for="item in cart.items" :key="item.id"><StoreImage :image="item.image" :alt="item.name" sizes="64px" /><div><strong>{{ item.name }}</strong><span>{{ item.variant_name }} · Qty {{ item.quantity }}</span><p v-if="item.issue" class="form-error">{{ item.issue }}</p></div><span class="money">{{ formatPrice(item.total_minor) }}</span></li></ul>
-                <dl class="order-totals"><div><dt>Subtotal</dt><dd>{{ formatPrice(cart.subtotal_minor) }}</dd></div><div><dt>Shipping · {{ deliveryCountryName }}</dt><dd>{{ formatPrice(shippingMinor) }}</dd></div><div class="order-grand-total"><dt>Total</dt><dd>{{ formatPrice(total) }}</dd></div></dl>
+                <CheckoutCoupon :code="appliedCouponCode" :coupon="coupon" :issue="couponIssue || form.errors.coupon" :disabled="form.processing" />
+                <dl class="order-totals"><div><dt>Subtotal</dt><dd>{{ formatPrice(cart.subtotal_minor) }}</dd></div><div v-if="coupon" class="discount-row"><dt>{{ coupon.code }} · {{ coupon.percentage }}% discount</dt><dd>−{{ formatPrice(coupon.discount_minor) }}</dd></div><div><dt>Shipping · {{ deliveryCountryName }}</dt><dd>{{ formatPrice(shippingMinor) }}</dd></div><div class="order-grand-total"><dt>Total</dt><dd>{{ formatPrice(total) }}</dd></div></dl>
                 <label class="demo-agreement"><input v-model="form.demo_acknowledged" type="checkbox" :disabled="form.processing" :aria-invalid="form.errors.demo_acknowledged ? 'true' : undefined" :aria-describedby="form.errors.demo_acknowledged ? 'demo-error' : undefined" />I understand this is a demo order.</label><p v-if="form.errors.demo_acknowledged" id="demo-error" class="form-error">{{ form.errors.demo_acknowledged }}</p>
-                <StoreButton type="submit" :disabled="form.processing || cart.has_issues">{{ form.processing ? 'Placing order…' : 'Place demo order — ' + formatPrice(total) }}</StoreButton><Link :href="page.props.storeRoutes.cart" class="text-button">Edit cart</Link>
+                <StoreButton type="submit" :disabled="form.processing || cart.has_issues || !!couponIssue">{{ form.processing ? 'Placing order…' : 'Place demo order — ' + formatPrice(total) }}</StoreButton><Link :href="page.props.storeRoutes.cart" class="text-button">Edit cart</Link>
             </aside>
         </form>
     </section></StoreLayout>

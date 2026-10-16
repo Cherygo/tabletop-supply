@@ -1,0 +1,64 @@
+{
+  "checks": {
+    "tests": 146,
+    "assertions": 1508,
+    "pint": "passed using fresh cache after repair",
+    "build": "passed",
+    "migrations": "Stage6 rollback/reapply passed on empty dedicated test database; rollback guard tested against discounted history"
+  },
+  "navigation_fix": {
+    "commit": "9e516e09bebcbc646e163a08cb7d556bc0ccb184",
+    "ci": "https://github.com/Cherygo/tabletop-supply/actions/runs/38977607468",
+    "conclusion": "success",
+    "browser": "/catalog loads; admin dashboard Sign out ends session and returns to storefront homepage"
+  },
+  "browser": {
+    "tool": "T3 collaborative preview",
+    "fixture_database": "tabletop_supply_test; separate verification server on8001 with its own session cookie",
+    "development_database": "Migration and DemoCouponSeeder only; no catalogue/customer/cart/order reset or simulated purchase",
+    "ordinary_viewports": [
+      [
+        1280,
+        800
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "complete_page_evidence": "Extended viewport heights at unchanged widths, because the native tool captures viewport images. Desktop receipt footer not fully captured.",
+    "flows": [
+      "Double set selection retained in variant URL and wishlist",
+      "Out-of-stock option saved with disabled Add and available Remove",
+      "Account and signed-in mobile navigation expose Next session",
+      "Saved option added as ordinary cart line without removing save",
+      "Removing both saved options shows empty-state recovery",
+      "Catalog card selects Double set, saves that option and quick-adds it",
+      "Invalid coupon error appears beside code while entered address remains intact",
+      "NEXT10 normalization, Apply, Remove and Enter-to-apply retain correct total",
+      "42EUR subtotal minus4.20 discount plus5 shipping gives42.80 at checkout and receipt",
+      "Successful order empties cart and creates one admin-visible4.20 redemption",
+      "Admin coupon editor and read-only redemption list show saved order/customer/discount",
+      "No document overflow observed at inspected widths"
+    ]
+  },
+  "concurrency": [
+    "Simultaneous retries create one discounted order/redemption",
+    "Two discounted purchases cannot consume the same last unit",
+    "Concurrent coupon deactivation blocks stale-rule purchase"
+  ],
+  "rules": {
+    "rounding": "half-up once on full product subtotal in integer cents",
+    "shipping": "excluded from discount",
+    "coupon_limit": "one per order; no global or per-customer usage cap",
+    "cancellation": "restocks once and retains discount/redemption history",
+    "wishlist": "account-owned unique variant saves; no inventory reservation"
+  },
+  "visual_review": {
+    "disposition": "ship",
+    "material_fixes": 0,
+    "detector_advisory": 42,
+    "detector_nonadvisory": 0
+  },
+  "assets": "Existing catalogue photographs and authored heart SVG only; no new rasters."
+}

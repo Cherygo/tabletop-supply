@@ -1,6 +1,6 @@
 # Tabletop Supply — implementation sequence
 
-Updated 16 October 2026. This is the execution roadmap, not a report of finished
+Updated 17 October 2026. This is the execution roadmap, not a report of finished
 features. `PROJECT_PLAN.md` remains the detailed product and business-rule plan;
 `README.md` describes what can actually run today.
 
@@ -21,7 +21,8 @@ features. `PROJECT_PLAN.md` remains the detailed product and business-rule plan;
   Stage 3 adds session accounts, password reset, guest/account carts and login
   merging. Stage 4 adds Bulgaria/€5.00 demo checkout, immutable order snapshots,
   history, stock movements and cancellation. Stage 5 adds Filament catalogue/kit
-  management, uploaded images, audited stock adjustments and fulfilment.
+  management, uploaded images, audited stock adjustments and fulfilment. Stage 6
+  adds account wishlists, percentage coupons and immutable redemption records.
 
 The visual references are `public/designs/05-studio-supply.png` and
 `public/designs/studio-object-led.png`. Preserve their light neutral surfaces,
@@ -99,15 +100,17 @@ actions; customer access is denied by middleware and policies. The explicit loca
 **Complete when:** an administrator can manage catalogue/inventory and fulfil a
 demo order; customers cannot access administrative operations.
 
-### 6. Add kits, wishlists, and coupons
+### 6. Complete: add kits, wishlists, and coupons
 
 The user requested the game-night kit before administration. It is implemented
 with explicit eligible variants, ordinary cart lines, a configurable product page,
 and catalogue quick-add. All slots and existing quantities are validated before
-any additions; unavailable selections leave the cart unchanged. Wishlist and
-coupon work remain pending. Add a wishlist and one percentage coupon per
-order, with server-side eligibility, expiry/minimum rules, integer rounding, and
-redemption recording.
+any additions; unavailable selections leave the cart unchanged. “Next session” now saves specific variants per account with current availability,
+prices, cart addition and removal. Checkout applies one percentage coupon to product
+subtotal, checks active/expiry/minimum rules, rounds integer cents half up and saves
+immutable order/redemption snapshots. Admins manage codes and inspect redemptions.
+PostgreSQL races cover retries, last-unit purchases and concurrent rule deactivation.
+NEXT10 is the repeatable local example: 10% off a minimum €30 product subtotal.
 
 **Complete when:** a kit can pass through checkout; all-or-nothing kit addition,
 wishlist ownership, and discount rules have meaningful tests.
@@ -231,8 +234,8 @@ CI runs on pushes throughout; CD starts only at milestone 12. Recheck current
 package compatibility and AWS details at implementation time. Completion gates
 determine readiness; this plan makes no calendar or cost guarantees.
 
-The next implementation target is milestone 6: wishlists and percentage coupons.
-The kit and protected administration are implemented. Checkout is local and
+The next implementation target is milestone 7: background work and the local
+release review. Kits, wishlists, coupons and protected administration are implemented. Checkout is local and
 simulated, with Bulgaria/€5.00 shipping.
 Carts do not reserve stock; successful checkout deducts inventory atomically,
 and cancellation restores it once. No AWS resources or deployment are configured.
