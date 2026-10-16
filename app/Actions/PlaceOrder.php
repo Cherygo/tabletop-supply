@@ -58,9 +58,10 @@ class PlaceOrder
             foreach ($items as $item) {
                 $variant = $variants[$item->product_variant_id];
                 $product = $products[$variant->product_id];
+                $image = $product->images()->first();
                 $order->items()->create([
                     'product_variant_id' => $variant->id, 'product_name' => $product->name, 'variant_name' => $variant->name, 'sku' => $variant->sku,
-                    'options' => $variant->options, 'image_path' => $product->images()->first()?->path,
+                    'options' => $variant->options, 'image_path' => $image?->path, 'image_disk' => $image?->disk ?? 'catalogue',
                     'unit_price_minor' => $variant->price_minor, 'quantity' => $item->quantity, 'total_minor' => $variant->price_minor * $item->quantity,
                 ]);
                 $before = $variant->stock_quantity;

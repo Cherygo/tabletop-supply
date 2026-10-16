@@ -36,8 +36,15 @@ does not need a separately deployed API or client router.
 
 Keep prices, stock, compatibility, permissions, and checkout in PHP; client totals
 are previews. Preserve catalogue filters in URLs. Use one storefront framework.
-Filament's planned admin can use its own Livewire/Alpine stack independently;
-select a supported version when implementing it.
+Filament's admin uses its own Livewire/Alpine stack independently of Vue.
+Filament 5.10.2 and Livewire 4.4.7 are installed with the locked Laravel 13.36.0
+and PHP 8.4 stack (compatibility checked 16 October 2026 against the official
+[Filament installation requirements](https://filamentphp.com/docs/5.x/introduction/installation)
+and Composer's resolved constraints). Its compiled assets are published during
+Composer installation; there is no additional Node renderer or separate backend.
+The panel uses the existing session guard, explicit admin policies, audited locked
+stock changes, and order actions. Image records/snapshots save disk names and keys,
+so seeded catalogue images and public uploads resolve through Laravel Storage.
 
 Begin without Inertia SSR for this demo, so production needs no Node rendering
 process. Its initial HTML without SSR is not equivalent to Blade's rendered

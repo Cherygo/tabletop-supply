@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['order_id', 'product_variant_id', 'product_name', 'variant_name', 'sku', 'options', 'image_path', 'unit_price_minor', 'quantity', 'total_minor'])]
+#[Fillable(['order_id', 'product_variant_id', 'product_name', 'variant_name', 'sku', 'options', 'image_path', 'image_disk', 'unit_price_minor', 'quantity', 'total_minor'])]
 class OrderItem extends Model
 {
     use HasFactory;

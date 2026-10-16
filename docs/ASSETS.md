@@ -68,3 +68,11 @@ The configurable Game Night Kit page and catalogue card reuse the existing `kit`
 WebP scene and the three component product photographs. No additional raster
 assets were generated or downloaded for this change; their provenance and demo
 limitations remain as recorded above.
+
+Filament administration introduces no new product photography. Its bundled Inter
+font, Heroicons and compiled CSS/JavaScript are dependency assets published locally
+by `filament:upgrade`; storefront typography and icons remain unchanged. Admin
+uploads are user-provided JPEG/PNG/WebP files, stored under randomized public disk
+keys with administrator-supplied descriptions. The original upload is served until
+stage 7 adds queued derivatives. Replaced originals are retained for order receipts.
+PHPUnit fake upload fixtures are test-only and are not shipping catalogue assets.

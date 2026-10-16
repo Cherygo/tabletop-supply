@@ -45,9 +45,19 @@ the actual setup. The plan describes future work, not implemented features.
   photography-led compositions (options 1 and 2): hero, selected products, then a
   featured banner. Preserve that implemented direction using `DESIGN.md`; source
   and shipping image provenance is documented in `docs/ASSETS.md`. Follow
-  `docs/IMPLEMENTATION_PLAN.md` for delivery order; administration is next.
-- Filament administration is planned and not installed. Verify Laravel/PHP
-  compatibility before choosing its version.
+  `docs/IMPLEMENTATION_PLAN.md` for delivery order; wishlists/coupons are next.
+- Filament 5.10.2/Livewire 4.4.7 administration is installed at `/admin`, with
+  customer/admin policies and a separate compiled frontend. Manage products,
+  categories, variants, images, kit eligibility, inventory and order fulfilment.
+  `php artisan demo:admin` explicitly creates the local `admin` / `admin` account;
+  it is disabled in production and never resets an existing password. Customer
+  password rules remain eight characters with a letter and number.
+  New SKUs start at zero stock; only the audited `AdjustInventory` action changes
+  inventory in the panel. Orders and movements remain immutable except valid
+  order transitions. Uploaded images use the public disk and `storage:link`;
+  seeded images use the catalogue disk. Preserve old files for receipt snapshots.
+  Do not roll back the adjustment schema after audit records exist; roll forward
+  or restore a compatible backup.
 - One application and one PostgreSQL database. Start with database-backed
   sessions, cache, and queues; local file storage and log mail need no AWS account.
 - `compose.yaml` provides PostgreSQL and optional Mailpit; PHP, the queue worker,
@@ -134,6 +144,8 @@ npm ci
 docker compose up -d postgres              # requires Compose v2 and a daemon
 php artisan migrate --no-interaction
 php artisan db:seed --no-interaction        # local fictional catalogue
+php artisan storage:link --no-interaction   # local admin uploads
+php artisan demo:admin                    # explicit local-only demo account
 composer run dev                          # web server, queue, logs, and Vite
 composer test
 vendor/bin/pint

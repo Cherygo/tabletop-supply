@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-16",
+  "stack": {
+    "filament": "5.10.2",
+    "livewire": "4.4.7",
+    "laravel": "13.36.0",
+    "php": "8.4.1",
+    "database": "PostgreSQL 16"
+  },
+  "checks": {
+    "tests": {
+      "passed": 122,
+      "assertions": 1153
+    },
+    "pint": "passed with fresh cache after repair",
+    "composer_install": "passed from lockfile; 35 packages added, no prior packages upgraded",
+    "composer_validate": "passed strict",
+    "build": "passed",
+    "migrations": "test database fresh, rollback last three, reapply passed"
+  },
+  "browser": {
+    "tool": "T3 collaborative preview",
+    "functional_database": "tabletop_supply_test; separate server on 8001",
+    "main_database": "Only migrations, storage link and requested demo admin creation; no catalogue reset or simulated purchases",
+    "viewports": [
+      [
+        1280,
+        800
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "checks": [
+      "admin/admin login on main local app",
+      "customers denied admin operations (automated tests)",
+      "negative-stock rejection with visible quantity error",
+      "successful stock adjustment with administrator/reason movement",
+      "catalogue image previews",
+      "kit components and eligible options",
+      "fulfilment confirmation, immediate status refresh and hidden completed actions",
+      "no document overflow on inspected admin/storefront screens",
+      "card hover shadow computed rgba(36,39,37,0.08) 0px 4px 12px;160ms"
+    ],
+    "complete_page_captures": "Native preview has viewport-only capture; extended heights at unchanged desktop/mobile widths expose full forms, pagination and footer. Ordinary viewport behavior checked separately."
+  },
+  "detector": {
+    "findings": 40,
+    "advisory": 40,
+    "nonadvisory": 0,
+    "scope": "resources/css/app.css; existing palette/type documentation findings preserved"
+  },
+  "assets": "No new catalogue images; existing photographs and dependency-provided Filament assets only."
+}

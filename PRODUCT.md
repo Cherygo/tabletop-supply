@@ -30,7 +30,9 @@ and demo stock are implemented. Registration, session login/logout, password
 reset, account navigation, and PostgreSQL guest/account carts with merging are
 implemented. Account-required simulated checkout, immutable orders/history,
 stock movements, and cancellation are implemented. EUR, Bulgaria and €5.00 flat
-shipping are the confirmed checkout settings. The next milestone is administration.
+shipping are the confirmed checkout settings. Filament administration manages
+catalogue content, kit components, audited inventory and order fulfilment.
+The next milestone is wishlists and coupons; the kit is already implemented.
 
 ## Capabilities and Constraints
 

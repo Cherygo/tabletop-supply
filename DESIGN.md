@@ -232,7 +232,7 @@ Checkout and receipts reuse the shared container with a flexible detail column b
 
 ## Elevation & Depth
 
-The interface uses no box shadows. Light tonal differences, thin boundaries, and spacing establish UI separation. Perspective, sunlight, and texture inside the photographs supply the substantial depth. Product cards remain flat at rest and on hover.
+Product cards remain flat at rest. At the user’s request, fine-pointer hover adds a subtle `0 4px 12px rgb(36 39 37 / .08)` shadow over 160ms with the existing store easing. Thin boundaries and spacing otherwise establish storefront separation; material photography supplies the substantial depth. Reduced motion retains the existing .01ms transition override.
 
 ### Named Rules
 
@@ -264,7 +264,7 @@ Physical objects first, with labels directly underneath.
 
 - **Corner Style:** square rectangular photography; no rounded card shell.
 - **Background:** transparent card; mineral surface behind image loading/failure content.
-- **Shadow Strategy:** none; follow the Object Depth Rule.
+- **Shadow Strategy:** flat at rest; the subtle product-card hover shadow is the sole storefront exception.
 - **Border:** a subtle 1px stone-line outline encloses each card.
 - **Internal Padding:** photographs meet the outer border. Metadata and purchase controls have 12px horizontal insets; controls leave 12px below them. Metadata begins below the image (14px on desktop; 12px on stacked layouts).
 - **States:** the entire product image/name/price region is one link to the dedicated product page. Its accessible name includes the product name, two-decimal price, and out-of-stock status when applicable. Hover gently enlarges only the photo (`scale(1.035)`) over 500ms. Hover and keyboard focus turn the product name clay and draw a clay underline (1px thick, 5px offset); focus also retains the shared outline around the full link.
@@ -336,7 +336,23 @@ Order history uses ruled rows with an underlined order-number link, date, readab
 
 The homepage hero action reads “View accessories”. The kit banner links to `/products/game-night-kit` without expanding homepage content. The kit page reuses the product gallery/information layout and existing kit photograph, followed by 88px component photographs and links. Three flat labelled selects choose eligible Aether dice, walnut tray, and lunar playmat variants. Each option names the variant and its EUR price; out-of-stock options are labelled and disabled. A live total sums component prices, and one cart action adds all selected items atomically as ordinary lines. Invalid selections leave the cart unchanged and show an actionable error.
 
-Catalogue cards have a subtle 1px stone-line border with square corners and no shadow. Photographs meet the top border; product metadata and purchase controls have 12px horizontal insets, with 12px space below the controls. Cards use labelled native variant selects, followed by an actual cart button. Multi-variant products require an explicit selection; the card's price and product link then follow the selected variant. Single-variant cards add directly. Kit cards expose one selector per component and preserve all choices in the destination URL. Controls sit outside the photograph/name link and disable during submission; sold-out imagery stays faded with explicit availability text. On phones, standard card selectors occupy their own row and kit cards span the full grid width so component names and selections remain readable.
+Catalogue cards have a subtle 1px stone-line border with square corners and no resting shadow; fine-pointer hover adds the user-requested soft shadow. Photographs meet the top border; product metadata and purchase controls have 12px horizontal insets, with 12px space below the controls. Cards use labelled native variant selects, followed by an actual cart button. Multi-variant products require an explicit selection; the card's price and product link then follow the selected variant. Single-variant cards add directly. Kit cards expose one selector per component and preserve all choices in the destination URL. Controls sit outside the photograph/name link and disable during submission; sold-out imagery stays faded with explicit availability text. On phones, standard card selectors occupy their own row and kit cards span the full grid width so component names and selections remain readable.
+
+### Filament Administration
+
+The `/admin` panel uses Filament 5’s compiled native component system, local Inter,
+Heroicons and its generated clay-derived primary palette. Its rounded forms,
+white/neutral surfaces, searchable tables, responsive sidebar, notifications and
+confirmation dialogs remain independent of the Vue storefront’s square-cornered
+Studio Supply components. Do not import storefront CSS into the panel.
+
+Group navigation by Catalogue, Inventory and Orders. Use labelled EUR price fields,
+signed stock adjustments with required reasons and visible field errors, upload
+constraints beside the image control, and explicit eligible-option checkboxes for
+kit components. Order details show saved snapshots and totals without edit fields;
+confirmation dialogs guard fulfilment/cancellation. Refresh status and remove
+completed transition actions immediately. On narrow screens the sidebar collapses,
+forms stack, and wide tables scroll inside their container without page overflow.
 
 ### Material Photography
 
@@ -359,11 +375,11 @@ Use the implemented responsive image pattern: defined dimensions, `srcset`, obje
 
 ### Don't:
 
-- **Don't** add shadows or raised shells around the flat product cards.
+- **Don't** add resting shadows or raised shells; retain the requested subtle product-card hover shadow.
 - **Don't** spread the wordmark's uppercase tracking into ordinary headings and action labels.
 - **Don't** replace material photography with decorative interface texture.
 - **Don't** add entrance animations or retain product-photo scaling for reduced-motion users.
 - **Don't** treat this homepage's sequence as a mandatory layout for every future surface.
 - **Don't** add a “From” prefix, hide an unavailable product's purchase action, or collect real payment details in demo checkout.
 
-Extraction sources: `resources/css/app.css`, `resources/js/components/storefront/`, `resources/js/pages/Welcome.vue`, `resources/js/pages/Catalogue.vue`, `resources/js/pages/Product.vue`, `resources/js/pages/auth/AuthForm.vue`, `resources/js/pages/Cart.vue`, `resources/js/pages/Account.vue`, `resources/js/pages/Checkout.vue`, `resources/js/pages/orders/`, `resources/js/utils/money.js`, `config/store.php`, `resources/views/errors/404.blade.php`, `vite.config.js`, and `resources/views/app.blade.php`. The original visual system remains grounded in the homepage review; stage-2 behavior and responsive layouts were checked against the final captures and `VERIFICATION.json` in `.impeccable/review/catalogue-stage2/`. Stage-3 account/cart behavior and responsive layouts are recorded against the final captures and `VERIFICATION.json` in `.impeccable/review/accounts-cart/`. Stage-4 checkout/order, price, cart-action, and unavailable patterns are derived from the shipped source and the ship verdict in `.impeccable/review/checkout-stage4/FINISH_REVIEW.md`, which records the 16 supplied captures; this documentation pass did not run a browser. Dialog and admin patterns remain unspecified. This extension preserves incumbent palette, fonts, spacing, typography, sidecar ramps, and image provenance. Pre-existing detector omissions and extraction limits remain reported in the review documentation rather than silently repaired. Synthetic dice limitations remain asset limitations, not system rules.
+Extraction sources: `resources/css/app.css`, `resources/js/components/storefront/`, `resources/js/pages/Welcome.vue`, `resources/js/pages/Catalogue.vue`, `resources/js/pages/Product.vue`, `resources/js/pages/auth/AuthForm.vue`, `resources/js/pages/Cart.vue`, `resources/js/pages/Account.vue`, `resources/js/pages/Checkout.vue`, `resources/js/pages/orders/`, `resources/js/utils/money.js`, `config/store.php`, `resources/views/errors/404.blade.php`, `vite.config.js`, and `resources/views/app.blade.php`. The original visual system remains grounded in the homepage review; stage-2 behavior and responsive layouts were checked against the final captures and `VERIFICATION.json` in `.impeccable/review/catalogue-stage2/`. Stage-3 account/cart behavior and responsive layouts are recorded against the final captures and `VERIFICATION.json` in `.impeccable/review/accounts-cart/`. Stage-4 checkout/order, price, cart-action, and unavailable patterns are derived from the shipped source and the ship verdict in `.impeccable/review/checkout-stage4/FINISH_REVIEW.md`, which records the 16 supplied captures; this documentation pass did not run a browser. Filament admin patterns are documented below. This extension preserves incumbent palette, fonts, spacing, typography, sidecar ramps, and image provenance. Pre-existing detector omissions and extraction limits remain reported in the review documentation rather than silently repaired. Synthetic dice limitations remain asset limitations, not system rules.

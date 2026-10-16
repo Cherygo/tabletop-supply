@@ -83,7 +83,8 @@ h1, h2, h3, p { margin: 0; }
 .section-heading h2 { font-size: clamp(21px, 1.8vw, 28px); font-weight: 500; letter-spacing: -.025em; line-height: 1.2; text-wrap: balance; }
 .section-heading > p { font-size: 14px; line-height: 1.5; color: var(--store-muted); }
 .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-.product-card { min-width: 0; border: 1px solid var(--store-line); }
+.product-card { min-width: 0; border: 1px solid var(--store-line); transition: box-shadow 160ms var(--store-ease); }
+@media (hover: hover) and (pointer: fine) { .product-card:hover { box-shadow: 0 4px 12px rgb(36 39 37 / .08); } }
 .product-link { display: block; width: 100%; text-align: left; color: inherit; background: transparent; padding: 0; border: 0; }
 .product-link > .store-image { aspect-ratio: 1.2; }
 .product-link img { transition: transform 500ms var(--store-ease); }

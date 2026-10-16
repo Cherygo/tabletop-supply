@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\Order;
+use Illuminate\Support\Facades\Storage;
 
 class OrderData
 {
@@ -13,6 +14,6 @@ class OrderData
 
     public static function detail(Order $order): array
     {
-        return [...self::summary($order), 'contact_email' => $order->contact_email, 'address' => $order->address_snapshot, 'can_cancel' => $order->status === 'placed', 'cancel_url' => route('orders.cancel', $order, absolute: false), 'items' => $order->items->map(fn ($item): array => ['id' => $item->id, 'name' => $item->product_name, 'variant_name' => $item->variant_name, 'sku' => $item->sku, 'quantity' => $item->quantity, 'price_minor' => $item->unit_price_minor, 'total_minor' => $item->total_minor, 'image_url' => $item->image_path ? '/images/'.$item->image_path : null])];
+        return [...self::summary($order), 'contact_email' => $order->contact_email, 'address' => $order->address_snapshot, 'can_cancel' => $order->status === 'placed', 'cancel_url' => route('orders.cancel', $order, absolute: false), 'items' => $order->items->map(fn ($item): array => ['id' => $item->id, 'name' => $item->product_name, 'variant_name' => $item->variant_name, 'sku' => $item->sku, 'quantity' => $item->quantity, 'price_minor' => $item->unit_price_minor, 'total_minor' => $item->total_minor, 'image_url' => $item->image_path ? Storage::disk($item->image_disk)->url($item->image_path) : null])];
     }
 }

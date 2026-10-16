@@ -22,9 +22,10 @@ into the product page;
 quantities can be updated and items removed. Guest carts merge on registration
 or login. Account-required simulated checkout, order receipts/history, stock
 movements, and cancellation are implemented. Delivery is limited to Bulgaria with
-€5.00 flat shipping. Administration and AWS deployment remain future milestones.
-SSR is disabled;
-Alpine and Filament are not installed.
+€5.00 flat shipping. Filament 5 administration manages catalogue content, kit
+components, inventory adjustments, and order fulfilment at `/admin`.
+SSR is disabled. Filament uses its own Livewire/Alpine frontend; the storefront
+remains Vue/Inertia. AWS deployment is a future milestone.
 
 - [Agent instructions](AGENTS.md)
 - [Detailed product and DevOps plan](PROJECT_PLAN.md)
@@ -55,7 +56,7 @@ visual references; these screenshots remain exploration artifacts.
 
 ## Requirements
 
-- PHP 8.4+ with Laravel's usual extensions and `pdo_pgsql`.
+- PHP 8.4+ with Laravel's usual extensions, `pdo_pgsql`, `intl`, `gd`, `zip`, and `exif`.
 - Composer 2 and Node 24 LTS/npm. Node builds assets; it is not required as a
   production web server for the recommended initial architecture.
 - Docker Engine/Desktop and Docker Compose v2, or PostgreSQL 16 server tools
@@ -71,6 +72,8 @@ npm ci
 docker compose up -d postgres
 php artisan migrate --no-interaction
 php artisan db:seed --no-interaction
+php artisan storage:link --no-interaction
+php artisan demo:admin
 npm run build
 composer run dev
 ```
@@ -214,9 +217,54 @@ linked from Account and the signed-in header). A placed order can be cancelled
 after confirmation in a keyboard-accessible popup;
 its record remains in the database. Successful checkout clears purchased cart
 lines and invalidates encrypted Inertia history, so Back reloads current server
-data rather than showing the purchased items again. Fulfilment administration is the next milestone.
+data rather than showing the purchased items again. Administrators fulfil orders
+through the protected panel described below.
 Tests include real separate-process PostgreSQL last-unit, checkout-retry and
 cancellation races. Keep using the dedicated `tabletop_supply_test` database.
+
+## Administration
+
+Open `http://localhost:8000/admin`. The local-only `php artisan demo:admin` command
+creates the requested demo login: **username `admin`, password `admin`**
+(`admin@example.test`). It preserves an existing admin's password on repeat runs,
+refuses username/email collisions, and cannot run in production. Ordinary customer
+registration/reset still requires at least eight characters, a letter, and a number.
+Registration cannot grant administrator access. The default account is created
+explicitly, never by migrations or catalogue seeding.
+
+Filament **5.10.2** and Livewire **4.4.7** are locked with Laravel 13.36.0/PHP 8.4.
+`composer install` publishes Filament's compiled assets through `filament:upgrade`;
+these generated files are ignored by Git. The panel uses the existing session
+guard, rate-limited login, persistent authorization middleware, and model policies.
+Customers receive HTTP 403 for admin pages and Livewire operations.
+
+- **Products/categories:** create and edit names, slugs, descriptions, specifications,
+  sorting, publication and homepage feature flags. The homepage displays the first
+  four eligible featured products. Unpublish products or deactivate SKUs to archive
+  them; catalogue records cannot be deleted through the panel.
+- **Variants & inventory:** enter prices in EUR (for example `24.95`), stored as
+  integer cents. A new SKU starts with zero stock. Use **Adjust stock** with a signed
+  quantity and reason to receive/remove units. Every change locks the variant and
+  records its administrator, before/after balances and unique retry key. Stock cannot
+  become negative; simultaneous checkout and adjustments use the same inventory lock.
+- **Product images:** upload JPEG, PNG or WebP files up to 4 MB with an image
+  description and unique gallery position. New uploads use the `public` disk under
+  `storage/app/public/products`; `storage:link` exposes them. Existing optimized
+  images use the read-only catalogue convention at `public/images`. Replacing a
+  photograph keeps the old file so immutable order receipts retain their image.
+  Uploads currently use the original file; queued resizing/derivatives belong to stage 7.
+- **Kit components:** edit a kit product and scroll to its components. Select each
+  component product, quantity and explicit eligible options. A product with its own
+  SKU cannot also become a kit. Kits have no separate inventory.
+- **Orders:** inspect saved contact/address, items/options and totals. **Mark fulfilled**
+  changes a placed order's status without deducting stock again. **Cancel order**
+  opens a confirmation and restores inventory once. Fulfilled/cancelled orders have
+  no further transition actions; snapshots and stock movements are read-only.
+
+The manual-inventory migration rolls back only when no manual adjustments exist:
+the previous schema cannot represent their audit history. After real adjustments,
+roll forward or restore a compatible backup instead of deleting audit records.
+Never use `migrate:fresh` on data you need to retain.
 
 ## Mail and queues
 
@@ -261,7 +309,10 @@ reset, rate limits, ownership, cookie persistence, merge-once behavior, server
 pricing, stock validation, and simultaneous additions from separate PostgreSQL
 connections. The concurrency test uses `tests/Support/cart-writer.php` and
 committed test records; it requires `proc_open` in the PHP test runtime. Checkout, concurrent inventory changes, kit eligibility and all-or-nothing kit
-additions are also covered. The connected private repository runs this workflow on pushes and pull requests.
+additions are also covered. Admin tests cover role enforcement, uploads, EUR entry,
+kit eligibility, immutable receipts, fulfil/cancel transitions, adjustment retries,
+and separate-process adjustment/checkout and fulfil/cancel races. The connected
+private repository runs this workflow on pushes and pull requests.
 
 `/up` checks Laravel boots, not database/storage/queue readiness. Add a separate
 readiness check when building deployment automation.
@@ -292,7 +343,7 @@ Reference: [GitHub Actions overview](https://docs.github.com/en/actions/get-star
 
 ## Next milestone
 
-Stages 1–4 provide the storefront, catalogue, accounts/carts and complete simulated
-checkout with orders/inventory. Stage 5 adds protected administration and order
-fulfilment. Development remains local; follow the sequence and completion gates
+Stages 1–5 provide the storefront, catalogue, accounts/carts, simulated checkout,
+and protected administration. Stage 6 adds wishlists and percentage coupons;
+the configurable kit is already implemented. Development remains local; follow the sequence and completion gates
 in `docs/IMPLEMENTATION_PLAN.md` before provisioning AWS.

@@ -165,7 +165,13 @@
         "purpose": "Live uppercase identity; not a general-purpose label style."
       }
     },
-    "shadows": [],
+    "shadows": [
+      {
+        "name": "product-card-hover",
+        "value": "0 4px 12px rgb(36 39 37 / .08)",
+        "purpose": "User-requested fine-pointer hover feedback only; no resting elevation."
+      }
+    ],
     "motion": [
       {
         "name": "store-ease",
@@ -342,7 +348,7 @@
       "**Do** show EUR prices with exactly two decimals, keep purchase cart SVGs separate from product inspection links, and preserve explicit unavailable states."
     ],
     "donts": [
-      "**Don't** add shadows or raised shells around the flat product cards.",
+      "**Don't** add resting shadows or raised shells; retain the requested subtle product-card hover shadow.",
       "**Don't** spread the wordmark's uppercase tracking into ordinary headings and action labels.",
       "**Don't** replace material photography with decorative interface texture.",
       "**Don't** add entrance animations or retain product-photo scaling for reduced-motion users.",

@@ -5,14 +5,15 @@ namespace App\Support;
 use App\Models\Product;
 use App\Models\ProductImage;
 use App\Models\ProductVariant;
+use Illuminate\Support\Facades\Storage;
 
 class ProductData
 {
     public static function image(ProductImage $image): array
     {
         return [
-            'src' => '/images/'.$image->path,
-            'srcset' => '/images/'.$image->small_path.' 480w, /images/'.$image->path.' 960w',
+            'src' => Storage::disk($image->disk)->url($image->path),
+            'srcset' => $image->small_path !== $image->path ? Storage::disk($image->disk)->url($image->small_path).' 480w, '.Storage::disk($image->disk)->url($image->path).' 960w' : null,
             'alt' => $image->alt,
             'width' => 960,
             'height' => 960,

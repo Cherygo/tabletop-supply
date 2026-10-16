@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['order_id', 'product_variant_id', 'reason', 'quantity_delta', 'stock_before', 'stock_after'])]
+#[Fillable(['order_id', 'product_variant_id', 'reason', 'quantity_delta', 'stock_before', 'stock_after', 'actor_id', 'note', 'adjustment_key'])]
 class StockMovement extends Model
 {
     use HasFactory;
@@ -15,6 +15,11 @@ class StockMovement extends Model
     protected function casts(): array
     {
         return ['quantity_delta' => 'integer', 'stock_before' => 'integer', 'stock_after' => 'integer'];
+    }
+
+    public function actor(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'actor_id');
     }
 
     public function order(): BelongsTo

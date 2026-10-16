@@ -20,7 +20,8 @@ features. `PROJECT_PLAN.md` remains the detailed product and business-rule plan;
   and dedicated product pages with galleries/specifications/availability.
   Stage 3 adds session accounts, password reset, guest/account carts and login
   merging. Stage 4 adds Bulgaria/€5.00 demo checkout, immutable order snapshots,
-  history, stock movements and cancellation. Administration is next.
+  history, stock movements and cancellation. Stage 5 adds Filament catalogue/kit
+  management, uploaded images, audited stock adjustments and fulfilment.
 
 The visual references are `public/designs/05-studio-supply.png` and
 `public/designs/studio-object-led.png`. Preserve their light neutral surfaces,
@@ -86,12 +87,14 @@ Cancellation restores stock once and follows valid order transitions.
 **Complete when:** a complete purchase works and PostgreSQL tests prove ownership,
 last-unit races, retry safety, snapshots, declined purchases, and cancellation.
 
-### 5. Add administration
+### 5. Complete: add administration
 
-Check current Laravel/PHP compatibility before installing Filament. Add protected
-management of products, variants, images, stock adjustments, and order fulfilment.
-Use policies and the same inventory/order actions as the storefront. Administrators
-can update the homepage's featured content without introducing a general CMS.
+Filament 5.10.2/Livewire 4.4.7 support the locked Laravel 13/PHP 8.4 stack.
+Protected `/admin` resources manage products, categories, variants, images, explicit
+kit options and homepage feature flags. New stock uses reasoned, retry-safe audited
+adjustments. Admins inspect immutable orders and fulfil/cancel them through locked
+actions; customer access is denied by middleware and policies. The explicit local
+`demo:admin` command creates the requested `admin` / `admin` login.
 
 **Complete when:** an administrator can manage catalogue/inventory and fulfil a
 demo order; customers cannot access administrative operations.
@@ -228,8 +231,9 @@ CI runs on pushes throughout; CD starts only at milestone 12. Recheck current
 package compatibility and AWS details at implementation time. Completion gates
 determine readiness; this plan makes no calendar or cost guarantees.
 
-The next implementation target is milestone 5: protected administration and order
-fulfilment. Stage 4 checkout is local and simulated, with Bulgaria/€5.00 shipping.
+The next implementation target is milestone 6: wishlists and percentage coupons.
+The kit and protected administration are implemented. Checkout is local and
+simulated, with Bulgaria/€5.00 shipping.
 Carts do not reserve stock; successful checkout deducts inventory atomically,
 and cancellation restores it once. No AWS resources or deployment are configured.
 
