@@ -492,3 +492,11 @@ h1, h2, h3, p { margin: 0; }
 .checkout-coupon .form-error { margin-top: 8px; }
 .checkout-coupon .summary-note { margin-top: 12px; }
 .discount-row { color: var(--store-accent); }
+
+.restock-notice { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--store-line); }
+.restock-notice p { max-width: 65ch; font-size: 14px; line-height: 1.6; }
+.restock-notice .store-button { margin-top: 12px; }
+.restock-notice .form-error { margin-top: 8px; }
+
+.restock-unsubscribe > p { max-width: 65ch; margin-top: 16px; line-height: 1.6; }
+.restock-unsubscribe .account-actions { margin-top: 24px; }

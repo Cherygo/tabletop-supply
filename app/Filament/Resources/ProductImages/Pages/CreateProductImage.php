@@ -12,6 +12,7 @@ class CreateProductImage extends CreateRecord
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         if (! empty($data['upload'])) {
+            $data['source_path'] = $data['upload'];
             $data['path'] = $data['upload'];
             $data['small_path'] = $data['upload'];
             $data['disk'] = 'public';

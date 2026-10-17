@@ -114,15 +114,18 @@ NEXT10 is the repeatable local example: 10% off a minimum €30 product subtotal
 **Complete when:** a kit can pass through checkout; all-or-nothing kit addition,
 discount rules, immutable snapshots and redemptions have meaningful tests.
 
-### 7. Add background work and finish the local release
+### 7. Complete: add background work and finish the local release
 
-Add after-commit order email, queued image processing, and an idempotent CSV import
-that updates existing SKUs. Start with database queues, local storage, and log mail
-or Mailpit. Show processing/failure states and demonstrate a failed job and retry.
+Implemented after-commit order confirmations, versioned GD/WebP image processing,
+Filament CSV variant imports under existing products, and one-time restock alerts.
+Database queues, local storage and log mail/Mailpit require no AWS resources.
+Delivery and import progress, failed rows, image retry and uncertain-email review
+are exposed in admin. A real database-worker failure/retry is covered by tests.
+See `docs/STAGE7.md` for scope, recovery, limits and manual walkthrough.
 
-Future extension: targeted restock subscriptions instead of a wishlist. Add a
-product-page notification action only with working subscriptions and idempotent
-queued mail; no restock notification controls or delivery are implemented yet.
+Restock controls are available on unavailable product variants. Jobs recheck
+publication, stock and subscription cancellation; notifications reserve no stock.
+SMTP interruptions are flagged for review rather than automatically resent.
 
 Review the complete customer and admin journeys: keyboard/mobile use, validation,
 loading, empty/error states, image sizes, and query performance. Add a browser smoke
@@ -237,8 +240,9 @@ CI runs on pushes throughout; CD starts only at milestone 12. Recheck current
 package compatibility and AWS details at implementation time. Completion gates
 determine readiness; this plan makes no calendar or cost guarantees.
 
-The next implementation target is milestone 7: background work and the local
-release review. Kits, coupons and protected administration are implemented. Checkout is local and
+The next implementation target is milestone 8: package and test the production
+container locally. Kits, coupons, protected administration and Stage 7 background
+work are implemented. Checkout is local and
 simulated, with Bulgaria/€5.00 shipping.
 Carts do not reserve stock; successful checkout deducts inventory atomically,
 and cancellation restores it once. No AWS resources or deployment are configured.

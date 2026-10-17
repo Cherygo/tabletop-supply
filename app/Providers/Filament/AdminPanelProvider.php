@@ -30,6 +30,7 @@ class AdminPanelProvider extends PanelProvider
             ->login(Login::class)
             ->brandName('Tabletop Supply Admin')
             ->databaseTransactions()
+            ->databaseNotifications()
             ->colors([
                 'primary' => Color::hex('#a63f2c'),
             ])

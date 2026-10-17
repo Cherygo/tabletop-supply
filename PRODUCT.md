@@ -33,10 +33,10 @@ stock movements, and cancellation are implemented. EUR, Bulgaria and €5.00 fla
 shipping are the confirmed checkout settings. Filament administration manages
 catalogue content, kit components, audited inventory and order fulfilment.
 Percentage coupons are implemented. The user removed wishlists because they add
-little to this shopping journey; targeted restock notifications are a future
-queued-mail feature, with no notification controls implemented yet. The next
-milestone is background work and the local release review; the kit is already
-implemented.
+little to this shopping journey. Stage 7 implements targeted one-time restock
+notifications, queued order confirmations, WebP uploads and CSV variant imports.
+Local email uses log mail or Mailpit; SES delivery is not yet configured. The next
+milestone is the local production container; the kit is already implemented.
 
 ## Capabilities and Constraints
 

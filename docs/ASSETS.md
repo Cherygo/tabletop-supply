@@ -74,7 +74,9 @@ font, Heroicons and compiled CSS/JavaScript are dependency assets published loca
 by `filament:upgrade`; storefront typography and icons remain unchanged. Admin
 uploads are user-provided JPEG/PNG/WebP files, stored under randomized public disk
 keys with administrator-supplied descriptions. The original upload is served until
-stage 7 adds queued derivatives. Replaced originals are retained for order receipts.
+background processing finishes. Stage 7 generates versioned 480/960px WebP
+derivatives through PHP GD without upscaling, retaining source orientation, aspect
+ratio and alpha. Both originals and replaced versions are retained for receipts.
 PHPUnit fake upload fixtures are test-only and are not shipping catalogue assets.
 
 Coupon controls reuse existing catalogue photographs and the storefront icon

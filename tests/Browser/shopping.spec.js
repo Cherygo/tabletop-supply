@@ -1,0 +1,37 @@
+import { test, expect } from '@playwright/test';
+
+test('browse, choose a variant, merge a guest cart, and place a demo order', async ({ page }, testInfo) => {
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto('/catalog');
+    const card = page.locator('.product-card').filter({ hasText: 'Aether Dice Set' });
+    await card.getByRole('combobox').selectOption({ label: 'Seven-piece set · €24.00' });
+    await expect(card.getByRole('link')).toHaveAttribute('href', /variant=/);
+    await card.getByRole('button', { name: 'Add Aether Dice Set to cart', exact: true }).click();
+    await expect(page.getByRole('link', { name: 'Cart, 1 items', exact: true })).toBeVisible();
+    await page.getByRole('link', { name: 'Cart, 1 items', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Your cart', exact: true })).toBeVisible();
+    await page.getByRole('link', { name: /checkout/i }).click();
+    await expect(page.getByRole('heading', { name: 'Sign in', exact: true })).toBeVisible();
+    await page.getByRole('link', { name: 'Create an account', exact: true }).click();
+    await page.getByLabel('Name', { exact: true }).fill('Browser Demo');
+    await page.getByLabel('Email', { exact: true }).fill(`browser-${testInfo.project.name}-${Date.now()}@example.test`);
+    await page.getByLabel('Password', { exact: true }).fill('demo1234');
+    await page.getByLabel('Confirm password', { exact: true }).fill('demo1234');
+    await page.getByRole('button', { name: 'Create an account', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Checkout', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: /fictional|example/i }).click();
+    await page.getByRole('checkbox').check();
+    await page.getByRole('button', { name: /place demo order/i }).click();
+    await expect(page).toHaveURL(/\/orders\/TS-/);
+    await expect(page.getByRole('link', { name: 'Cart, 0 items', exact: true })).toBeVisible();
+    await page.goto('/cart');
+    await expect(page.getByText('Your cart is empty.', { exact: true })).toBeVisible();
+    await page.goto('/products/obsidian-dice-set');
+    await expect(page.getByRole('button', { name: 'Add to cart', exact: true })).toBeDisabled();
+    await page.getByRole('button', { name: 'Notify me when available', exact: true }).click();
+    await page.getByRole('button', { name: 'Cancel notification', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Notify me when available', exact: true })).toBeVisible();
+    expect(errors).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

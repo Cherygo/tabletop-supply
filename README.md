@@ -24,7 +24,9 @@ or login. Account-required simulated checkout, order receipts/history, stock
 movements, and cancellation are implemented. Delivery is limited to Bulgaria with
 €5.00 flat shipping. Filament 5 administration manages catalogue content, kit
 components, inventory adjustments, and order fulfilment at `/admin`.
-Stage 6 adds percentage coupons with immutable redemption history.
+Stage 6 adds percentage coupons with immutable redemption history. Stage 7 adds
+queued order confirmations, one-time restock subscriptions, responsive WebP
+uploads, CSV variant imports and admin delivery/import recovery screens.
 SSR is disabled. Filament uses its own Livewire/Alpine frontend; the storefront
 remains Vue/Inertia. AWS deployment is a future milestone.
 
@@ -33,6 +35,7 @@ remains Vue/Inertia. AWS deployment is a future milestone.
 - [Step-by-step implementation sequence](docs/IMPLEMENTATION_PLAN.md)
 - [Frontend comparison and AWS architecture](docs/ARCHITECTURE.md)
 - [Storefront asset provenance and image regeneration](docs/ASSETS.md)
+- [Stage 7 local queues, imports, notifications and recovery](docs/STAGE7.md)
 
 ## Design explorations
 
@@ -254,7 +257,8 @@ Customers receive HTTP 403 for admin pages and Livewire operations.
   `storage/app/public/products`; `storage:link` exposes them. Existing optimized
   images use the read-only catalogue convention at `public/images`. Replacing a
   photograph keeps the old file so immutable order receipts retain their image.
-  Uploads currently use the original file; queued resizing/derivatives belong to stage 7.
+  Background jobs create responsive WebP versions; optimization state and retry
+  controls appear in the table. Originals and old versions remain for receipts.
 - **Kit components:** edit a kit product and scroll to its components. Select each
   component product, quantity and explicit eligible options. A product with its own
   SKU cannot also become a kit. Kits have no separate inventory.
@@ -274,7 +278,7 @@ The wishlist has been removed. Existing installs run the new forward migration
 with `php artisan migrate --no-interaction`; it deletes saved wishlist entries
 without changing coupons, carts or order history. Rolling it back recreates an
 empty wishlist table; deleted saves are not restored. Restock subscriptions and
-queued notifications are future work.
+queued notifications now replace that feature; see [Stage 7](docs/STAGE7.md).
 
 Enter a coupon in the checkout order summary and press **Apply**. Applying another
 valid code replaces the previous one; **Remove coupon** returns to the ordinary
@@ -321,6 +325,13 @@ run `php artisan config:clear`. Open `http://localhost:8025`. SES is a later ste
 The database queue uses the scaffold's jobs/failed-jobs tables. Jobs dispatch
 after transactions commit. `composer run dev` starts a worker; use
 `php artisan queue:work --tries=3 --timeout=60` if starting processes separately.
+Local `composer run dev` also starts `schedule:work`; run only one scheduler.
+Restart an existing dev command to pick up that new process.
+
+See [Stage 7 setup and recovery](docs/STAGE7.md) for delivery uncertainty, restock
+subscriptions, image limits, imports, job retry instructions and external SES
+checks. **Background work** in `/admin` shows email deliveries and CSV progress.
+Use **Import variants** under **Variants & inventory**; stock is never imported.
 
 ## Checks
 
@@ -386,8 +397,8 @@ Reference: [GitHub Actions overview](https://docs.github.com/en/actions/get-star
 
 ## Next milestone
 
-Stages 1–6 provide the storefront, catalogue, accounts/carts, simulated checkout,
-protected administration, kits and percentage coupons. Stage 7 adds
-after-commit order mail, queued image processing, idempotent CSV imports and the
-local release review. Development remains local; follow the sequence and completion gates
+Stages 1–7 provide the storefront, catalogue, accounts/carts, simulated checkout,
+protected administration, kits, percentage coupons, queued mail/restock alerts,
+image optimization, CSV imports and desktop/mobile browser smoke tests. Stage 8
+packages and verifies the production release container locally. Development remains local; follow the sequence and completion gates
 in `docs/IMPLEMENTATION_PLAN.md` before provisioning AWS.

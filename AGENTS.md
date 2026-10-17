@@ -45,7 +45,7 @@ the actual setup. The plan describes future work, not implemented features.
   photography-led compositions (options 1 and 2): hero, selected products, then a
   featured banner. Preserve that implemented direction using `DESIGN.md`; source
   and shipping image provenance is documented in `docs/ASSETS.md`. Follow
-  `docs/IMPLEMENTATION_PLAN.md` for delivery order; background jobs and local release review are next.
+  `docs/IMPLEMENTATION_PLAN.md` for delivery order; the local production container is next.
 - Filament 5.10.2/Livewire 4.4.7 administration is installed at `/admin`, with
   customer/admin policies and a separate compiled frontend. Manage products,
   categories, variants, images, kit eligibility, inventory and order fulfilment.
@@ -69,7 +69,16 @@ the actual setup. The plan describes future work, not implemented features.
   Redemptions are unique per order and immutable, retained on cancellation. Declines
   consume no redemption; retries after expiry still return the original order.
   Coupon-schema rollback refuses discounted history. The wishlist was removed at
-  the user’s request; targeted restock notifications are a future queued-mail feature.
+  the user’s request; Stage 7 implements targeted one-time restock notifications.
+- Stage 7 uses database queues, a durable email-delivery ledger, after-commit
+  dispatch, one-time account/variant restock subscriptions, and versioned GD/WebP
+  image jobs. Interrupted email sends are uncertain and require admin review before
+  retry; normal duplicate jobs skip completed work. Filament CSV imports update
+  variants by SKU under existing individual products, preserve stock/options and
+  start new SKUs at zero. Validate each row in a PostgreSQL savepoint and recheck
+  admin access when it executes. See `docs/STAGE7.md` for recovery and limits.
+  Local `composer run dev` includes the scheduler. Browser smoke tests use compiled
+  assets and reset only `tabletop_supply_test`; never run them alongside PHPUnit.
 - One application and one PostgreSQL database. Start with database-backed
   sessions, cache, and queues; local file storage and log mail need no AWS account.
 - `compose.yaml` provides PostgreSQL and optional Mailpit; PHP, the queue worker,

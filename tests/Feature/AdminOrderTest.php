@@ -7,12 +7,14 @@ use App\Actions\FulfilOrder;
 use App\Actions\PlaceOrder;
 use App\Filament\Resources\Orders\Pages\ListOrders;
 use App\Filament\Resources\Orders\Pages\ViewOrder;
+use App\Jobs\ProcessProductImage;
 use App\Models\ProductImage;
 use App\Models\User;
 use App\Support\OrderData;
 use Filament\Facades\Filament;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
@@ -90,6 +92,7 @@ class AdminOrderTest extends TestCase
     public function test_orders_keep_the_uploaded_image_disk_and_path_when_catalogue_images_change(): void
     {
         Storage::fake('public');
+        Queue::fake([ProcessProductImage::class]);
         [$user, $cart, $variant, $input, $context] = $this->checkoutFixture();
         $image = ProductImage::factory()->for($variant->product)->create(['disk' => 'public', 'path' => 'products/original.png', 'small_path' => 'products/original.png']);
         $order = app(PlaceOrder::class)->execute($user, $input, $context);

@@ -13,6 +13,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\KitCartController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\RestockSubscriptionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -36,7 +37,13 @@ Route::middleware('guest')->group(function (): void {
     Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])->name('password.reset');
     Route::post('/reset-password', [NewPasswordController::class, 'store'])->middleware('throttle:10,1')->name('password.store');
 });
+Route::get('/restock/unsubscribe/{subscription}', [RestockSubscriptionController::class, 'unsubscribe'])->middleware('signed')->name('restock.unsubscribe');
+Route::post('/restock/unsubscribe/{subscription}', [RestockSubscriptionController::class, 'cancelSigned'])->middleware(['signed', 'throttle:30,1'])->name('restock.unsubscribe.store');
+
 Route::middleware('auth')->group(function (): void {
+    Route::get('/restock/{variant}', [RestockSubscriptionController::class, 'show'])->name('restock.show');
+    Route::post('/restock/{variant}', [RestockSubscriptionController::class, 'store'])->middleware('throttle:30,1')->block(10, 10)->name('restock.store');
+    Route::delete('/restock/{variant}', [RestockSubscriptionController::class, 'destroy'])->middleware('throttle:30,1')->block(10, 10)->name('restock.destroy');
     Route::post('/checkout/coupon', [CheckoutCouponController::class, 'store'])->middleware('throttle:30,1')->block(10, 10)->name('checkout.coupon.store');
     Route::delete('/checkout/coupon', [CheckoutCouponController::class, 'destroy'])->middleware('throttle:30,1')->block(10, 10)->name('checkout.coupon.destroy');
     Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');

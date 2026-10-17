@@ -6,12 +6,14 @@ import StoreImage from '../components/storefront/StoreImage.vue';
 import StoreIcon from '../components/storefront/StoreIcon.vue';
 import ProductCard from '../components/storefront/ProductCard.vue';
 import StoreButton from '../components/storefront/StoreButton.vue';
+import RestockNotice from '../components/storefront/RestockNotice.vue';
 import { formatPrice } from '../utils/money';
 
 const props = defineProps({
     product: { type: Object, required: true },
     selectedVariantId: { type: Number, required: true },
     relatedProducts: { type: Array, required: true },
+    restock: { type: Object, required: true },
 });
 const page = usePage();
 const selection = useForm({ variant: props.selectedVariantId });
@@ -74,6 +76,7 @@ function setQuantity(value) {
                     </div></div>
                     <form class="add-to-cart" @submit.prevent="addToCart"><StoreButton type="submit" :disabled="!availability || addition.processing || selection.processing"><StoreIcon name="cart" />{{ addition.processing ? 'Adding…' : 'Add to cart' }}</StoreButton></form>
                     <p v-if="addition.errors.quantity || addition.errors.variant_id" class="form-error" role="alert">{{ addition.errors.quantity || addition.errors.variant_id }}</p>
+                    <RestockNotice v-if="!availability" :key="selectedVariantId" :restock="restock" :disabled="selection.processing" />
                     <p class="product-sku">SKU {{ selectedVariant.sku }}</p>
                     <section class="product-specifications" aria-labelledby="specifications-title"><h2 id="specifications-title">Specifications</h2><dl><div v-for="(value, label) in product.specifications" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div></dl><dl class="selected-options"><div v-for="(value, label) in selectedVariant.options" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div></dl></section>
                 </section>

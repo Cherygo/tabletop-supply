@@ -55,6 +55,24 @@ jobs:
         run: php artisan migrate --force --no-interaction
       - name: Run tests
         run: composer test
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Build browser test assets
+        run: |
+          npm ci
+          npm run build
+      - name: Install browser test runtime
+        run: npx playwright install --with-deps chromium
+      - name: Run shopping browser smoke tests
+        run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-failure-traces
+          path: test-results/
+          retention-days: 7
 
   frontend:
     runs-on: ubuntu-latest

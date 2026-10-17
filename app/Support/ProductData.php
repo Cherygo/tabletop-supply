@@ -13,10 +13,10 @@ class ProductData
     {
         return [
             'src' => Storage::disk($image->disk)->url($image->path),
-            'srcset' => $image->small_path !== $image->path ? Storage::disk($image->disk)->url($image->small_path).' 480w, '.Storage::disk($image->disk)->url($image->path).' 960w' : null,
+            'srcset' => $image->small_path !== $image->path && $image->small_width < $image->width ? Storage::disk($image->disk)->url($image->small_path).' '.$image->small_width.'w, '.Storage::disk($image->disk)->url($image->path).' '.$image->width.'w' : null,
             'alt' => $image->alt,
-            'width' => 960,
-            'height' => 960,
+            'width' => $image->width,
+            'height' => $image->height,
         ];
     }
 

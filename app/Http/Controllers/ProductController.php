@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use App\Models\RestockSubscription;
 use App\Queries\CatalogueQuery;
 use App\Support\ProductData;
 use Illuminate\Http\Request;
@@ -40,6 +41,10 @@ class ProductController extends Controller
         return Inertia::render('Product', [
             'product' => ProductData::detail($product),
             'selectedVariantId' => $selected->id,
+            'restock' => [
+                'url' => route('restock.show', $selected, absolute: false),
+                'active' => $request->user() ? RestockSubscription::where('user_id', $request->user()->id)->where('product_variant_id', $selected->id)->whereNull('cancelled_at')->whereNull('notified_at')->exists() : false,
+            ],
             'relatedProducts' => $catalogue->build(['category' => $product->category->slug])
                 ->where('products.id', '!=', $product->id)->limit(4)->get()
                 ->map(fn ($related) => ProductData::card($related)),

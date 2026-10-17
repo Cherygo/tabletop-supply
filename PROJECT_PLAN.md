@@ -64,14 +64,14 @@ For a card-night template, eligibility can be a simple explicit card-size match.
 
 ### After the core journey
 
-- Future restock subscriptions for unavailable variants, with product-page controls
-  and queued notifications once the subscription and delivery flow exists.
+- One-time restock subscriptions for unavailable variants, with product-page
+  controls and queued notifications (implemented in Stage 7).
 - One coupon type, such as a percentage discount with a minimum subtotal and expiry. Permit one coupon per order.
 - Customer reviews linked to a fulfilled demo order; administrators can moderate them.
 - Compare up to three products within the same category using shared specification keys.
 
 For the first portfolio release, implement the single percentage-coupon type. The wishlist was removed at
-the user’s request; restock notifications are a future queued-mail extension. Reviews and product comparison form a backlog.
+the user’s request; Stage 7 replaces it with one-time restock notifications. Reviews and product comparison form a backlog.
 
 ## 5. Administration
 

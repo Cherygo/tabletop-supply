@@ -1,0 +1,3 @@
+product_slug,sku,name,price_eur,is_active,position
+aether-dice-set,TT-AETHER-DICE-SET-1,Seven-piece set,24.00,1,0
+aether-dice-set,DEMO-AETHER-EXTRA,Extra demo option,29.00,0,10

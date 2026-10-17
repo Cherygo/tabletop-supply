@@ -10,6 +10,7 @@ use App\Models\ProductVariant;
 use App\Models\StockMovement;
 use App\Models\User;
 use App\Services\CouponQuote;
+use App\Services\StoreMail;
 use App\Support\CartData;
 use App\Support\CheckoutData;
 use Illuminate\Support\Facades\DB;
@@ -76,6 +77,7 @@ class PlaceOrder
                 StockMovement::create(['order_id' => $order->id, 'product_variant_id' => $variant->id, 'reason' => 'checkout', 'quantity_delta' => -$item->quantity, 'stock_before' => $before, 'stock_after' => $variant->stock_quantity]);
             }
             $cart->items()->delete();
+            app(StoreMail::class)->orderPlaced($order);
 
             return $order;
         }, 3);
