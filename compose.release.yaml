@@ -1,0 +1,90 @@
+# Use scripts/release/compose.sh; do not combine this with development compose.yaml.
+x-application: &application
+  image: ${RELEASE_IMAGE:?Set RELEASE_IMAGE in the release environment}
+  env_file: ${RELEASE_ENV_FILE:-.env.release}
+  environment:
+    APP_ENV: production
+    APP_DEBUG: "false"
+    DB_CONNECTION: pgsql
+    DB_URL: ""
+    DB_HOST: postgres
+    DB_PORT: "5432"
+    QUEUE_CONNECTION: database
+    DB_QUEUE_RETRY_AFTER: "120"
+    SESSION_DRIVER: database
+    SESSION_COOKIE: ${COMPOSE_PROJECT_NAME}_session
+    CACHE_STORE: database
+    LOG_CHANNEL: stderr
+  volumes:
+    - uploads:/var/www/html/storage/app
+  init: true
+  restart: unless-stopped
+  stop_grace_period: 90s
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  postgres:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:?Set DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME:?Set DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Generate a release database password}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    stop_grace_period: 60s
+
+  web:
+    <<: *application
+    ports:
+      - "127.0.0.1:${RELEASE_HTTP_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, php, -r, "exit(@file_get_contents('http://127.0.0.1:8080/ready') === false ? 1 : 0);"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  worker:
+    <<: *application
+    command: [php, artisan, 'queue:work', '--sleep=2', '--tries=3', '--timeout=70', '--memory=192', '--max-time=3600', '--no-interaction']
+    stop_signal: SIGTERM
+    depends_on:
+      web:
+        condition: service_healthy
+
+  scheduler:
+    <<: *application
+    command: [php, artisan, 'schedule:work', '--no-interaction']
+    stop_signal: SIGTERM
+    depends_on:
+      web:
+        condition: service_healthy
+
+  tools:
+    <<: *application
+    profiles: [tools]
+    restart: "no"
+    command: [php, artisan, list]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  mailpit:
+    image: axllent/mailpit:v1.31.5
+    ports:
+      - "127.0.0.1:${RELEASE_MAIL_PORT:-8026}:8025"
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  uploads:
