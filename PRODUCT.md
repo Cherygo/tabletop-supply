@@ -64,8 +64,10 @@ user requested replacing circular product arrows with product-name hover/focus
 underlines, keeping the photograph and metadata clickable. Cart glyphs identify
 purchase actions separately: choose options for multiple variants, add directly
 for a single variant. Prices always have two decimals without “From”; out-of-stock
-cards fade imagery and show a clear label, while product purchase buttons stay
-visible, grey and disabled for unavailable variants. They also requested removing
+cards fade imagery and show a clear label, while unavailable variants replace
+the cart action with Notify when available. Sold-out options stay selectable and
+visibly grey; variants use compact wrapping choices. Subscription confirmation
+appears in a dismissible bottom-right toast. They also requested removing
 decorative taglines, the footer disclaimer paragraph,
 and the promotional banner price. Keep the short top demo notice. Products open
 on their own pages rather than inline previews. The second banner can highlight

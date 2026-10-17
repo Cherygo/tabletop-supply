@@ -36,7 +36,7 @@ class RestockSubscriptionController extends Controller
             }
         }, 3);
 
-        return back()->with('status', 'We’ll email your account address once when this option is available again.');
+        return back()->with('toast', ['id' => (string) Str::uuid(), 'message' => 'We’ll email you when this option is in stock again.']);
     }
 
     public function destroy(Request $request, ProductVariant $variant): RedirectResponse
@@ -46,7 +46,7 @@ class RestockSubscriptionController extends Controller
             RestockSubscription::where('user_id', $request->user()->id)->where('product_variant_id', $variant->id)->update(['cancelled_at' => now()]);
         });
 
-        return back()->with('status', 'Restock notification cancelled.');
+        return back()->with('toast', ['id' => (string) Str::uuid(), 'message' => 'Restock notification cancelled.']);
     }
 
     public function unsubscribe(Request $request, RestockSubscription $subscription): Response
@@ -69,6 +69,6 @@ class RestockSubscriptionController extends Controller
             $subscription->update(['cancelled_at' => now()]);
         });
 
-        return back()->with('status', 'Restock notification cancelled.');
+        return back()->with('toast', ['id' => (string) Str::uuid(), 'message' => 'Restock notification cancelled.']);
     }
 }

@@ -56,6 +56,7 @@ class ProductData
         return [
             'id' => $variant->id,
             'sku' => $variant->sku,
+            'restock_url' => route('restock.show', $variant, absolute: false),
             'name' => $variant->name,
             'options' => $variant->options,
             'price_minor' => $variant->price_minor,

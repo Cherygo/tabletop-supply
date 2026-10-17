@@ -113,8 +113,9 @@ subscriptions, many currencies, and Kubernetes are outside the initial scope.
 - Present EUR prices with exactly two decimals and no “From” prefix. Catalogue
   cards show the lowest active variant price; multiple variants require selecting
   options before addition. Use a cart glyph for purchase actions, fade unavailable
-  card imagery while preserving text contrast, and keep the unavailable product
-  Add to cart button visible, grey and disabled.
+  card imagery while preserving text contrast, and replace an unavailable product’s
+  Add to cart action with Notify when available; keep sold-out options selectable
+  with a visibly grey treatment for restock requests.
 - Store money in integer minor units. Recalculate prices, discounts, shipping,
   eligibility, and stock on the server; never trust client totals.
 - Carts do not reserve or decrement stock. Deduct on successful simulated

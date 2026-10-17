@@ -28,10 +28,33 @@ test('browse, choose a variant, merge a guest cart, and place a demo order', asy
     await page.goto('/cart');
     await expect(page.getByText('Your cart is empty.', { exact: true })).toBeVisible();
     await page.goto('/products/obsidian-dice-set');
-    await expect(page.getByRole('button', { name: 'Add to cart', exact: true })).toBeDisabled();
-    await page.getByRole('button', { name: 'Notify me when available', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Add to cart', exact: true })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Notify when available', exact: true }).click();
+    await expect(page.locator('.store-toast')).toHaveText(/We’ll email you when this option is in stock again/);
+    await page.getByRole('button', { name: 'Dismiss notification', exact: true }).click();
+    await expect(page.locator('.store-toast')).toHaveCount(0);
     await page.getByRole('button', { name: 'Cancel notification', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Notify me when available', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Notify when available', exact: true })).toBeVisible();
+    await page.goto('/catalog');
+    const atlas = page.locator('.product-card').filter({ hasText: 'Atlas Playmat' });
+    await atlas.getByRole('combobox').selectOption({ label: 'Wide · 80 × 40 cm · €46.00 · Out of stock' });
+    await expect(atlas.getByRole('button', { name: 'Add Atlas Playmat to cart', exact: true })).toHaveCount(0);
+    await atlas.getByRole('button', { name: 'Notify when available: Atlas Playmat', exact: true }).click();
+    await expect(page.locator('.store-toast')).toHaveText(/We’ll email you/);
+    await expect(atlas.getByRole('button', { name: 'Cancel notification for Atlas Playmat', exact: true })).toBeVisible();
+    await atlas.getByRole('link', { name: /View Atlas Playmat/ }).click();
+    await expect(page.getByRole('radio', { name: /Wide/ })).toBeChecked();
+    await page.getByRole('button', { name: 'Cancel notification', exact: true }).click();
+    await page.getByRole('radio', { name: /Standard/ }).check();
+    await expect(page.getByRole('button', { name: 'Add to cart', exact: true })).toBeEnabled();
     expect(errors).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('unavailable card options remain selectable and direct guests to sign in', async ({ page }) => {
+    await page.goto('/catalog');
+    const card = page.locator('.product-card').filter({ hasText: 'Atlas Playmat' });
+    await card.getByRole('combobox').selectOption({ label: 'Wide · 80 × 40 cm · €46.00 · Out of stock' });
+    await card.getByRole('link', { name: 'Notify when available: Atlas Playmat', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Sign in', exact: true })).toBeVisible();
 });

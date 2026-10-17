@@ -44,11 +44,12 @@ class RestockNotificationTest extends TestCase
         $this->get(route('restock.show', $variant))->assertRedirect(route('login'));
         $this->post(route('restock.store', $variant))->assertRedirect(route('login'));
         $subscription = $this->subscription();
-        $this->post(route('restock.store', $subscription->variant))->assertSessionHasNoErrors();
+        $this->post(route('restock.store', $subscription->variant))->assertSessionHasNoErrors()->assertSessionHas('toast.message', 'We’ll email you when this option is in stock again.');
         $this->assertDatabaseCount('restock_subscriptions', 1);
-        $this->get(route('products.show', ['product' => $subscription->variant->product, 'variant' => $subscription->product_variant_id]))->assertInertia(fn (Assert $page) => $page->where('restock.active', true));
+        $this->get(route('products.show', ['product' => $subscription->variant->product, 'variant' => $subscription->product_variant_id]))->assertInertia(fn (Assert $page) => $page->where('restock.active', true)->where('restockVariantIds', [$subscription->product_variant_id]));
         $this->actingAs(User::factory()->create())->delete(route('restock.destroy', $subscription->variant))->assertSessionHasNoErrors();
         $this->assertTrue($subscription->fresh()->isActive());
+        $this->get(route('catalogue.index'))->assertInertia(fn (Assert $page) => $page->where('restockVariantIds', []));
         $available = ProductVariant::factory()->create(['stock_quantity' => 1]);
         $this->post(route('restock.store', $available))->assertSessionHasErrors('restock');
         $available->update(['is_active' => false]);
