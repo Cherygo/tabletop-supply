@@ -41,6 +41,35 @@ Mailpit only captures locally; SES account/identity verification and real mailbo
 acceptance remain unverified until the AWS milestone. This project does not yet
 install the AWS SDK required by Laravel's SES transport.
 
+### Mailtrap Sandbox instead of Mailpit
+
+Open your Mailtrap sandbox → **Integration → SMTP**. Copy that sandbox's
+username and password into the ignored local `.env` file:
+
+```dotenv
+MAIL_MAILER=smtp
+MAIL_SCHEME=smtp
+MAIL_HOST=sandbox.smtp.mailtrap.io
+MAIL_PORT=2525
+MAIL_USERNAME=your_sandbox_username
+MAIL_PASSWORD=your_sandbox_password
+MAIL_FROM_ADDRESS=hello@example.test
+MAIL_FROM_NAME="Tabletop Supply"
+```
+
+Leave `MAIL_URL` unset so it does not override these fields. This project reads
+`MAIL_SCHEME`; a legacy `MAIL_ENCRYPTION` example is unnecessary. SMTP negotiates
+STARTTLS when offered. No extra Laravel package is needed.
+
+Run `php artisan config:clear` and restart `composer run dev` (or the separately
+supervised queue worker) after changing credentials. Place a new demo order, then
+check the Mailtrap sandbox inbox and **Admin → Email deliveries**. Sandbox messages
+are captured in Mailtrap rather than delivered to customer inboxes. Previously
+sent local messages are not resent automatically. This integration has not been
+verified with account credentials. Keep credentials out of Git and chat.
+
+Source: [Mailtrap Sandbox SMTP integration](https://docs.mailtrap.io/email-sandbox/setup/sandbox-smtp-integration).
+
 ## Order mail and delivery recovery
 
 Successful checkout records one unique mail request in the same transaction as
@@ -63,8 +92,10 @@ but are not a provider deduplication guarantee.
 
 ## Restock notifications
 
-Choose an unavailable option on its product page. Sign in, then select **Notify
-me when available**. The account email is used; clients cannot select another
+Choose an unavailable option on its product page or catalogue card. Sold-out
+options remain selectable and visibly grey. Select **Notify when available**
+(**Notify** on a card); guests sign in first. Confirmation appears at the bottom
+right in a dismissible popup. The account email is used; clients cannot select another
 owner or recipient. The request is unique per account/variant and sends once.
 **Cancel notification** cancels a pending request. Delivered notifications contain
 a signed cancellation link; opening it does not mutate state, and confirmation

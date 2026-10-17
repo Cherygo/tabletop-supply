@@ -79,17 +79,10 @@ return [
             'channel' => env('MAIL_LOG_CHANNEL'),
         ],
 
-        'array' => [
-            'transport' => 'array',
-        ],
-
         'failover' => [
             'transport' => 'failover',
             'mailers' => [
 
-                'array' => [
-                    'transport' => 'array',
-                ],
                 'smtp',
                 'log',
             ],
@@ -100,9 +93,6 @@ return [
             'transport' => 'roundrobin',
             'mailers' => [
 
-                'array' => [
-                    'transport' => 'array',
-                ],
                 'ses',
                 'postmark',
             ],
