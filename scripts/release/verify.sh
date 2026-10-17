@@ -21,6 +21,29 @@ if (posix_getuid() === 0) { throw new RuntimeException('Application must not run
 foreach (['/up', '/ready', '/catalog'] as $path) {
     if (file_get_contents('http://127.0.0.1:8080'.$path) === false) { throw new RuntimeException('HTTP check failed: '.$path); }
 }
+// Exercise the actual public symlink: PHP-like uploads must never execute.
+$public = Illuminate\Support\Facades\Storage::disk('public');
+foreach (['php', 'PHP', 'phtml', 'phar'] as $extension) {
+    $probe = 'release-check/probe-'.bin2hex(random_bytes(8)).'.'.$extension;
+    try {
+        $public->put($probe, '<?php echo "unexpected execution";');
+        foreach (['', '/extra'] as $suffix) {
+            $response = Illuminate\Support\Facades\Http::timeout(5)->get('http://127.0.0.1:8080/storage/'.$probe.$suffix);
+            if ($response->status() !== 403) { throw new RuntimeException('Uploaded script was not denied.'); }
+        }
+    } finally {
+        $public->delete($probe);
+    }
+}
+$directory = 'release-check/override-'.bin2hex(random_bytes(8));
+try {
+    $public->put($directory.'/.htaccess', 'Require all denied');
+    $public->put($directory.'/static.txt', 'static upload');
+    $response = Illuminate\Support\Facades\Http::timeout(5)->get('http://127.0.0.1:8080/storage/'.$directory.'/static.txt');
+    if ($response->status() !== 200 || $response->body() !== 'static upload') { throw new RuntimeException('Upload directory overrides were not disabled.'); }
+} finally {
+    $public->deleteDirectory($directory);
+}
 echo json_encode([
     'revision' => trim(file_get_contents('RELEASE')),
     'runtime_verified' => true,
