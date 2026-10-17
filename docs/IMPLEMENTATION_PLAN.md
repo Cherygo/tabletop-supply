@@ -137,7 +137,7 @@ recover safely, and CI checks the meaningful application behavior.
 
 ## Release preparation, still local
 
-### 8. Package and test the release container
+### 8. Complete: package and test the release container
 
 Resolve local Docker/WSL availability, then build a separate production release
 image/configuration. Include PHP dependencies and compiled Vite assets. Run the
@@ -153,10 +153,17 @@ adjacent releases; changing an image does not undo database changes.
 **Complete when:** the packaged app works locally without host PHP/Node, and a
 container replacement leaves persistent data intact.
 
+Implemented with a multi-stage non-root PHP/Apache image, separate release
+Compose services/volumes, readiness checks, serialized migration/replacement
+scripts, private backups and guarded isolated restores. Local exercises verified
+the shopping journey, queued mail/WebP, graceful worker shutdown, dependency
+failure, data/file/key persistence, backup restoration and compatible image
+rollback. See `docs/STAGE8.md` for exact commands and verification limits.
+
 ### 9. Extend CI to validate release artifacts
 
-Keep the existing checks, update action runtimes as maintenance, and add the browser
-smoke test, container build, and checks against the final runtime image. Retain the
+Keep the existing checks and browser smoke tests, update action runtimes as
+maintenance, and add the container build and checks against the final runtime image. Retain the
 tested image/artifact identified by commit SHA/digest. Production dependencies and
 assets are built here, not on the future EC2 instance.
 
@@ -240,9 +247,10 @@ CI runs on pushes throughout; CD starts only at milestone 12. Recheck current
 package compatibility and AWS details at implementation time. Completion gates
 determine readiness; this plan makes no calendar or cost guarantees.
 
-The next implementation target is milestone 8: package and test the production
-container locally. Kits, coupons, protected administration and Stage 7 background
-work are implemented. Checkout is local and
+The next implementation target is milestone 9: validate release images and their
+runtime in CI. Stage 8 packages and verifies the application locally with
+persistent volumes, backup/restore and compatible image rollback. Kits, coupons,
+protected administration and Stage 7 background work are implemented. Checkout is local and
 simulated, with Bulgaria/€5.00 shipping.
 Carts do not reserve stock; successful checkout deducts inventory atomically,
 and cancellation restores it once. No AWS resources or deployment are configured.

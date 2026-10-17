@@ -45,7 +45,7 @@ the actual setup. The plan describes future work, not implemented features.
   photography-led compositions (options 1 and 2): hero, selected products, then a
   featured banner. Preserve that implemented direction using `DESIGN.md`; source
   and shipping image provenance is documented in `docs/ASSETS.md`. Follow
-  `docs/IMPLEMENTATION_PLAN.md` for delivery order; the local production container is next.
+  `docs/IMPLEMENTATION_PLAN.md` for delivery order; release artifact CI is next.
 - Filament 5.10.2/Livewire 4.4.7 administration is installed at `/admin`, with
   customer/admin policies and a separate compiled frontend. Manage products,
   categories, variants, images, kit eligibility, inventory and order fulfilment.
@@ -81,7 +81,15 @@ the actual setup. The plan describes future work, not implemented features.
   admin access when it executes. See `docs/STAGE7.md` for recovery and limits.
   Local `composer run dev` includes the scheduler. Browser smoke tests use compiled
   assets and reset only `tabletop_supply_test`; never run them alongside PHPUnit.
-- One application and one PostgreSQL database. Start with database-backed
+- Stage 8 packages a non-root PHP/Apache release image with compiled assets.
+  `compose.release.yaml` runs isolated web, worker, scheduler, PostgreSQL and local
+  Mailpit services using persistent volumes, separate from host development.
+  Use `scripts/release/*` and `docs/STAGE8.md` for builds, serialized migrations,
+  readiness, graceful replacement, private backups and new-project-only restores.
+  Restores preserve APP_KEY and leave worker/scheduler stopped for pending-work
+  review. Do not delete release volumes or restore over development. The local
+  release is HTTP on loopback; AWS/HTTPS and artifact CI remain future work.
+- One application and one PostgreSQL database per environment. Start with database-backed
   sessions, cache, and queues; local file storage and log mail need no AWS account.
 - `compose.yaml` provides PostgreSQL and optional Mailpit; PHP, the queue worker,
   and Vite currently run on the host. It is local infrastructure, not an AWS

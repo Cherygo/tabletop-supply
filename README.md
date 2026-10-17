@@ -36,6 +36,7 @@ remains Vue/Inertia. AWS deployment is a future milestone.
 - [Frontend comparison and AWS architecture](docs/ARCHITECTURE.md)
 - [Storefront asset provenance and image regeneration](docs/ASSETS.md)
 - [Stage 7 local queues, imports, notifications and recovery](docs/STAGE7.md)
+- [Stage 8 local release containers, verification and recovery](docs/STAGE8.md)
 
 ## Design explorations
 
@@ -397,10 +398,37 @@ pipeline before there is an application release to deploy.
 
 Reference: [GitHub Actions overview](https://docs.github.com/en/actions/get-started/understand-github-actions).
 
+## Local release rehearsal
+
+Stage 8 provides a separate production-style image and Compose configuration.
+Docker builds dependencies/assets; running the package requires no host PHP/Node.
+It uses its own PostgreSQL database and persistent uploads, with web, worker and
+scheduler processes sharing one image. Host development and its Mailtrap settings
+are independent.
+
+```sh
+./scripts/release/preflight.sh
+./scripts/release/build.sh tabletop-supply:local-release
+./scripts/release/init.sh tabletop-supply:local-release
+./scripts/release/deploy.sh tabletop-supply:local-release
+./scripts/release/compose.sh exec -T web php artisan db:seed --force --no-interaction # first setup only
+./scripts/release/verify.sh
+```
+
+Open `http://127.0.0.1:8080`; its local email inbox is `http://127.0.0.1:8026`.
+Your usual development server stays on port 8000. The release runs compiled code;
+source edits require building/deploying a new image. `.env.release`, backups and
+recovery evidence are ignored by Git. Keep `APP_KEY`, database/upload volumes and
+private backups across replacements. See [the Stage 8 runbook](docs/STAGE8.md)
+for configuration, backup/isolated restore, image rollback and verification limits.
+This is a local HTTP rehearsal; it is not exposed publicly or deployed to AWS.
+
 ## Next milestone
 
 Stages 1–7 provide the storefront, catalogue, accounts/carts, simulated checkout,
 protected administration, kits, percentage coupons, queued mail/restock alerts,
 image optimization, CSV imports and desktop/mobile browser smoke tests. Stage 8
-packages and verifies the production release container locally. Development remains local; follow the sequence and completion gates
+packages and verifies release containers, persistent storage, backup/restore and
+compatible image replacement locally. Stage 9 adds release image/runtime checks
+to CI. Development remains local; follow the sequence and completion gates
 in `docs/IMPLEMENTATION_PLAN.md` before provisioning AWS.

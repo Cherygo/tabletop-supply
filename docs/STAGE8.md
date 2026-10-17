@@ -119,6 +119,10 @@ readiness, compiled storefront/Filament assets, non-root user, PHP extensions,
 storage link, absence of development artifacts/tools, and PostgreSQL port isolation.
 It prints the packaged revision and basic counts without exposing credentials.
 It is a runtime smoke check, not a substitute for browser or business-rule tests.
+It also writes/removes controlled upload probes: PHP-like files (including mixed
+case and PATH_INFO variants) must return 403, and an uploaded `.htaccess` must
+not override server configuration. Testing caught and corrected an Apache rule
+that covered the filesystem target but missed the `public/storage` symlink.
 
 During this stage, native-browser testing under `agenttest` placed demo order
 `TS-SQRGSFEA5KAN` (€29.00), verified the emptied cart, and captured its one queued
@@ -187,3 +191,36 @@ RELEASE_ENV_FILE="$PWD/.release/restores/tabletop-restore-practice.env" \
 ```
 
 Reference: [PostgreSQL dump/restore](https://www.postgresql.org/docs/16/backup-dump.html).
+
+## Verified results and limits
+
+- Linux Docker Desktop/WSL pull/run check passed; release image boots Apache as
+  UID 33 with the required PHP extensions, production vendor dependencies,
+  compiled storefront/Filament assets and no host secrets or Node/Composer runtime.
+- Native-browser customer checkout and admin upload passed. Order
+  `TS-SQRGSFEA5KAN` and the appended gallery image remain visible in the release
+  database. One confirmation was captured and the image job reached `ready`.
+- Worker finished an in-flight diagnostic job after SIGTERM and exited 0;
+  scheduler logs showed minute executions. Concurrent release operations refused.
+- Database outage returned readiness 503 / liveness 200. Forced container
+  replacement retained users, orders, inventory, delivery state, uploaded-file
+  SHA-256 hashes and an encrypted probe decrypted with the unchanged application key.
+- Custom-format database plus file/config backup restored into
+  `tabletop-restore-stage8` with matching snapshots. Existing targets, the source
+  project and corrupt checksums were rejected. The restore inbox remained empty
+  and worker/scheduler were not started.
+- Upgrade from the first rehearsal image to clean `stage8-r2`, return to the
+  previous image, and redeployment all passed readiness with identical business
+  snapshots. The final image is separately tagged with its clean Git commit SHA.
+- Five focused readiness tests cover success, missing compiled files, database
+  failure without leaked errors, pending migrations, and invalid encryption keys.
+  The existing full PHP suite and CI browser checks remain required.
+  Final local PHPUnit result: 173 tests / 1,691 assertions, all passed; fresh-cache
+  Pint passed. Frontend production builds passed inside the image build.
+
+This demonstrates compatible **application** rollback and isolated data recovery,
+not arbitrary reversal of database migrations. The isolated restore may be shut
+down after inspection; its named volumes and private configuration remain.
+Backups/image retention are currently manual, on local storage. There is no AWS
+resource, public HTTPS, automatic deployment, registry publishing, or final-image
+CI job yet; image/runtime CI is the next milestone.
