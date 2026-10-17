@@ -111,8 +111,8 @@ subscriptions, many currencies, and Kubernetes are outside the initial scope.
 - A product is a marketing page; a variant is a purchasable SKU with its own
   price, options, and stock. Enforce unique SKUs and one cart line per variant.
 - Present EUR prices with exactly two decimals and no “From” prefix. Catalogue
-  cards show the lowest active variant price; multiple variants require selecting
-  options before addition. Use a cart glyph for purchase actions, fade unavailable
+  cards select the first active variant in admin order (normally small/standard)
+  by default and show its price; users can choose another option before addition. Use a cart glyph for purchase actions, fade unavailable
   card imagery while preserving text contrast, and replace an unavailable product’s
   Add to cart action with Notify when available; keep sold-out options selectable
   with a visibly grey treatment for restock requests.

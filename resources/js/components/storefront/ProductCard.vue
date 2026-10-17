@@ -8,7 +8,7 @@ import RestockNotice from './RestockNotice.vue';
 import { formatPrice } from '../../utils/money';
 const props = defineProps({ product: { type: Object, required: true }, eager: { type: Boolean, default: false } });
 const page = usePage();
-const selectedId = ref(props.product.variants.length === 1 ? props.product.variants[0].id : '');
+const selectedId = ref(props.product.variants[0]?.id ?? '');
 const selections = ref({});
 const restockProcessing = ref(false);
 const addition = useForm({ variant_id: null, quantity: 1, selections: {} });

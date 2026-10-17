@@ -239,7 +239,7 @@ h1, h2, h3, p { margin: 0; }
 .variant-option > span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .variant-option:hover { background: var(--store-surface); }
 .variant-option.is-unavailable { color: var(--store-muted); background: var(--store-surface); border-color: var(--store-muted); }
-.variant-option.is-unavailable.is-selected { border-color: var(--store-ink); }
+.variant-option.is-unavailable.is-selected { border-color: var(--store-muted); }
 .variant-option.is-unavailable input { accent-color: var(--store-muted); }
 .variant-form fieldset:disabled .variant-option { opacity: .6; cursor: wait; }
 .availability { font-size: 14px; margin-top: 18px; min-height: 21px; }

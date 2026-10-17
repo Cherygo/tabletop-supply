@@ -43,7 +43,7 @@ account address, send once and reserve no stock.
 
 Product radio choices share one line where they fit and wrap intrinsically on
 phones. Unavailable options stay selectable with muted stone text, mineral fill
-and a grey boundary; a darker neutral boundary distinguishes their selected state.
+and a grey boundary; the checked radio distinguishes their selected state.
 Card stock text shares the price row and purchase controls align at the bottom.
 The toast retains safe viewport insets and a 44px dismissal target.
 
@@ -83,3 +83,7 @@ choices, selectable grey unavailable options and bottom-right confirmation.
 No new palette, typography, shared radius, shadow, motion or photography tokens
 are needed. Local SMTP capture does not verify SES configuration or real mailbox
 acceptance. The production container and AWS deployment remain later milestones.
+
+Cards default to the first active variant in admin order (normally small/standard),
+including sold-out choices, so their price, product link and action are ready
+without a placeholder step. Selected sold-out borders remain grey.

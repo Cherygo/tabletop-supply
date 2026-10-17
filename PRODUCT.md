@@ -62,8 +62,8 @@ and its photography-led composition (options 1 and 2 in the refinement gallery).
 Preserve the homepage's hero → selected products → featured banner rhythm. The
 user requested replacing circular product arrows with product-name hover/focus
 underlines, keeping the photograph and metadata clickable. Cart glyphs identify
-purchase actions separately: choose options for multiple variants, add directly
-for a single variant. Prices always have two decimals without “From”; out-of-stock
+purchase actions separately: cards select the first/small option by default,
+allow changing options, and add the selected variant directly. Prices always have two decimals without “From”; out-of-stock
 cards fade imagery and show a clear label, while unavailable variants replace
 the cart action with Notify when available. Sold-out options stay selectable and
 visibly grey; variants use compact wrapping choices. Subscription confirmation

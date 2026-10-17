@@ -5,7 +5,7 @@ test('browse, choose a variant, merge a guest cart, and place a demo order', asy
     page.on('pageerror', error => errors.push(error.message));
     await page.goto('/catalog');
     const card = page.locator('.product-card').filter({ hasText: 'Aether Dice Set' });
-    await card.getByRole('combobox').selectOption({ label: 'Seven-piece set · €24.00' });
+    await expect(card.getByRole('combobox').locator('option:checked')).toHaveText('Seven-piece set · €24.00');
     await expect(card.getByRole('link')).toHaveAttribute('href', /variant=/);
     await card.getByRole('button', { name: 'Add Aether Dice Set to cart', exact: true }).click();
     await expect(page.getByRole('link', { name: 'Cart, 1 items', exact: true })).toBeVisible();
