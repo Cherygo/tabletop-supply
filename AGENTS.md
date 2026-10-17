@@ -234,13 +234,18 @@ Automated tests continue to use isolated fixtures in `tabletop_supply_test`.
 After completing and verifying changes, commit and push them to the connected
 GitHub repository. Use Conventional Commits, such as
 `feat(storefront): build the homepage` or `fix(cart): preserve item quantities`.
-Group related file changes into one cohesive commit; keep unrelated changes in
-separate commits. Include the implementation, affected tests, assets, and supporting
+Break milestones into small, working parts and commit/push each verified part
+before moving to the next. Group related file changes into one cohesive commit;
+keep unrelated changes in separate commits. Include implementation, affected tests, assets, and supporting
 documentation for a change together. Review the diff before committing, respect
 the active branch, and never force-push without explicit authorization.
 
-After every push, wait for the GitHub Actions CI run for that exact commit SHA to
-finish before reporting the work complete or leaving it unchecked. If any job
+After every push, track the GitHub Actions CI run for that exact commit SHA.
+Independent work on the next part may continue while CI runs. Check results at
+part boundaries; if a run fails, finish the necessary current work, inspect and
+repair the failure, and report its cause and fix. Ordinary branch CI may cancel
+superseded runs; record that honestly and verify the replacement. Wait for the
+final stage commit's CI to pass before reporting the whole stage complete. If any job
 fails, notify the user immediately with the failing job/step, the exact cause,
 the file and code fragment responsible, and the intended fix. Inspect the logs,
 apply the fix, run the affected checks locally, commit/push it with Conventional
