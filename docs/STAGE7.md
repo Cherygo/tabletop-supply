@@ -129,6 +129,11 @@ bad source and use **Retry optimization**. Failure never removes the original
 or switches the storefront to a partial output. Retention/garbage collection of
 unreferenced files remains a later storage exercise.
 
+Gallery order is automatic: new uploads append after that product's last image.
+The product is locked while assigning the next position, so concurrent admin
+uploads receive separate slots. Editing retains the existing position, and new
+uploads leave the main image first. No position input is needed.
+
 ## CSV import
 
 Use **Admin → Variants & inventory → Import variants**. Upload a CSV up to 4 MB

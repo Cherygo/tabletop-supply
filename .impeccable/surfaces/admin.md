@@ -20,3 +20,9 @@ Stock changes require signed quantity and reason. Order snapshots are read-only;
 fulfil/cancel actions use confirmation dialogs and immediately refresh the status.
 Customers cannot enter or invoke administrative operations. Product-card hover
 is a separate narrow storefront change: preserve the border and add a soft shadow.
+
+Gallery order is automatic: the image form exposes Product, Image description and
+Image upload. Creation appends under the product lock, while editing retains the
+current position. Helper text explains both states. The native Filament layout
+and controls remain unchanged; desktop/mobile captures are recorded in
+`.impeccable/review/automatic-gallery/`.

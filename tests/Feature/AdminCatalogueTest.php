@@ -73,24 +73,40 @@ class AdminCatalogueTest extends TestCase
     {
         Storage::fake('public');
         $product = Product::factory()->create();
-        Livewire::test(CreateProductImage::class)->fillForm(['product_id' => $product->id, 'position' => 0, 'alt' => 'Fictional ivory dice', 'upload' => UploadedFile::fake()->image('dice.png', 960, 960)])->call('create')->assertHasNoFormErrors();
+        Livewire::test(CreateProductImage::class)->assertFormFieldDoesNotExist('position')->fillForm(['product_id' => $product->id, 'alt' => 'Fictional ivory dice', 'upload' => UploadedFile::fake()->image('dice.png', 960, 960)])->call('create')->assertHasNoFormErrors();
         $image = ProductImage::firstOrFail();
         $this->assertSame('public', $image->disk);
+        $this->assertSame(0, $image->position);
         $this->assertStringStartsWith('products/', $image->path);
         Storage::disk('public')->assertExists($image->path);
         Livewire::test(ListProductImages::class)->assertSee(Storage::disk('public')->url($image->path));
         $this->assertStringContainsString('/storage/products/', ProductData::image($image)['src']);
         $oldPath = $image->path;
-        Livewire::test(EditProductImage::class, ['record' => $image->id])->fillForm(['alt' => 'Replacement demo dice', 'upload' => UploadedFile::fake()->image('replacement.png')])->call('save')->assertHasNoFormErrors();
+        Livewire::test(EditProductImage::class, ['record' => $image->id])->assertFormFieldDoesNotExist('position')->fillForm(['alt' => 'Replacement demo dice', 'upload' => UploadedFile::fake()->image('replacement.png')])->set('data.position', 99)->call('save')->assertHasNoFormErrors();
         $this->assertNotSame($oldPath, $image->fresh()->path);
+        $this->assertSame(0, $image->fresh()->position);
         Storage::disk('public')->assertExists($oldPath);
     }
 
-    public function test_invalid_uploads_and_duplicate_gallery_positions_are_rejected(): void
+    public function test_new_uploads_append_to_each_products_gallery_without_changing_its_main_image(): void
+    {
+        Storage::fake('public');
+        $main = ProductImage::factory()->create(['position' => 0]);
+        ProductImage::factory()->for($main->product)->create(['position' => 3]);
+        ProductImage::factory()->create(['position' => 50]);
+        foreach ([4, 5] as $expectedPosition) {
+            Livewire::test(CreateProductImage::class)->fillForm(['product_id' => $main->product_id, 'alt' => 'Additional demo image '.$expectedPosition, 'upload' => UploadedFile::fake()->image('extra-'.$expectedPosition.'.png')])->set('data.position', 0)->call('create')->assertHasNoFormErrors();
+            $this->assertDatabaseHas('product_images', ['product_id' => $main->product_id, 'position' => $expectedPosition, 'alt' => 'Additional demo image '.$expectedPosition]);
+        }
+        $this->assertSame($main->id, $main->product->images()->first()->id);
+        $this->assertSame([0, 3, 4, 5], $main->product->images()->pluck('position')->all());
+    }
+
+    public function test_invalid_image_uploads_are_rejected(): void
     {
         Storage::fake('public');
         $image = ProductImage::factory()->create(['position' => 0]);
-        Livewire::test(CreateProductImage::class)->fillForm(['product_id' => $image->product_id, 'position' => 0, 'alt' => 'Demo', 'upload' => UploadedFile::fake()->create('not-image.txt', 1, 'text/plain')])->call('create')->assertHasFormErrors(['upload', 'position']);
+        Livewire::test(CreateProductImage::class)->fillForm(['product_id' => $image->product_id, 'alt' => 'Demo', 'upload' => UploadedFile::fake()->create('not-image.txt', 1, 'text/plain')])->call('create')->assertHasFormErrors(['upload']);
         $this->assertDatabaseCount('product_images', 1);
     }
 

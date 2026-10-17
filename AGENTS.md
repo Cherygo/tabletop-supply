@@ -56,6 +56,8 @@ the actual setup. The plan describes future work, not implemented features.
   inventory in the panel. Orders and movements remain immutable except valid
   order transitions. Uploaded images use the public disk and `storage:link`;
   seeded images use the catalogue disk. Preserve old files for receipt snapshots.
+  Gallery uploads append automatically under a product row lock; edits preserve
+  the existing position. Do not accept client-supplied image positions in admin.
   Do not roll back the adjustment schema after audit records exist; roll forward
   or restore a compatible backup.
 - Stage 6 adds coupon management and read-only redemptions in Filament, and

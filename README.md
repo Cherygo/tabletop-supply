@@ -253,12 +253,14 @@ Customers receive HTTP 403 for admin pages and Livewire operations.
   records its administrator, before/after balances and unique retry key. Stock cannot
   become negative; simultaneous checkout and adjustments use the same inventory lock.
 - **Product images:** upload JPEG, PNG or WebP files up to 4 MB with an image
-  description and unique gallery position. New uploads use the `public` disk under
+  description. New uploads use the `public` disk under
   `storage/app/public/products`; `storage:link` exposes them. Existing optimized
   images use the read-only catalogue convention at `public/images`. Replacing a
   photograph keeps the old file so immutable order receipts retain their image.
   Background jobs create responsive WebP versions; optimization state and retry
   controls appear in the table. Originals and old versions remain for receipts.
+  New photographs append to the product gallery automatically; editing preserves
+  their position and existing main-image order.
 - **Kit components:** edit a kit product and scroll to its components. Select each
   component product, quantity and explicit eligible options. A product with its own
   SKU cannot also become a kit. Kits have no separate inventory.

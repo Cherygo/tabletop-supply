@@ -17,7 +17,7 @@ class EditProductImage extends EditRecord
             $data['small_path'] = $data['upload'];
             $data['disk'] = 'public';
         }
-        unset($data['upload']);
+        unset($data['upload'], $data['position']);
 
         return $data;
     }
