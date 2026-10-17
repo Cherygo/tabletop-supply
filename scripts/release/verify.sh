@@ -13,7 +13,7 @@ foreach (app(App\Services\ReleaseReadiness::class)->checks() as $name => $ready)
 foreach (['pdo_pgsql', 'gd', 'intl', 'zip', 'exif', 'pcntl', 'Zend OPcache'] as $extension) {
     if (! extension_loaded($extension)) { throw new RuntimeException('Missing extension: '.$extension); }
 }
-foreach (['.env', 'public/hot', 'vendor/bin/phpunit', '/usr/local/bin/node', '/usr/local/bin/composer'] as $path) {
+foreach (['.env', 'public/hot', '.phpunit.cache', '.phpunit.result.cache', '.idea', '.vscode', '.codex', 'vendor/bin/phpunit', '/usr/local/bin/node', '/usr/local/bin/composer'] as $path) {
     if (file_exists($path)) { throw new RuntimeException('Unexpected development artifact: '.$path); }
 }
 if (! is_link('public/storage') || ! is_file('public/js/filament/filament/app.js')) { throw new RuntimeException('Missing storage link or Filament assets.'); }
