@@ -68,3 +68,46 @@ returns 503 without connection details when dependencies fail. It does not prove
 worker/scheduler progress or external mail delivery; exercise those separately.
 
 Reference: [Compose dependency readiness](https://docs.docker.com/compose/how-tos/startup-order/).
+
+## 4. Start, replace, and return to an image
+
+```sh
+./scripts/release/build.sh tabletop-supply:MY_RELEASE
+./scripts/release/init.sh tabletop-supply:MY_RELEASE  # first setup only
+./scripts/release/deploy.sh tabletop-supply:MY_RELEASE
+./scripts/release/compose.sh exec -T web php artisan db:seed --force --no-interaction # first fictional catalogue only
+./scripts/release/compose.sh ps
+```
+
+Use dedicated `agenttest` and `agentadmin` identities for manual release testing,
+created explicitly in this separate database using the ignored local credentials.
+The production environment intentionally refuses `demo:admin`; no production
+image automatically seeds users or weak default passwords.
+
+`deploy.sh` takes a per-project `flock` lock, validates the configuration/image,
+starts a healthy database, stops queue/scheduler/web writers, runs migrations
+**once** in a temporary tools container, checks readiness, then starts the new
+web/worker/scheduler. Failure leaves application services stopped for inspection;
+it does not automatically roll back a potentially changed schema. Take a backup
+before a schema-changing release. This local procedure has a short outage.
+
+On success `.env.release` stores the exact local image ID, with current/previous
+IDs in `.release/`. An unchanged invocation restarts a stopped stack using the
+same package. Supplying another image replaces application containers, not volumes.
+The worker gets SIGTERM, a 90-second shutdown allowance, a 70-second default
+job timeout, and a 120-second reservation retry interval; mail/image jobs have
+60-second timeouts. PCNTL lets a worker finish its current job before exiting.
+The single scheduler also handles SIGTERM and waits for active schedule runs.
+Docker restart policies supervise these processes; there is no host worker.
+
+After reviewing schema compatibility, return to the previously tested package:
+
+```sh
+./scripts/release/deploy.sh "$(cat .release/tabletop-release.previous-image)"
+```
+
+This runs the same readiness procedure and never invokes `migrate:rollback`.
+Keep immutable image tags for the releases you need; do not prune them. Image
+replacement changes code/assets; it does not reverse migrations or recover data.
+There is no GitHub deployment automation in Stage 8. Existing CI remains unchanged;
+image build/runtime CI is Stage 9, automatic deployments Stage 12.
