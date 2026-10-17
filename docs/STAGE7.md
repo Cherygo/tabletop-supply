@@ -160,7 +160,75 @@ Other valid rows may succeed: this is a row-by-row import, not an atomic whole-f
 replacement. If a queue job itself fails, fix the cause and retry its UUID; repeated
 successful rows update their SKUs without creating duplicates.
 
+The storefront catalogue defaults to **Featured**: featured products first, then
+lower **Display order**, then product ID. The Sort by selector also offers A–Z,
+newest first and ascending/descending starting price. Admin Products defaults to
+Display order; admin Variants & inventory defaults to ID, with sortable headers.
+The CSV `position` field controls variant choices within an existing product,
+not that product's place in the catalogue. Variant positions ascend, then IDs break
+ties; the first active variant becomes the card's default selection.
+
 ## Failure exercise and checks
+
+### What the email states mean
+
+| State | Meaning / next step |
+| --- | --- |
+| Pending | A durable request is waiting for a worker; the scheduler can redispatch it. |
+| Sending | The worker claimed the request and is attempting transport delivery. |
+| Sent | The SMTP transport returned successfully and completion was recorded. Inspect Mailtrap for the captured message. |
+| Failed | Preparation failed before transport sending began and job retries were exhausted. Fix the cause, then use Retry delivery. |
+| Uncertain | Sending began but completion could not be recorded. Check the provider before deciding whether to retry. |
+| Cancelled | A restock request is no longer eligible when checked by its worker; no message was sent by that attempt. |
+
+The **Attempts** column counts transport attempts; preparation failures can have
+zero attempts. Order placement and stock deduction are already committed when
+email runs. An email failure leaves the placed order intact.
+
+### Interactive SMTP failure and recovery
+
+This is an optional manual exercise; the application keeps its working Mailtrap
+settings until you change them. Use one new demo order so its email request is
+easy to identify.
+
+1. Temporarily set `MAIL_HOST=127.0.0.1`, `MAIL_PORT=1` and `MAIL_TIMEOUT=2` in local
+   `.env`. Keep the existing credentials and other settings. Port 1 must have no
+   SMTP listener; a connection refusal makes the exercise finish quickly.
+2. Run `php artisan config:clear` and restart the existing `composer run dev`
+   process so the server and worker use the temporary settings.
+3. Place one new demo order. It should still succeed. Open **Admin → Background
+   work → Email deliveries** and locate the order number.
+4. Expect **uncertain**, one transport attempt and no recorded send time. The
+   current implementation conservatively labels any exception after calling the
+   transport as uncertain, including a refused connection. It never resends such
+   a request automatically. Waiting for another scheduler cycle should leave it
+   uncertain.
+5. Restore your original Mailtrap host, port and timeout (`sandbox.smtp.mailtrap.io`,
+   `2525`, normally `15`), clear config and restart dev again.
+6. Use **Retry delivery** on that record and confirm. Expect **sent**, two attempts
+   and a message in Mailtrap. Review the provider inbox first: in a genuine timeout,
+   the provider may already have accepted the earlier message and a retry can
+   create a duplicate.
+
+The closed-port exercise demonstrates the recovery flow. A genuine ambiguous
+outcome occurs when the provider accepts mail but an acknowledgement or the local
+completion update is lost. The application cannot prove non-delivery in that
+case. A worker that stops while **sending** is marked **uncertain** after five
+minutes by the next once-per-minute scheduler pass; it is not automatically resent.
+
+### Isolated preparation-failure and interruption checks
+
+```sh
+vendor/bin/phpunit --testdox --filter='BackgroundMailTest|BackgroundQueueTest'
+```
+
+These use only `tabletop_supply_test` and fake/array mail, and create no rows in
+the development admin screens. They cover a deliberately broken template before
+any transport attempt, repaired preparation followed by a successful retry,
+ambiguous transport interruption, stale-sending recovery without resending,
+duplicate-job suppression and independent PostgreSQL worker claims. The template
+failure test allows one attempt to make the exercise immediate; ordinary email
+jobs allow three attempts with backoff before a preparation failure becomes failed.
 
 Inspect `php artisan queue:failed` and the local logs. For a failed image/import
 job, repair its cause and run `php artisan queue:retry <uuid>`. For uncertain email,

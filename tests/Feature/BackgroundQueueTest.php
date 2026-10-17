@@ -4,18 +4,22 @@ namespace Tests\Feature;
 
 use App\Actions\PlaceOrder;
 use App\Jobs\ProcessProductImage;
+use App\Jobs\SendStoreEmail;
 use App\Mail\OrderConfirmation;
 use App\Models\MailDelivery;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductImage;
+use App\Services\StoreMail;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
+use RuntimeException;
 use Tests\Support\CheckoutFixture;
 use Tests\TestCase;
 
@@ -72,6 +76,36 @@ class BackgroundQueueTest extends TestCase
         $this->workOnce();
         $this->assertSame('ready', $image->fresh()->processing_status);
         $this->assertDatabaseCount('failed_jobs', 0);
+        $this->assertDatabaseCount('jobs', 0);
+    }
+
+    public function test_email_preparation_failure_can_be_repaired_and_retried_before_any_transport_attempt(): void
+    {
+        Mail::fake();
+        $brokenTemplate = true;
+        View::composer('mail.order-confirmation', function () use (&$brokenTemplate): void {
+            if ($brokenTemplate) {
+                throw new RuntimeException('Deliberate email preparation failure.');
+            }
+        });
+        $order = Order::factory()->create();
+        $delivery = MailDelivery::create(['key' => 'order:'.$order->id, 'kind' => 'order', 'order_id' => $order->id]);
+        $job = new SendStoreEmail($delivery->id);
+        $job->tries = 1;
+        dispatch($job);
+        $this->workOnce();
+        $this->assertSame('failed', $delivery->fresh()->status);
+        $this->assertSame(0, $delivery->fresh()->attempts);
+        $this->assertNull($delivery->fresh()->sent_at);
+        $this->assertDatabaseCount('failed_jobs', 1);
+        Mail::assertNothingSent();
+
+        $brokenTemplate = false;
+        app(StoreMail::class)->retry($delivery);
+        $this->workOnce();
+        $this->assertSame('sent', $delivery->fresh()->status);
+        $this->assertSame(1, $delivery->fresh()->attempts);
+        Mail::assertSent(OrderConfirmation::class, 1);
         $this->assertDatabaseCount('jobs', 0);
     }
 
