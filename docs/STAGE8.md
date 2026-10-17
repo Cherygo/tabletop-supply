@@ -135,3 +135,55 @@ orders, inventory quantities, stock movements, delivery ledger and SHA-256 hashe
 of all registered uploaded originals/derivatives. A private encrypted probe must
 still decrypt to verify the same `APP_KEY` was retained. Test snapshots belong in
 ignored `.release/evidence/`, not the repository.
+
+## 6. Backup and isolated restore
+
+```sh
+./scripts/release/backup.sh                     # default: ignored .release/backups/
+./scripts/release/restore.sh BACKUP_DIRECTORY tabletop-restore-practice 8081 8027
+RELEASE_PROJECT=tabletop-restore-practice \
+RELEASE_ENV_FILE="$PWD/.release/restores/tabletop-restore-practice.env" \
+./scripts/release/verify.sh
+```
+
+Backup shares the deployment lock, records which application services are running,
+stops all three writers gracefully, takes a PostgreSQL custom-format dump and a
+`storage/app` archive, and resumes the previously running services even on failure.
+The dump/archive are checked for readable structure. A private, checksummed bundle
+also contains runtime configuration (including `APP_KEY`), the exact image ID and
+creation metadata. Files are mode 600 inside a private directory. These backups
+contain secrets/customer data; keep them outside Git and copy them off-machine.
+The local backup is not encrypted at rest by this script. Apply appropriate
+encryption/access controls when moving it elsewhere.
+
+Restore checks SHA-256 sums first and accepts only a **new** `tabletop-restore-*`
+project with no existing containers, volumes or configuration. It creates separate
+PostgreSQL/uploads volumes, restores the database in one transaction, restores
+files, checks readiness against the archived image without migrating, and starts
+web only. It preserves the application key but assigns separate HTTP/inbox ports
+and a per-project session cookie. SMTP is redirected to the restore's Mailpit,
+with source provider URL/credential overrides cleared. Worker and scheduler stay
+stopped: restored pending jobs and uncertain email records need review before
+explicitly starting them. Use only trusted backup bundles; checksums detect
+accidental changes, not a malicious replacement of both archive and manifest.
+
+The application image must still exist locally. Retain it separately with
+`docker image save IMAGE -o IMAGE_ARCHIVE.tar` / `docker image load -i IMAGE_ARCHIVE.tar`
+for off-machine recovery until Stage 9/10 supplies a release registry. Do not
+assume a database backup also archives the image or that rebuilding a mutable tag
+produces the same bytes. The PHP/Node/Composer base images are digest-pinned;
+refresh those deliberately for security updates and re-test.
+
+A restore is not an in-place rollback. New data written after the backup is absent
+from it; the source stack is left intact. After review, an operator can deliberately
+switch traffic to a restored environment. Migration rollback is never automatic.
+
+Stop the isolated restore after inspection while keeping its volumes/config:
+
+```sh
+RELEASE_PROJECT=tabletop-restore-practice \
+RELEASE_ENV_FILE="$PWD/.release/restores/tabletop-restore-practice.env" \
+./scripts/release/compose.sh down
+```
+
+Reference: [PostgreSQL dump/restore](https://www.postgresql.org/docs/16/backup-dump.html).
