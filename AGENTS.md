@@ -223,6 +223,14 @@ creates no AWS resources.
 
 ## Working approach
 
+Use the persistent local `agenttest` customer (`agenttest@example.test`) for
+storefront feature testing and `agentadmin` for admin-panel testing, as requested
+by the user. Customer login uses the email address; admin login accepts the
+username. Their local credentials are in the ignored
+`storage/app/private/agent-testing-accounts.json`; never commit that file or
+reset existing credentials. Keep test activity visible under these accounts.
+Automated tests continue to use isolated fixtures in `tabletop_supply_test`.
+
 After completing and verifying changes, commit and push them to the connected
 GitHub repository. Use Conventional Commits, such as
 `feat(storefront): build the homepage` or `fix(cart): preserve item quantities`.
