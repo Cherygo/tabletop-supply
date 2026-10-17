@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use Illuminate\Database\Migrations\Migrator;
+use Illuminate\Encryption\Encrypter;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Throwable;
@@ -31,9 +32,19 @@ class ReleaseReadiness
             'public_storage' => $this->storage('public'),
             'private_storage' => $this->storage('local'),
             'assets' => $this->assets(),
-            'application_key' => filled(config('app.key')),
+            'application_key' => $this->applicationKey(),
             'debug_disabled' => ! app()->isProduction() || ! config('app.debug'),
         ];
+    }
+
+    private function applicationKey(): bool
+    {
+        $key = (string) config('app.key');
+        if (str_starts_with($key, 'base64:')) {
+            $key = base64_decode(substr($key, 7), true);
+        }
+
+        return is_string($key) && Encrypter::supported($key, config('app.cipher'));
     }
 
     private function storage(string $disk): bool

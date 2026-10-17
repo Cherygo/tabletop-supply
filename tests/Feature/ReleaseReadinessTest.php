@@ -68,4 +68,10 @@ class ReleaseReadinessTest extends TestCase
         $this->getJson('/ready')->assertStatus(503)->assertJsonPath('checks.database', true)
             ->assertJsonPath('checks.schema', false);
     }
+
+    public function test_invalid_application_key_fails_readiness_without_session_encryption(): void
+    {
+        config(['app.key' => 'base64:not-valid-base64!']);
+        $this->getJson('/ready')->assertStatus(503)->assertJsonPath('checks.application_key', false);
+    }
 }
