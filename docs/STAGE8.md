@@ -111,3 +111,27 @@ Keep immutable image tags for the releases you need; do not prune them. Image
 replacement changes code/assets; it does not reverse migrations or recover data.
 There is no GitHub deployment automation in Stage 8. Existing CI remains unchanged;
 image build/runtime CI is Stage 9, automatic deployments Stage 12.
+
+## 5. Runtime verification
+
+`./scripts/release/verify.sh` checks the running release's actual HTTP endpoints,
+readiness, compiled storefront/Filament assets, non-root user, PHP extensions,
+storage link, absence of development artifacts/tools, and PostgreSQL port isolation.
+It prints the packaged revision and basic counts without exposing credentials.
+It is a runtime smoke check, not a substitute for browser or business-rule tests.
+
+During this stage, native-browser testing under `agenttest` placed demo order
+`TS-SQRGSFEA5KAN` (€29.00), verified the emptied cart, and captured its one queued
+confirmation in the release Mailpit inbox. Under `agentadmin`, uploading an Aether
+dice gallery image appended position 2 and completed its versioned WebP job.
+Scheduler logs showed the minute task and a controlled eight-second queued
+closure finished after SIGTERM, followed by worker exit 0 (no OOM kill).
+Concurrent release invocation was refused by the per-project lock.
+
+A controlled PostgreSQL stop produced `/ready` 503 with database/schema false,
+while `/up` remained 200. Recreating PostgreSQL, web, worker and scheduler with
+`up --force-recreate` retained the named volumes. Compare before/after users,
+orders, inventory quantities, stock movements, delivery ledger and SHA-256 hashes
+of all registered uploaded originals/derivatives. A private encrypted probe must
+still decrypt to verify the same `APP_KEY` was retained. Test snapshots belong in
+ignored `.release/evidence/`, not the repository.
