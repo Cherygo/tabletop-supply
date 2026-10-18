@@ -27,7 +27,9 @@ credentials in these jobs.
 
 ## Isolated runtime
 
-The release job follows the existing jobs, builds the final `linux/amd64` image
+The release job runs for pull requests and pushes to `main`, after the existing
+jobs. Feature-branch pushes keep the application checks and update the PR's
+release check; they do not also retain a duplicate image. It builds the final `linux/amd64` image
 once with Buildx, and loads it into Docker without publishing. GitHub's build
 cache reuses layers, while the commit SHA labels the resulting image. The
 runtime uses the existing release Compose configuration and migration/readiness
@@ -58,6 +60,43 @@ The PHP helper is piped into the container from the checkout; tests/scripts are
 excluded from the release image. It refuses databases other than the disposable
 CI database and mail hosts other than Mailpit. Test accounts/data are fictional
 and removed with the CI volumes.
+
+## Tested image artifact
+
+Only after all runtime/browser checks pass, `scripts/ci/export-image.sh` verifies
+that web, worker and scheduler use the built image, and its revision matches the
+checked-out commit. It saves that image, loads the archive back into Docker and
+checks its identity again. This is an archive round trip, not a rebuild.
+
+The `release-image-<commit>-<run>-<attempt>` artifact contains exactly:
+
+- `image.tar.gz`: the Docker image, without runtime volumes or configuration.
+- `image.json`: source commit, image tag/ID, platform, event and workflow URL.
+- `SHA256SUMS`: checksums of the archive and metadata.
+
+Image artifacts expire after **3 days** to bound storage while learning. Failure
+logs/traces expire after **7 days**. Download an image before expiry if retaining
+it longer; the later ECR milestone provides registry-based retention. There is
+no registry push in Stage 9. Images target `linux/amd64`; a future ARM server
+requires a separately built/tested artifact. Build attestations are disabled for
+this Docker archive workflow; these checksums/metadata are not signed provenance.
+
+Push runs identify the actual branch commit. Pull-request runs normally check
+GitHub's temporary merge commit (the proposed combination with `main`), so their
+image SHA can differ from the feature branch's head SHA. The metadata records the
+commit actually built. A merge into `main` will trigger its own CI run.
+
+To inspect a downloaded artifact without rebuilding:
+
+```sh
+sha256sum --check SHA256SUMS
+cat image.json
+docker image load --input image.tar.gz
+```
+
+Compare the loaded image ID and revision with `image.json` before using it with
+the Stage 8 release commands. The archive carries code/dependencies/assets;
+runtime secrets, `APP_KEY`, PostgreSQL and uploads remain separate.
 
 Action versions were checked on 19 October 2026 against the official
 [checkout](https://github.com/actions/checkout),

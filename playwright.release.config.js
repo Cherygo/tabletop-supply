@@ -1,4 +1,8 @@
 import { defineConfig } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
+
+// Refuse to run shopping mutations unless the matching isolated CI app is present.
+execFileSync('bash', ['scripts/ci/release.sh', 'guard'], { stdio: 'pipe' });
 
 export default defineConfig({
     fullyParallel: false,
@@ -7,7 +11,7 @@ export default defineConfig({
     outputDir: 'test-results/release',
     reporter: [['list'], ['html', { outputFolder: 'playwright-report/release', open: 'never' }]],
     use: {
-        baseURL: process.env.RELEASE_BASE_URL || 'http://127.0.0.1:18080',
+        baseURL: `http://127.0.0.1:${process.env.RELEASE_HTTP_PORT || '18080'}`,
         browserName: 'chromium',
         trace: 'retain-on-failure',
     },

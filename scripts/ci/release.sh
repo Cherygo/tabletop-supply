@@ -9,6 +9,7 @@ export RELEASE_PROJECT="$project"
 export RELEASE_ENV_FILE="$PWD/.release/ci/$project.env"
 export RELEASE_HTTP_PORT="${RELEASE_HTTP_PORT:-18080}"
 export RELEASE_MAIL_PORT="${RELEASE_MAIL_PORT:-18026}"
+[[ "$RELEASE_HTTP_PORT" =~ ^[0-9]+$ && "$RELEASE_MAIL_PORT" =~ ^[0-9]+$ ]] || { echo 'CI ports must be numeric.' >&2; exit 1; }
 export APP_URL="http://127.0.0.1:$RELEASE_HTTP_PORT"
 compose=(./scripts/release/compose.sh)
 evidence="$PWD/.release/ci/$project"
@@ -38,8 +39,8 @@ case "${1:-}" in
     resume-worker)
         "${compose[@]}" up -d --no-deps worker
         ;;
-    prepare|status|redeliver)
-        "${compose[@]}" exec -T -e "CI_PROBE_MODE=$1" web php < scripts/ci/background.php
+    guard|prepare|status|redeliver)
+        "${compose[@]}" exec -T -e "CI_PROBE_MODE=$1" -e "CI_EXPECTED_URL=$APP_URL" web php < scripts/ci/background.php
         ;;
     logs)
         mkdir -p "$evidence"
@@ -47,6 +48,7 @@ case "${1:-}" in
             "${compose[@]}" ps --all > "$evidence/services.txt" 2>&1 || true
             "${compose[@]}" logs --no-color --tail 300 > "$evidence/containers.log" 2>&1 || true
             "${compose[@]}" exec -T web php artisan release:check > "$evidence/readiness.json" 2>&1 || true
+            "$0" status > "$evidence/background.json" 2>&1 || true
         fi
         ;;
     stop)
@@ -56,7 +58,7 @@ case "${1:-}" in
         fi
         ;;
     *)
-        echo 'Usage: scripts/ci/release.sh start|verify|pause-worker|resume-worker|prepare|status|redeliver|logs|stop' >&2
+        echo 'Usage: scripts/ci/release.sh start|verify|guard|pause-worker|resume-worker|prepare|status|redeliver|logs|stop' >&2
         exit 2
         ;;
 esac

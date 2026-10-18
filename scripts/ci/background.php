@@ -21,10 +21,13 @@ set_exception_handler(function (Throwable $error): never {
     file_put_contents('php://stderr', $error::class.': '.$error->getMessage()."\n");
     exit(1);
 });
-if (! $app->isProduction() || config('database.connections.pgsql.database') !== 'tabletop_supply_ci' || config('mail.mailers.smtp.host') !== 'mailpit') {
+if (! $app->isProduction() || config('database.connections.pgsql.database') !== 'tabletop_supply_ci' || config('mail.mailers.smtp.host') !== 'mailpit' || config('app.url') !== getenv('CI_EXPECTED_URL')) {
     throw new RuntimeException('CI fixtures require the isolated production-like database and local Mailpit.');
 }
 $mode = getenv('CI_PROBE_MODE');
+if ($mode === 'guard') {
+    exit(0);
+}
 $stateDisk = Storage::disk('local');
 $statePath = 'ci/background.json';
 

@@ -94,6 +94,8 @@ jobs:
           npm run build
 
   release:
+    # Feature branches get this check through their PR; avoid duplicate image archives.
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     needs: [backend, frontend]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -115,6 +117,7 @@ jobs:
           load: true
           push: false
           platforms: linux/amd64
+          provenance: false
           tags: ${{ env.RELEASE_IMAGE }}
           build-args: RELEASE_SHA=${{ github.sha }}
           cache-from: type=gha,scope=release-amd64
@@ -133,6 +136,20 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Exercise shopping and background processes in the release
         run: npx playwright test --config playwright.release.config.js
+      - name: Export and verify the tested image archive
+        run: ./scripts/ci/export-image.sh
+      - name: Retain the tested release image
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-image-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .release/artifacts/${{ github.sha }}/image.tar.gz
+            .release/artifacts/${{ github.sha }}/image.json
+            .release/artifacts/${{ github.sha }}/SHA256SUMS
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
       - name: Collect runtime diagnostics
         if: always()
         run: ./scripts/ci/release.sh logs
@@ -142,7 +159,10 @@ jobs:
         with:
           name: release-failure-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            .release/ci/${{ env.RELEASE_PROJECT }}/
+            .release/ci/${{ env.RELEASE_PROJECT }}/services.txt
+            .release/ci/${{ env.RELEASE_PROJECT }}/containers.log
+            .release/ci/${{ env.RELEASE_PROJECT }}/readiness.json
+            .release/ci/${{ env.RELEASE_PROJECT }}/background.json
             test-results/release/
             playwright-report/release/
           include-hidden-files: true
