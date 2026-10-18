@@ -1,6 +1,6 @@
 # Tabletop Supply — implementation sequence
 
-Updated 17 October 2026. This is the execution roadmap, not a report of finished
+Updated 19 October 2026. This is the execution roadmap, not a report of finished
 features. `PROJECT_PLAN.md` remains the detailed product and business-rule plan;
 `README.md` describes what can actually run today.
 
@@ -160,7 +160,7 @@ the shopping journey, queued mail/WebP, graceful worker shutdown, dependency
 failure, data/file/key persistence, backup restoration and compatible image
 rollback. See `docs/STAGE8.md` for exact commands and verification limits.
 
-### 9. Extend CI to validate release artifacts
+### 9. Implemented, pending PR merge: validate release artifacts in CI
 
 Keep the existing checks and browser smoke tests, update action runtimes as
 maintenance, and add the container build and checks against the final runtime image. Retain the
@@ -174,6 +174,13 @@ an in-progress deployment.
 
 **Complete when:** a green run produces an identifiable, deployable release image
 whose runtime was checked. We will publish/deploy that artifact without rebuilding.
+
+Implemented on `feat/stage9-release-ci`, proposed in PR #1. The release job builds
+the final image, checks runtime/readiness/upload protections, runs desktop/mobile
+shopping and actual scheduler/worker mail/WebP scenarios, then round-trips and
+retains its image archive with source/image identity and checksums. Failure
+diagnostics and a local reproduction guide are in `docs/STAGE9.md`. Check the
+current PR results before merging; no automatic merge or deployment is configured.
 
 ## First AWS deployment
 
@@ -247,8 +254,9 @@ CI runs on pushes throughout; CD starts only at milestone 12. Recheck current
 package compatibility and AWS details at implementation time. Completion gates
 determine readiness; this plan makes no calendar or cost guarantees.
 
-The next implementation target is milestone 9: validate release images and their
-runtime in CI. Stage 8 packages and verifies the application locally with
+The next implementation target after Stage 9's PR review is milestone 10: prepare
+the AWS account, budget, access roles, ECR and hostname plan. Stage 9 validates and
+retains release images in CI. Stage 8 packages and verifies the application locally with
 persistent volumes, backup/restore and compatible image rollback. Kits, coupons,
 protected administration and Stage 7 background work are implemented. Checkout is local and
 simulated, with Bulgaria/€5.00 shipping.

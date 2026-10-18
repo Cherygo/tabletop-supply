@@ -1,7 +1,9 @@
 # Stage 9 — release images in CI
 
-Work is in progress on `feat/stage9-release-ci`. Stage 8 remains the local
-release runbook; this stage adds automated verification, not deployment.
+Implemented on `feat/stage9-release-ci` and proposed for `main` through
+[PR #1](https://github.com/Cherygo/tabletop-supply/pull/1). Check its current CI
+results before merging. Stage 8 remains the local release runbook; this stage
+adds automated verification, not deployment.
 
 ## Delivery and Git workflow
 
@@ -29,9 +31,9 @@ credentials in these jobs.
 
 The release job runs for pull requests and pushes to `main`, after the existing
 jobs. Feature-branch pushes keep the application checks and update the PR's
-release check; they do not also retain a duplicate image. It builds the final `linux/amd64` image
-once with Buildx, and loads it into Docker without publishing. GitHub's build
-cache reuses layers, while the commit SHA labels the resulting image. The
+release check; they do not also retain a duplicate image. It builds the final
+`linux/amd64` image once with Buildx, and loads it into Docker without publishing.
+GitHub's build cache reuses layers, while the commit SHA labels the resulting image. The
 runtime uses the existing release Compose configuration and migration/readiness
 scripts. There is no source bind mount or host PHP runtime.
 
@@ -58,7 +60,9 @@ the inbox unchanged. There must be no failed jobs.
 
 The PHP helper is piped into the container from the checkout; tests/scripts are
 excluded from the release image. It refuses databases other than the disposable
-CI database and mail hosts other than Mailpit. Test accounts/data are fictional
+CI database, mail hosts other than Mailpit, and mismatched application URLs. The
+browser configuration runs this guard before any shopping mutations and uses
+only the expected loopback port. Test accounts/data are fictional
 and removed with the CI volumes.
 
 ## Tested image artifact
@@ -81,7 +85,7 @@ no registry push in Stage 9. Images target `linux/amd64`; a future ARM server
 requires a separately built/tested artifact. Build attestations are disabled for
 this Docker archive workflow; these checksums/metadata are not signed provenance.
 
-Push runs identify the actual branch commit. Pull-request runs normally check
+The `main` push run identifies the actual commit on `main`. Pull-request runs check
 GitHub's temporary merge commit (the proposed combination with `main`), so their
 image SHA can differ from the feature branch's head SHA. The metadata records the
 commit actually built. A merge into `main` will trigger its own CI run.
@@ -98,7 +102,70 @@ Compare the loaded image ID and revision with `image.json` before using it with
 the Stage 8 release commands. The archive carries code/dependencies/assets;
 runtime secrets, `APP_KEY`, PostgreSQL and uploads remain separate.
 
+The Docker image ID, archive checksum and GitHub artifact digest identify
+different things. `image_id` is the local Docker identity checked here; the
+checksums cover the saved files. A registry manifest digest will be recorded
+when publishing to ECR in the later AWS milestone.
+
+## Reproduce locally
+
+Use a clean checkout with Docker/Compose, Node and the Playwright browser runtime.
+Choose an unused project name/ports. These commands create only disposable CI
+data; the last command removes that project's database/uploads.
+
+```sh
+export RELEASE_PROJECT="tabletop-release-ci-local-$(date +%s)"
+export RELEASE_IMAGE="tabletop-supply:$(git rev-parse HEAD)"
+export RELEASE_HTTP_PORT=18080
+export RELEASE_MAIL_PORT=18026
+docker build --provenance=false --build-arg RELEASE_SHA="$(git rev-parse HEAD)" -t "$RELEASE_IMAGE" .
+npm ci
+npx playwright install chromium
+./scripts/ci/release.sh start
+./scripts/ci/release.sh verify
+npx playwright test --config playwright.release.config.js
+./scripts/ci/export-image.sh
+./scripts/ci/release.sh logs
+./scripts/ci/release.sh stop
+```
+
+If a check fails, collect logs before stopping. Generated environments/evidence
+live under ignored `.release/ci/`, image archives under `.release/artifacts/`.
+Do not upload environment files or treat the disposable database as a backup of
+your development/release data. The ordinary host browser configuration still
+resets `tabletop_supply_test`; never run it alongside PHPUnit.
+
+## Read CI and review the PR
+
+The PR's **Commits** tab shows the incremental work; **Files changed** shows the
+combined proposed change; **Checks** shows its current results. Opening a PR
+does not copy the code into `main`. A merge adds the approved changes to `main`.
+Keeping the individual commits with a merge commit makes this first exercise's
+delivery history visible; a squash merge would combine them into one commit.
+The PR is left open for the user's review, with no automatic merge.
+
+Use the release workflow run's **Artifacts** section to download the image or
+failure diagnostics. The job summary records the source/image identity.
+Superseded checks can be cancelled when another commit arrives; cancellation is
+not a successful check. A final passing run is required before stage completion.
+
+- Build failures: inspect the build step; no container logs exist before startup.
+- Migration/readiness failures: inspect `containers.log` and `readiness.json`.
+- Browser failures: inspect the HTML report, error context and retained trace.
+- Background failures: inspect `background.json`, worker/scheduler logs and the
+  test's assertion (scheduler discovery, SMTP delivery, WebP output or duplicate work).
+- Archive failures: inspect export/load output and the revision/identity checks.
+
+Local verification covered all five release Playwright checks, runtime readiness
+and upload protection, archive save/load and checksum verification, fresh-cache
+Pint, and refusal of non-CI projects, an existing CI environment and a mismatched
+URL. CI additionally runs the existing PHPUnit, migration and host browser suite.
+This is a focused smoke suite: exhaustive admin UI coverage, image security
+scanning/signing, public HTTPS and cloud delivery are outside Stage 9.
+
 Action versions were checked on 19 October 2026 against the official
 [checkout](https://github.com/actions/checkout),
 [setup-node](https://github.com/actions/setup-node) and
-[upload-artifact](https://github.com/actions/upload-artifact) repositories.
+[upload-artifact](https://github.com/actions/upload-artifact) repositories. Build
+configuration follows the official [build action](https://github.com/docker/build-push-action)
+and [cache guidance](https://docs.docker.com/build/ci/github-actions/cache/).

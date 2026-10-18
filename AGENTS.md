@@ -45,7 +45,7 @@ the actual setup. The plan describes future work, not implemented features.
   photography-led compositions (options 1 and 2): hero, selected products, then a
   featured banner. Preserve that implemented direction using `DESIGN.md`; source
   and shipping image provenance is documented in `docs/ASSETS.md`. Follow
-  `docs/IMPLEMENTATION_PLAN.md` for delivery order; release artifact CI is next.
+  `docs/IMPLEMENTATION_PLAN.md` for delivery order; AWS prerequisites are next.
 - Filament 5.10.2/Livewire 4.4.7 administration is installed at `/admin`, with
   customer/admin policies and a separate compiled frontend. Manage products,
   categories, variants, images, kit eligibility, inventory and order fulfilment.
@@ -88,7 +88,16 @@ the actual setup. The plan describes future work, not implemented features.
   readiness, graceful replacement, private backups and new-project-only restores.
   Restores preserve APP_KEY and leave worker/scheduler stopped for pending-work
   review. Do not delete release volumes or restore over development. The local
-  release is HTTP on loopback; AWS/HTTPS and artifact CI remain future work.
+  release is HTTP on loopback; AWS/HTTPS remain future work.
+- Stage 9 adds release-image CI for PRs and pushes to `main`, after existing
+  application checks. It builds once, runs the packaged shopping journey and
+  actual scheduler/worker mail/WebP checks, then saves/loads and retains the
+  tested image with commit/image identity and checksums. Images expire after
+  three days; failure logs/traces after seven. See `docs/STAGE9.md`. Only
+  `tabletop-release-ci-*` projects and their private `.release/ci/` configuration
+  permit automated disposable volume cleanup. Release browser tests require the
+  isolated `tabletop_supply_ci` database, Mailpit and matching loopback URL; they
+  never start the host browser server. No registry push or deployment occurs.
 - One application and one PostgreSQL database per environment. Start with database-backed
   sessions, cache, and queues; local file storage and log mail need no AWS account.
 - `compose.yaml` provides PostgreSQL and optional Mailpit; PHP, the queue worker,

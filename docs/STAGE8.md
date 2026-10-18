@@ -173,8 +173,9 @@ accidental changes, not a malicious replacement of both archive and manifest.
 
 The application image must still exist locally. Retain it separately with
 `docker image save IMAGE -o IMAGE_ARCHIVE.tar` / `docker image load -i IMAGE_ARCHIVE.tar`
-for off-machine recovery until Stage 9/10 supplies a release registry. Do not
-assume a database backup also archives the image or that rebuilding a mutable tag
+for off-machine recovery. Stage 9 supplies short-lived image downloads; Stage 10
+introduces the ECR registry. Do not assume a database backup also archives the
+image or that rebuilding a mutable tag
 produces the same bytes. The PHP/Node/Composer base images are digest-pinned;
 refresh those deliberately for security updates and re-test.
 
@@ -221,6 +222,6 @@ Reference: [PostgreSQL dump/restore](https://www.postgresql.org/docs/16/backup-d
 This demonstrates compatible **application** rollback and isolated data recovery,
 not arbitrary reversal of database migrations. The isolated restore may be shut
 down after inspection; its named volumes and private configuration remain.
-Backups/image retention are currently manual, on local storage. There is no AWS
-resource, public HTTPS, automatic deployment, registry publishing, or final-image
-CI job yet; image/runtime CI is the next milestone.
+Stage 8 backup retention remains manual, on local storage. Stage 9 adds tested
+image archives in CI; see `docs/STAGE9.md`. There is no AWS resource, public HTTPS,
+automatic deployment or registry publishing yet.

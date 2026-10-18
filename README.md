@@ -9,7 +9,8 @@ Private repository: [Cherygo/tabletop-supply](https://github.com/Cherygo/tableto
 
 Laravel 13, Vue 3/Inertia 3, PostgreSQL 16 configuration, database-backed
 sessions/cache/queues, Vite/Tailwind, lockfiles, local database helpers, and a GitHub Actions
-workflow for formatting, PostgreSQL migrations, tests, and asset builds.
+workflow for formatting, PostgreSQL migrations, tests, asset builds, and release
+image/runtime verification with downloadable tested images.
 
 The Studio Supply homepage reads its featured products from PostgreSQL. Browse
 `/catalog` with search, category and starting-price filters, sorting, and
@@ -37,6 +38,7 @@ remains Vue/Inertia. AWS deployment is a future milestone.
 - [Storefront asset provenance and image regeneration](docs/ASSETS.md)
 - [Stage 7 local queues, imports, notifications and recovery](docs/STAGE7.md)
 - [Stage 8 local release containers, verification and recovery](docs/STAGE8.md)
+- [Stage 9 release CI, image downloads and branch/PR workflow](docs/STAGE9.md)
 
 ## Design explorations
 
@@ -371,8 +373,9 @@ half-up rounding, immutable discounts/redemptions, declines, retry safety, rollb
 guards, last-unit coupon purchases and concurrent rule deactivation. The connected
 private repository runs this workflow on pushes and pull requests.
 
-`/up` checks Laravel boots, not database/storage/queue readiness. Add a separate
-readiness check when building deployment automation.
+`/up` checks Laravel boots. `/ready` checks database/schema, storage, compiled
+assets, application key and production debug configuration. Worker/scheduler
+progress is exercised separately by the release CI tests.
 
 ## Local development and GitHub Actions
 
@@ -381,20 +384,26 @@ AWS milestone. GitHub Actions reads `.github/workflows/ci.yml` when code is push
 to a GitHub repository or a pull request changes. It creates temporary runners
 that install locked dependencies and run these checks:
 
-- Backend: PHP formatting, migrations against disposable PostgreSQL, and tests.
+- Backend: PHP formatting, migrations against disposable PostgreSQL, PHPUnit,
+  and desktop/mobile shopping browser tests.
 - Frontend: npm dependency installation and the production Vue asset build.
+- Release (PRs and pushes to `main`, after those jobs): build the final image,
+  start isolated PostgreSQL/Mailpit/web/worker/scheduler services, verify runtime
+  readiness and security checks, exercise shopping and actual background work,
+  then retain the tested image and checksums for three days. Failure logs/traces
+  are retained for seven days. Feature-branch pushes also run application checks;
+  the open PR supplies their release check without a duplicate image archive.
 
 The test database belongs to the runner; Actions does not connect to the local
-machine or its data. Passing CI produces check results in GitHub, not a deployed
-website. The workflow needs no AWS credentials and includes no deployment job.
+machine or its data. Passing release CI produces check results and a downloadable
+Docker image. The workflow needs no AWS credentials and includes no deployment job.
 The private GitHub repository is connected as `origin`. Pushes and pull requests
 trigger these checks; inspect their current results in the repository's Actions
 tab. Application development and runtime stay local until the AWS milestone.
 
-As features arrive, add meaningful tests to the existing checks. Once the core
-shopping journey works, introduce a tested release image and AWS deployment with
-OIDC, migration/readiness checks, and rollback. Avoid building the whole deployment
-pipeline before there is an application release to deploy.
+See [Stage 9](docs/STAGE9.md) for image downloads, commit/image identities,
+local reproduction and the branch/PR review workflow. The later AWS milestones
+add registry publishing and deployment of the already-tested image.
 
 Reference: [GitHub Actions overview](https://docs.github.com/en/actions/get-started/understand-github-actions).
 
@@ -430,5 +439,6 @@ protected administration, kits, percentage coupons, queued mail/restock alerts,
 image optimization, CSV imports and desktop/mobile browser smoke tests. Stage 8
 packages and verifies release containers, persistent storage, backup/restore and
 compatible image replacement locally. Stage 9 adds release image/runtime checks
-to CI. Development remains local; follow the sequence and completion gates
-in `docs/IMPLEMENTATION_PLAN.md` before provisioning AWS.
+and retained image archives to CI. Stage 10 prepares the AWS account, budget,
+roles, ECR and hostname plan. Development remains local; follow the sequence and
+completion gates in `docs/IMPLEMENTATION_PLAN.md` before provisioning AWS.
