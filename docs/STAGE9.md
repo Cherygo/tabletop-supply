@@ -25,6 +25,24 @@ fresh Pint cache. Checkout does not retain credentials. Push/PR checks keep thei
 existing cancellation behavior; there are no deployment permissions or AWS
 credentials in these jobs.
 
+## Isolated runtime
+
+The release job follows the existing jobs, builds the final `linux/amd64` image
+once with Buildx, and loads it into Docker without publishing. GitHub's build
+cache reuses layers, while the commit SHA labels the resulting image. The
+runtime uses the existing release Compose configuration and migration/readiness
+scripts. There is no source bind mount or host PHP runtime.
+
+`scripts/ci/release.sh` requires a unique `tabletop-release-ci-*` project. Its
+private environment is always under `.release/ci/`; it refuses an existing
+configuration, container or volume before initializing or seeding. Only these
+disposable CI projects permit automated volume cleanup. Development and Stage 8
+release volumes are outside this namespace. PostgreSQL has no published port.
+
+The job captures service status, bounded container logs and readiness results on
+failure. The diagnostic upload names specific files in the CI evidence directory;
+the private environment, database data and uploads are not included.
+
 Action versions were checked on 19 October 2026 against the official
 [checkout](https://github.com/actions/checkout),
 [setup-node](https://github.com/actions/setup-node) and
