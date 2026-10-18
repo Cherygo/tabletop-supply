@@ -43,6 +43,22 @@ The job captures service status, bounded container logs and readiness results on
 failure. The diagnostic upload names specific files in the CI evidence directory;
 the private environment, database data and uploads are not included.
 
+## Behavior against the packaged application
+
+`playwright.release.config.js` runs the existing shopping scenarios at desktop
+and mobile sizes against the already-running release. It never invokes the host
+browser server or resets its test database. A following background project pauses
+the worker and inserts pending restock/image fixtures in `tabletop_supply_ci`.
+The scheduler must discover them within 90 seconds. Resuming the worker must
+produce two browser-order emails, one restock email, and real 480/960-pixel WebP
+files served by Apache. Redelivering completed jobs must leave mail attempts and
+the inbox unchanged. There must be no failed jobs.
+
+The PHP helper is piped into the container from the checkout; tests/scripts are
+excluded from the release image. It refuses databases other than the disposable
+CI database and mail hosts other than Mailpit. Test accounts/data are fictional
+and removed with the CI volumes.
+
 Action versions were checked on 19 October 2026 against the official
 [checkout](https://github.com/actions/checkout),
 [setup-node](https://github.com/actions/setup-node) and

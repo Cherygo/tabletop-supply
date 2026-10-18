@@ -37,6 +37,7 @@ backups
 *.log
 test-results
 playwright-report
+playwright*.config.js
 tests
 docs
 scripts

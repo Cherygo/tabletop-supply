@@ -123,6 +123,16 @@ jobs:
         run: ./scripts/ci/release.sh start
       - name: Verify the packaged runtime
         run: ./scripts/ci/release.sh verify
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install release browser test runtime
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Exercise shopping and background processes in the release
+        run: npx playwright test --config playwright.release.config.js
       - name: Collect runtime diagnostics
         if: always()
         run: ./scripts/ci/release.sh logs
@@ -131,7 +141,11 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-failure-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: .release/ci/${{ env.RELEASE_PROJECT }}/
+          path: |
+            .release/ci/${{ env.RELEASE_PROJECT }}/
+            test-results/release/
+            playwright-report/release/
+          include-hidden-files: true
           retention-days: 7
       - name: Remove disposable CI services and volumes
         if: always()

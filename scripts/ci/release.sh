@@ -32,6 +32,15 @@ case "${1:-}" in
     verify)
         ./scripts/release/verify.sh
         ;;
+    pause-worker)
+        "${compose[@]}" stop worker
+        ;;
+    resume-worker)
+        "${compose[@]}" up -d --no-deps worker
+        ;;
+    prepare|status|redeliver)
+        "${compose[@]}" exec -T -e "CI_PROBE_MODE=$1" web php < scripts/ci/background.php
+        ;;
     logs)
         mkdir -p "$evidence"
         if test -f "$RELEASE_ENV_FILE"; then
@@ -47,7 +56,7 @@ case "${1:-}" in
         fi
         ;;
     *)
-        echo 'Usage: scripts/ci/release.sh start|verify|logs|stop' >&2
+        echo 'Usage: scripts/ci/release.sh start|verify|pause-worker|resume-worker|prepare|status|redeliver|logs|stop' >&2
         exit 2
         ;;
 esac
