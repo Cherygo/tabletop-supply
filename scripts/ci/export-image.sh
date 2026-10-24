@@ -17,6 +17,7 @@ done
 umask 077
 artifact="$PWD/.release/artifacts/$revision"
 mkdir -p "$artifact"
+docker image save "$image" | gzip -1 > "$artifact/image.tar.gz"
 docker image inspect "$image" | python3 -c '
 import json, os, subprocess, sys
 image = json.load(sys.stdin)[0]
@@ -24,6 +25,7 @@ metadata = {
     "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
     "image_tag": os.environ["RELEASE_IMAGE"],
     "image_id": image["Id"],
+    "image_config_digest": subprocess.check_output(["python3", "scripts/release/verify-image.py", "--config-digest", sys.argv[1]], text=True).strip(),
     "revision": image["Config"]["Labels"]["org.opencontainers.image.revision"],
     "platform": image["Os"] + "/" + image["Architecture"],
     "event": os.environ.get("GITHUB_EVENT_NAME", "local"),
@@ -31,16 +33,16 @@ metadata = {
 }
 json.dump(metadata, sys.stdout, indent=2)
 print()
-' > "$artifact/image.json"
-docker image save "$image" | gzip -1 > "$artifact/image.tar.gz"
-# Parse/load the actual archive and verify its identity before retaining it.
-docker image load --input "$artifact/image.tar.gz"
-test "$(docker image inspect --format '{{.Id}}' "$image")" = "$image_id"
+' "$artifact/image.tar.gz" > "$artifact/image.json"
 (
     cd "$artifact"
     sha256sum image.tar.gz image.json > SHA256SUMS
     sha256sum --check SHA256SUMS
 )
+# Load the archive and compare its portable configuration digest as well as the
+# current engine's identity. Runtime data/volumes are never part of this save.
+python3 scripts/release/verify-image.py "$artifact"
+test "$(docker image inspect --format '{{.Id}}' "$image")" = "$image_id"
 if test -n "${GITHUB_STEP_SUMMARY:-}"; then
     {
         printf '### Tested release image\n\n'

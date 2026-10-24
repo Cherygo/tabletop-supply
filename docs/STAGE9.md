@@ -75,7 +75,8 @@ checks its identity again. This is an archive round trip, not a rebuild.
 The `release-image-<commit>-<run>-<attempt>` artifact contains exactly:
 
 - `image.tar.gz`: the Docker image, without runtime volumes or configuration.
-- `image.json`: source commit, image tag/ID, platform, event and workflow URL.
+- `image.json`: source commit, image tag/ID, portable configuration digest,
+  platform, event and workflow URL.
 - `SHA256SUMS`: checksums of the archive and metadata.
 
 Image artifacts expire after **3 days** to bound storage while learning. Failure
@@ -95,16 +96,22 @@ To inspect a downloaded artifact without rebuilding:
 ```sh
 sha256sum --check SHA256SUMS
 cat image.json
-docker image load --input image.tar.gz
+python3 /path/to/store-devops/scripts/release/verify-image.py .
 ```
 
-Compare the loaded image ID and revision with `image.json` before using it with
-the Stage 8 release commands. The archive carries code/dependencies/assets;
-runtime secrets, `APP_KEY`, PostgreSQL and uploads remain separate.
+The verifier loads the archive and compares its checksums, revision, platform
+and configuration digest before use with the Stage 8 release commands. It needs
+Python 3.11+ and temporary disk space for one uncompressed image save. The archive
+carries code/dependencies/assets; runtime secrets, `APP_KEY`, PostgreSQL and
+uploads remain separate.
 
 The Docker image ID, archive checksum and GitHub artifact digest identify
-different things. `image_id` is the local Docker identity checked here; the
-checksums cover the saved files. A registry manifest digest will be recorded
+different things. `image_id` records CI's engine identity. Classic Docker and
+Docker Desktop's containerd store exposed different IDs after our import even
+though the raw image configuration was identical. `image_config_digest` hashes
+that configuration (including its filesystem-layer identities), and the verifier
+compares it with the loaded image's actual saved configuration. Checksums cover
+the saved files. A registry manifest digest will be recorded
 when publishing to ECR in the later AWS milestone.
 
 ## Reproduce locally
@@ -160,6 +167,9 @@ Local verification covered all five release Playwright checks, runtime readiness
 and upload protection, archive save/load and checksum verification, fresh-cache
 Pint, and refusal of non-CI projects, an existing CI environment and a mismatched
 URL. CI additionally runs the existing PHPUnit, migration and host browser suite.
+An imported CI image also passed configuration-digest verification on Docker
+Desktop despite its different engine ID. Corrupt metadata and an incorrect
+configuration digest were rejected before Docker import.
 This is a focused smoke suite: exhaustive admin UI coverage, image security
 scanning/signing, public HTTPS and cloud delivery are outside Stage 9.
 

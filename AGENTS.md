@@ -92,8 +92,10 @@ the actual setup. The plan describes future work, not implemented features.
 - Stage 9 adds release-image CI for PRs and pushes to `main`, after existing
   application checks. It builds once, runs the packaged shopping journey and
   actual scheduler/worker mail/WebP checks, then saves/loads and retains the
-  tested image with commit/image identity and checksums. Images expire after
-  three days; failure logs/traces after seven. See `docs/STAGE9.md`. Only
+  tested image with commit/image identity, a portable image-configuration digest
+  and checksums. Use `scripts/release/verify-image.py` to verify downloaded images
+  across Docker image stores; engine image IDs can differ after import. Images
+  expire after three days; failure logs/traces after seven. See `docs/STAGE9.md`. Only
   `tabletop-release-ci-*` projects and their private `.release/ci/` configuration
   permit automated disposable volume cleanup. Release browser tests require the
   isolated `tabletop_supply_ci` database, Mailpit and matching loopback URL; they
