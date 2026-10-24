@@ -16,6 +16,7 @@
 *.dump
 .phpactor.json
 .phpunit.result.cache
+__pycache__/
 /.codex
 /.cursor/
 /.idea
