@@ -39,6 +39,7 @@ remains Vue/Inertia. AWS deployment is a future milestone.
 - [Stage 7 local queues, imports, notifications and recovery](docs/STAGE7.md)
 - [Stage 8 local release containers, verification and recovery](docs/STAGE8.md)
 - [Stage 9 release CI, image downloads and branch/PR workflow](docs/STAGE9.md)
+- [Stage 10 Stockholm costs, scoped IAM roles and registry retention](docs/STAGE10.md)
 
 ## Design explorations
 
