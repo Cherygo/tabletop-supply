@@ -201,11 +201,13 @@ are ready. No cloud resources are required during earlier milestones.
 
 The user created a Free-plan AWS project and private ECR repository in Stockholm.
 Browser-based CLI access and repository settings are verified. `docs/STAGE10.md`
-records regional prices, prepared scoped IAM policies and a safe untagged-image
-cleanup rule. These policies are not applied yet; budget alerts, role/profile
-creation and lifecycle application remain. The ECR preview completed with zero
-images to expire. A temporary HTTPS hostname is
-selected as the initial approach, to be verified during Stage 11.
+records regional prices and the manually applied scoped IAM roles, EC2 instance
+profile and untagged-image cleanup rule. Publisher role `TabbleSupplyPublisher`
+was assumed successfully and could read the repository. Runtime policies/profile
+and active cleanup are verified. The USD 25 monthly budget has actual alerts at
+80% and 100%; recipient verification and credit/refund exclusions still need
+confirmation before closing this stage. A temporary HTTPS hostname is selected
+as the initial approach, to be verified during Stage 11.
 
 ### 11. Deploy the first cloud release deliberately
 
@@ -262,14 +264,15 @@ CI runs on pushes throughout; CD starts only at milestone 12. Recheck current
 package compatibility and AWS details at implementation time. Completion gates
 determine readiness; this plan makes no calendar or cost guarantees.
 
-The next implementation target after Stage 9's PR review is milestone 10: prepare
-the AWS account, budget, access roles, ECR and hostname plan. Stage 9 validates and
-retains release images in CI. Stage 8 packages and verifies the application locally with
+Stage 10 has verified the AWS account, budget thresholds, access roles, EC2
+profile, ECR and cleanup. Confirm the remaining budget email/cost settings before
+Stage 11 provisioning. Stage 9 validates and retains release images in CI. Stage 8 packages and verifies the application locally with
 persistent volumes, backup/restore and compatible image rollback. Kits, coupons,
 protected administration and Stage 7 background work are implemented. Checkout is local and
 simulated, with Bulgaria/€5.00 shipping.
 Carts do not reserve stock; successful checkout deducts inventory atomically,
-and cancellation restores it once. No AWS resources or deployment are configured.
+and cancellation restores it once. AWS IAM/ECR prerequisites and budget alerts
+are configured; no server has been launched and no cloud application is deployed.
 
 ## Verified deployment references
 

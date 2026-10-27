@@ -1,8 +1,10 @@
 # Stage 10 — AWS prerequisites
 
-Prepared 27 October 2026. The policy documents and commands in this guide are
-**prepared, not applied**. Stage 10 remains in progress; this guide launches no
-server or AWS resource merely by being present in the repository.
+Verified 27 October 2026. The user applied the IAM roles, instance profile and
+ECR lifecycle policy manually through the AWS console. Read-only CLI checks
+verified those settings and the monthly budget/alert thresholds. Stage 10 remains
+in progress pending budget email and cost-filter confirmation. No server has
+been launched; the creation commands below are references, not steps to repeat.
 
 ## Verified account setup
 
@@ -14,7 +16,17 @@ server or AWS resource merely by being present in the repository.
 - Verified private repository:
   `988038089335.dkr.ecr.eu-north-1.amazonaws.com/tabletop-supply`.
   Tags are immutable, encryption is AES-256 and the repository is empty.
-- There is no ECR lifecycle policy and no Tabletop-specific IAM role yet.
+- Verified publisher role `TabbleSupplyPublisher` with inline policy
+  `TabletopEcrPublish`; its trust and permissions match the prepared documents.
+  Actual role assumption and an ECR repository read succeeded. This is the
+  console-created name, including its spelling; use it in role ARNs.
+- Verified `TabletopSupplyRuntime`, its inline `TabletopEcrPull` policy, EC2 trust,
+  attached `AmazonSSMManagedInstanceCore` and same-name EC2 instance profile.
+- Verified active ECR cleanup: expire untagged images seven days after push.
+  Tagged images are retained; the repository still contains zero images.
+- Verified `tabletop-supply-monthly`: monthly USD 25 cost budget using
+  `UnblendedCost`, with actual-cost alerts at 80% and 100%. Recipient email
+  verification and credit/refund exclusions were not independently confirmed.
 - The user selected a temporary hostname for initial HTTPS. The actual hostname
   and DNS/control will be verified during Stage 11.
 
@@ -61,11 +73,14 @@ For email warnings, open Billing and Cost Management → **Budgets** → **Creat
 budget**, customize a monthly cost budget and use $25 as an initial alert target.
 Exclude credit/refund offsets in advanced cost types so the budget reveals
 resource consumption while credits cover the bill. Set actual-cost email alerts
-at 80% and 100%, plus a forecast alert at 100%. Check the account/project scope
-and cost preview. Forecasts need historical data; AWS currently documents five
-weeks. Actual alerts matter immediately. Budgets update with a delay and do not
-stop resources. $25 is a warning target, not a complete cost allowance. This
-budget has not been created for you.
+at 80% and 100%. Verify each recipient email using the AWS verification
+message/prompt. Add a forecast alert at 100% once sufficient history exists; AWS
+currently documents five weeks. Check the account/project scope and cost preview,
+including that credits/refunds are excluded. The budget now exists, with both
+actual thresholds verified; the API returned no explicit cost-type/filter
+configuration, so credit/refund exclusion remains a manual check. Budgets update
+with a delay and do not stop resources. $25 is a warning target, not a complete
+cost allowance.
 
 References: [cost budget setup](https://docs.aws.amazon.com/cost-management/latest/userguide/create-cost-budget.html),
 [budget behavior](https://docs.aws.amazon.com/cost-management/latest/userguide/bcm-lite-use-budget.html).
@@ -73,7 +88,7 @@ References: [cost budget setup](https://docs.aws.amazon.com/cost-management/late
 ## 2. Separate owner, publisher and server permissions
 
 - **Owner profile:** existing browser login for bootstrap/admin work.
-- **TabletopSupplyPublisher:** short-lived assumed role for pushing, pulling and
+- **TabbleSupplyPublisher:** short-lived assumed role for pushing, pulling and
   inspecting images in this repository only. No repository deletion, EC2 or IAM
   administration. Initially only the verified owner role can assume it.
 - **TabletopSupplyRuntime:** EC2-assumed role for pulling from this repository.
@@ -92,7 +107,9 @@ Review these inputs before applying them:
 - [EC2 trust](aws/runtime-trust.json)
 - [Runtime ECR permissions](aws/runtime-ecr.json)
 
-The following commands are first-time creation steps, not an idempotent script.
+The following commands document first-time CLI creation, not an idempotent
+script. The user already created the roles/profile through the console; do not
+repeat these creation commands against this account.
 If a named role/profile already exists, inspect it rather than deleting or
 overwriting it. Run from the repository root. IAM changes can take time to
 propagate.
@@ -103,8 +120,8 @@ export AWS_REGION=eu-north-1
 aws sts get-caller-identity --query Account --output text
 # Must show 988038089335 before any modifying command below.
 
-aws iam create-role --role-name TabletopSupplyPublisher --assume-role-policy-document file://docs/aws/publisher-trust.json --tags Key=Project,Value=tabletop-supply
-aws iam put-role-policy --role-name TabletopSupplyPublisher --policy-name TabletopEcrPublish --policy-document file://docs/aws/publisher-ecr.json
+aws iam create-role --role-name TabbleSupplyPublisher --assume-role-policy-document file://docs/aws/publisher-trust.json --tags Key=Project,Value=tabletop-supply
+aws iam put-role-policy --role-name TabbleSupplyPublisher --policy-name TabletopEcrPublish --policy-document file://docs/aws/publisher-ecr.json
 
 aws iam create-role --role-name TabletopSupplyRuntime --assume-role-policy-document file://docs/aws/runtime-trust.json --tags Key=Project,Value=tabletop-supply
 aws iam put-role-policy --role-name TabletopSupplyRuntime --policy-name TabletopEcrPull --policy-document file://docs/aws/runtime-ecr.json
@@ -112,12 +129,16 @@ aws iam attach-role-policy --role-name TabletopSupplyRuntime --policy-arn arn:aw
 aws iam create-instance-profile --instance-profile-name TabletopSupplyRuntime --tags Key=Project,Value=tabletop-supply
 aws iam add-role-to-instance-profile --instance-profile-name TabletopSupplyRuntime --role-name TabletopSupplyRuntime
 
-aws configure set role_arn arn:aws:iam::988038089335:role/TabletopSupplyPublisher --profile tabletop-supply-publisher
+aws configure set role_arn arn:aws:iam::988038089335:role/TabbleSupplyPublisher --profile tabletop-supply-publisher
 aws configure set source_profile tabletop-supply --profile tabletop-supply-publisher
 aws configure set region eu-north-1 --profile tabletop-supply-publisher
 aws sts get-caller-identity --profile tabletop-supply-publisher
 aws ecr describe-repositories --profile tabletop-supply-publisher --registry-id 988038089335 --repository-names tabletop-supply
 ```
+
+The optional local `tabletop-supply-publisher` profile has not been configured
+or verified. The actual assumption/read check used an isolated temporary session
+without saving credentials or changing the local profile configuration.
 
 The publisher profile assumes the restricted role through the owner's temporary
 login. It creates no permanent access key. Renew the source login with
@@ -168,6 +189,17 @@ candidates are still being tested.
 
 Reference: [ECR lifecycle examples](https://docs.aws.amazon.com/AmazonECR/latest/userguide/lifecycle_policy_examples.html).
 
+## Teardown boundary
+
+There is no EC2 instance, allocated server address or application data to remove
+at this stage. IAM roles themselves incur no usage charge; ECR storage grows only
+as images are published. Retain the budget alerts during later teardown. Before
+any Stage 11 launch, document the actual instance, volumes, address and backup
+locations and their deletion/retention steps. Stopping an instance does not remove
+its retained storage or address costs. Do not delete the repository or tagged
+current/rollback images while a deployment depends on them. Keep the AWS-managed
+owner role unchanged.
+
 ## Completion gate
 
 Preparation includes actual account/region and repository checks, owner-role ARN
@@ -176,11 +208,17 @@ AWS `SimulateCustomPolicy` allowed expected repository operations and denied
 deletion, IAM administration, unrelated-repository access and other-region ECR
 authentication for both policy documents. Publisher push was allowed; runtime
 push was denied. ECR's lifecycle preview completed with zero images to expire.
-No role, instance profile, active lifecycle policy or budget was created.
-Simulation cannot prove every effective SCP, trust or role-session restriction;
-actual assumption and read calls are required after applying the roles.
+The user then created the roles/profile and applied cleanup manually. Read-only
+checks confirmed the actual role policies, EC2 profile, active lifecycle rule and
+budget thresholds. A real publisher-role assumption and repository read passed;
+no image was pushed. Simulation alone does not prove all effective SCP/session
+restrictions. Runtime image pulling and SSM connectivity require the Stage 11
+server and remain untested.
 
-Stage 10 remains in progress until the alert/cost boundary is confirmed, roles
-and instance profile are created and verified, cleanup is applied after preview,
-and the temporary HTTPS plan is ready for deployment. Stage 11 then launches the
-server and manually publishes the already-tested image.
+The roles, registry and cleanup gates are satisfied. The initial temporary HTTPS
+hostname approach is selected; actual hostname/control and certificate issuance
+will be verified during Stage 11. Before closing Stage 10, confirm the budget
+recipient is verified and credits/refunds are excluded. Record the actual credit
+expiry/plan end date before provisioning. Stage 11 then launches the server and
+manually publishes the already-tested image, after rechecking artifact availability
+and current prices. GitHub Actions remains CI-only.

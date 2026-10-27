@@ -103,10 +103,13 @@ the actual setup. The plan describes future work, not implemented features.
 - Stage 10 preparation is in `docs/STAGE10.md` and `docs/aws/`. The user has a
   Free-plan project in `eu-north-1`, private ECR repository and temporary CLI
   profile `tabletop-supply`. Its managed owner role handles human access. Scoped
-  publisher/runtime policies and seven-day untagged-image cleanup are prepared
-  and simulated/previewed, not applied. Keep tagged current/rollback images.
-  Budget alerts, role/profile creation and lifecycle application remain; use a
-  temporary hostname initially. Do not launch EC2 during this preparation.
+  publisher/runtime policies, EC2 instance profile and seven-day untagged-image
+  cleanup were applied manually and verified. The publisher role is actually
+  named `TabbleSupplyPublisher`; its assumption/repository read passed. The
+  USD 25 monthly budget and 80%/100% actual alerts are verified; recipient
+  verification and credit/refund exclusions still need confirmation. Keep tagged
+  current/rollback images and use a temporary hostname initially. Do not launch
+  EC2 during this preparation. See `docs/STAGE10.md` for remaining checks.
 - One application and one PostgreSQL database per environment. Start with database-backed
   sessions, cache, and queues; local file storage and log mail need no AWS account.
 - `compose.yaml` provides PostgreSQL and optional Mailpit; PHP, the queue worker,
