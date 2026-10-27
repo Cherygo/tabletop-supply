@@ -100,6 +100,13 @@ the actual setup. The plan describes future work, not implemented features.
   permit automated disposable volume cleanup. Release browser tests require the
   isolated `tabletop_supply_ci` database, Mailpit and matching loopback URL; they
   never start the host browser server. No registry push or deployment occurs.
+- Stage 10 preparation is in `docs/STAGE10.md` and `docs/aws/`. The user has a
+  Free-plan project in `eu-north-1`, private ECR repository and temporary CLI
+  profile `tabletop-supply`. Its managed owner role handles human access. Scoped
+  publisher/runtime policies and seven-day untagged-image cleanup are prepared
+  and simulated/previewed, not applied. Keep tagged current/rollback images.
+  Budget alerts, role/profile creation and lifecycle application remain; use a
+  temporary hostname initially. Do not launch EC2 during this preparation.
 - One application and one PostgreSQL database per environment. Start with database-backed
   sessions, cache, and queues; local file storage and log mail need no AWS account.
 - `compose.yaml` provides PostgreSQL and optional Mailpit; PHP, the queue worker,

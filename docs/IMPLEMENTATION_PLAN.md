@@ -1,6 +1,6 @@
 # Tabletop Supply — implementation sequence
 
-Updated 19 October 2026. This is the execution roadmap, not a report of finished
+Updated 27 October 2026. This is the execution roadmap, not a report of finished
 features. `PROJECT_PLAN.md` remains the detailed product and business-rule plan;
 `README.md` describes what can actually run today.
 
@@ -160,7 +160,7 @@ the shopping journey, queued mail/WebP, graceful worker shutdown, dependency
 failure, data/file/key persistence, backup restoration and compatible image
 rollback. See `docs/STAGE8.md` for exact commands and verification limits.
 
-### 9. Implemented, pending PR merge: validate release artifacts in CI
+### 9. Complete: validate release artifacts in CI
 
 Keep the existing checks and browser smoke tests, update action runtimes as
 maintenance, and add the container build and checks against the final runtime image. Retain the
@@ -175,16 +175,16 @@ an in-progress deployment.
 **Complete when:** a green run produces an identifiable, deployable release image
 whose runtime was checked. We will publish/deploy that artifact without rebuilding.
 
-Implemented on `feat/stage9-release-ci`, proposed in PR #1. The release job builds
+Merged through PR #1 and verified on main commit `3937b7e`. The release job builds
 the final image, checks runtime/readiness/upload protections, runs desktop/mobile
 shopping and actual scheduler/worker mail/WebP scenarios, then round-trips and
 retains its image archive with source/image identity and checksums. Failure
 diagnostics and a local reproduction guide are in `docs/STAGE9.md`. Check the
-current PR results before merging; no automatic merge or deployment is configured.
+current run results before using an artifact; no automatic deployment is configured.
 
 ## First AWS deployment
 
-### 10. Set up the AWS account and deployment prerequisites
+### 10. In progress: set up the AWS account and deployment prerequisites
 
 This is the first point that needs the user's AWS account and billing decisions.
 Verify current plan/credit eligibility and price the selected region, instance,
@@ -198,6 +198,14 @@ DNS access. Credentials stay outside the repository and chat.
 
 **Complete when:** the account, cost boundary, roles, registry, and hostname plan
 are ready. No cloud resources are required during earlier milestones.
+
+The user created a Free-plan AWS project and private ECR repository in Stockholm.
+Browser-based CLI access and repository settings are verified. `docs/STAGE10.md`
+records regional prices, prepared scoped IAM policies and a safe untagged-image
+cleanup rule. These policies are not applied yet; budget alerts, role/profile
+creation and lifecycle application remain. The ECR preview completed with zero
+images to expire. A temporary HTTPS hostname is
+selected as the initial approach, to be verified during Stage 11.
 
 ### 11. Deploy the first cloud release deliberately
 
