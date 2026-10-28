@@ -1,0 +1,214 @@
+# Stage 11 — first cloud release
+
+## Part 1: prepared configuration, no cloud deployment
+
+Prepared 28 October 2026. Only the configuration and local/CI rehearsal in this
+section are implemented. No EC2 instance, public address, DNS record, certificate
+or registry image is created by these files. Later parts still require pricing,
+credit/plan expiry checks and the user's guided console setup.
+
+Stage 10's final budget check passed: `tabletop-supply-monthly` uses a USD 25
+monthly limit, UnblendedCost and `NOT RECORD_TYPE IN (Credit, Refund)`, with
+actual-cost alerts at 80% and 100%. The user reports the email is verified.
+Publisher role spelling remains `TabbleSupplyPublisher`. See [Stage 10](STAGE10.md).
+
+## Architecture and files
+
+`compose.server.yaml` is standalone. Do not combine it with `compose.yaml` or
+`compose.release.yaml`, and do not use `scripts/release/deploy.sh` against it.
+Those scripts assume local image IDs, HTTP ports and local restore settings.
+
+- **proxy:** Caddy 2.11.7 terminates HTTPS and redirects HTTP. Only ports 80/TCP
+  and 443/TCP are published; there is no public application, database, inbox or
+  Caddy administration port. HTTP/3 UDP is not enabled for this exercise.
+- **web, worker, scheduler:** the same tested Linux amd64 application image,
+  referenced by ECR `repository@sha256:...`, without source mounts or server builds.
+- **tools:** explicit, temporary CLI containers for migrations and inspection.
+  It is under a Compose profile and is not a permanent application process.
+- **postgres:** PostgreSQL 16 with a dedicated named data volume and no host port.
+- **mailpit:** private initial demo mail capture, with no public inbox or SMTP
+  port. Capture is ephemeral across container replacement; it is not a production
+  mail delivery service. External SMTP/Mailtrap is configured deliberately later;
+  SES and its IAM permissions remain a separate future exercise.
+
+Supporting images are pinned by tag and registry digest. Refresh deliberately
+and rerun checks; application images must come from the CI-tested artifact.
+Container logs rotate at 10 MiB, three files per container. Rotation bounds
+container stdout/stderr only, not database/uploads, Mailpit memory or backups.
+
+The `ingress` Docker bridge joins proxy and web; `backend` joins application
+processes, database and mail capture. The proxy's fixed private IP defaults to
+`172.29.110.2` in `172.29.110.0/28`. Laravel trusts only that address for forwarded
+client IP and HTTPS scheme. Forwarded Host/port/prefix are ignored. Caddy matches
+the configured hostname and sanitizes forwarded client headers by default.
+
+Check for subnet overlap with the eventual VPC, host routes and Docker networks
+before starting. Change `SERVER_PROXY_SUBNET` and `SERVER_PROXY_IP` together if
+needed. Both networks permit outbound connections (certificate issuance and
+future SMTP); `backend` is not an Internet ingress boundary by itself. Instance
+security groups, no published backend ports and host access restrictions remain
+required. Do not expose port 8080 or attach untrusted containers to these networks.
+
+Host development trusts no proxy by default. `config/trustedproxy.php` uses
+Laravel's cached configuration, so injected settings survive `config:cache`.
+Secure, HttpOnly, SameSite=Lax session cookies are explicit on the server; the
+existing guest-cart middleware also derives its secure flag from the HTTPS request.
+
+## Persistent storage and secrets
+
+Use one dedicated `tabletop-server` Compose project on the eventual EC2 host.
+The four named volumes contain:
+
+| Volume | Contents | Recovery requirement |
+| --- | --- | --- |
+| postgres-data | Database, sessions, carts, orders, queues and delivery ledger | Consistent PostgreSQL dump, not a live directory copy |
+| uploads | Public/private originals, processed images and import files | Archive while application writers are stopped |
+| caddy-data | Certificates, renewal account material and TLS state | Protect and retain across replacements |
+| caddy-config | Caddy runtime configuration state | Retain with the proxy configuration |
+
+Named volumes live on the Docker host's disk. They survive container replacement,
+not disk loss or instance termination with volume deletion. During part 2, verify
+Docker's data root is on the intended encrypted persistent EBS storage and record
+its deletion-on-termination setting. A volume on the same server is not a backup.
+
+The private `.env.server` holds a new cloud application key and database password,
+separate from development. Never regenerate them during deployment. PostgreSQL's
+initialization password does not update an existing database user's password.
+Intentional password rotation requires a coordinated database/configuration change.
+
+Caddy receives the hostname only; Laravel tools, worker, scheduler and web receive
+application secrets. The database receives its own initialization credentials.
+No AWS access key belongs in `.env.server`. The host pulls ECR images using its
+instance role; containers need no AWS credentials for the current application.
+Do not grant containers metadata access merely to download their image.
+
+## Future first setup, after server/image/hostname verification
+
+The host needs Docker Engine, Docker Compose **2.24.4+**, Python 3, Bash, flock,
+curl, tar and the AWS CLI. Install and verify these during the server part. Use
+SSM administrative access; Docker access is privileged host access. Copy a reviewed
+checkout or deployment bundle to a stable directory such as `/opt/tabletop-supply`.
+No Composer, Node, source build or Vite server is required on EC2.
+
+The commands below are operator instructions for later parts, not actions taken
+by part 1. First publish/verify the CI artifact in ECR and verify hostname DNS.
+Then initialize once with the actual registry digest and hostname:
+
+```sh
+python3 scripts/server/config.py init ECR_REPOSITORY_AT_SHA256_DIGEST VERIFIED_HOSTNAME
+python3 scripts/server/config.py check
+./scripts/server/compose.sh config --quiet
+```
+
+Replace the two uppercase arguments with real values. The initializer accepts
+only the prepared ECR repository and a full SHA-256 digest. It writes mode 600
+settings using exclusive creation and refuses to overwrite existing keys. Keep a
+private, off-instance copy. It neither logs secrets nor starts Docker services.
+The check resolves Compose internally without printing the secret-bearing JSON.
+Do not paste `docker compose config`, environment files or container inspections
+containing environment variables into chat, CI logs or Git.
+
+`SERVER_ENV_FILE` can select another private file. `SERVER_PROJECT` must be
+`tabletop-server` or `tabletop-server-*`. Keep the project name and deployment
+path stable, since changing them can select different named volumes.
+
+## Release and failure procedure for later parts
+
+Prepare a deliberate maintenance window. The existing process has a short outage;
+this is not a zero-downtime deployment. Before any schema-changing release, take
+and verify a private off-instance backup and retain the previous tagged ECR digest.
+
+1. Authenticate/pull the selected immutable ECR digest using the appropriate role;
+   inspect its revision/platform against the tested artifact before stopping writers.
+2. Take the same host `flock` for deploy and backup operations. Hold it for the
+   entire operation, not separately for individual commands. Use a lock outside
+   replaceable containers, for example `.release/locks/tabletop-server.lock`.
+3. Stop worker, scheduler and web gracefully. Leave database and TLS state intact.
+   Stop proxy too for a predictable outage; no requests may reach old application
+   code while migrations run. Review any in-flight email interrupted by a failure.
+4. Set the selected `RELEASE_IMAGE` digest in the private settings. Start healthy
+   PostgreSQL/Mailpit, run `tools php artisan migrate --force --no-interaction`
+   exactly once, then `tools php artisan release:check` through `compose.sh run`.
+5. Start healthy web, worker and the single scheduler, then proxy. Verify HTTPS
+   `/ready`, actual shopping behavior and real background progress. `/up` alone
+   does not establish database/storage/queue readiness.
+6. Record current/previous digests, source revision and migration outcome in a
+   private release record. Keep the stable key, passwords and all four volumes.
+
+If migration or readiness fails, keep the application writers/proxy stopped,
+inspect logs privately and determine the schema state. There is no automatic
+rollback. Only return to the previous tested image after checking compatibility;
+repeat readiness and background checks. Never run `migrate:rollback` as an image
+rollback. Later parts will implement/exercise this server release procedure;
+part 1 supplies configuration, not an already verified EC2 deployment command.
+
+## Backup, restore and teardown boundary
+
+Use the same release lock and stop all application writers before taking a
+PostgreSQL custom-format dump plus uploads archive. Retain private settings
+(including APP_KEY), source/proxy configuration, current/previous ECR digests and
+checksums together. Retain Caddy volumes privately as TLS state. Verify dump/archive
+structure, resume only services that were previously running, then securely copy
+or encrypt the bundle off-instance. Do not delete local copies until that copy is
+verified. Choose retention and test actual restore during part 7; no automatic
+backup schedule or cloud backup service is implemented by part 1.
+
+Restore into a new isolated environment, never over development or the live
+server. Use the archived application image and key; validate checksums first,
+restore PostgreSQL transactionally and files with the correct ownership. Redirect
+mail to private capture, set local HTTP/cookie/proxy settings appropriately, and
+leave worker/scheduler stopped until pending jobs and uncertain deliveries are
+reviewed. The Stage 8 restore script is **not yet a server-backup restore tool**:
+its local environment/metadata assumptions need an explicit adapter and test in
+the recovery part. A restored database lacks writes made after its backup.
+
+Never use `down --volumes`, Docker volume pruning or a fresh database migration
+on data to retain. Before eventual teardown, verify the off-instance restore and
+record EC2, EBS and public-address identifiers. Retained disks/addresses, ECR
+images and backups can continue to cost money after compute is stopped. Keep
+budget alerts until cleanup and billing have been checked. Actual teardown
+commands belong beside the resources created during part 2.
+
+## Local and CI verification
+
+```sh
+python3 -m unittest discover -s tests/infrastructure -p 'test_*.py'
+php artisan test --filter=TrustedProxyTest
+./scripts/server/rehearse.sh LOCAL_TEST_IMAGE
+```
+
+The offline checks need Compose but no running daemon. They validate private
+stable secret creation, digest-only images, port isolation, exact proxy trust,
+project isolation and invalid configuration rejection. PHPUnit verifies HTTPS URL
+and client-IP handling, spoofed headers and unchanged default local HTTP behavior.
+
+The rehearsal uses a generated `tabletop-server-test-*` project, its own database
+and volumes, and loopback ports 18082/18443. It uses the already-built application
+image with a test-only override and Caddy's internal CA. curl trusts the generated
+root explicitly; there is no skipped certificate verification. It checks HTTP
+redirects, HTTPS readiness, secure session cookies, forwarded-header handling and
+web/proxy replacement with persistent certificate trust. Only volumes created for
+that new test project are removed. Test environment files/cookies are removed;
+failure logs remain private under ignored `.release/server-tests/`.
+
+CI runs offline validation in backend and the real HTTPS rehearsal in release
+before exporting the same tested image. Test overrides must never be used on
+EC2. Success here does not prove public DNS, ACME certificate issuance, SSM,
+instance restart recovery, external SMTP or off-instance restoration; those need
+the actual later steps. No AWS write, registry push or deployment job is added.
+
+Verified locally for part 1: all 176 PHPUnit tests / 1,697 assertions passed;
+six offline configuration tests passed, including a CI-like environment with
+pre-existing database/image variables. Fresh-cache Pint and shell syntax checks
+passed. The application image built successfully (including production assets),
+the production Caddyfile validated without network access, and the HTTPS
+rehearsal passed. Final pushed-commit CI is tracked through the PR before this
+part is reported complete.
+
+## References checked for this preparation
+
+- [Caddy Docker operation and persistent TLS storage](https://caddyserver.com/docs/running#docker-compose)
+- [Caddy forwarded header behavior](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy#headers)
+- [Caddy automatic HTTPS prerequisites](https://caddyserver.com/docs/automatic-https)
+- [Docker Compose networking](https://docs.docker.com/compose/how-tos/networking/)
+- [Laravel trusted proxies](https://laravel.com/framework/docs/13.x/requests#configuring-trusted-proxies)

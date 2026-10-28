@@ -40,6 +40,7 @@ remains Vue/Inertia. AWS deployment is a future milestone.
 - [Stage 8 local release containers, verification and recovery](docs/STAGE8.md)
 - [Stage 9 release CI, image downloads and branch/PR workflow](docs/STAGE9.md)
 - [Stage 10 Stockholm costs, scoped IAM roles and registry retention](docs/STAGE10.md)
+- [Stage 11 server configuration, HTTPS rehearsal and recovery plan](docs/STAGE11.md)
 
 ## Design explorations
 
@@ -441,5 +442,7 @@ image optimization, CSV imports and desktop/mobile browser smoke tests. Stage 8
 packages and verifies release containers, persistent storage, backup/restore and
 compatible image replacement locally. Stage 9 adds release image/runtime checks
 and retained image archives to CI. Stage 10 prepares the AWS account, budget,
-roles, ECR and hostname plan. Development remains local; follow the sequence and
+roles, ECR and hostname plan. Stage 11 part 1 prepares separate server Compose,
+private secrets, proxy trust and a local HTTPS rehearsal. No EC2 deployment has
+started. Development remains local; follow the sequence and
 completion gates in `docs/IMPLEMENTATION_PLAN.md` before provisioning AWS.

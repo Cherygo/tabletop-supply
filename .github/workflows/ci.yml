@@ -54,6 +54,8 @@ jobs:
           php artisan key:generate --no-interaction
       - name: Check formatting
         run: vendor/bin/pint --test --cache-file="$RUNNER_TEMP/pint.cache"
+      - name: Validate server configuration without provisioning
+        run: python3 -m unittest discover -s tests/infrastructure -p 'test_*.py'
       - name: Verify PostgreSQL migrations
         run: php artisan migrate --force --no-interaction
       - name: Run tests
@@ -136,6 +138,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Exercise shopping and background processes in the release
         run: npx playwright test --config playwright.release.config.js
+      - name: Rehearse the server configuration with local HTTPS
+        run: ./scripts/server/rehearse.sh "$RELEASE_IMAGE"
       - name: Export and verify the tested image archive
         run: ./scripts/ci/export-image.sh
       - name: Retain the tested release image
@@ -163,6 +167,9 @@ jobs:
             .release/ci/${{ env.RELEASE_PROJECT }}/containers.log
             .release/ci/${{ env.RELEASE_PROJECT }}/readiness.json
             .release/ci/${{ env.RELEASE_PROJECT }}/background.json
+            .release/server-tests/**/containers.log
+            .release/server-tests/**/readiness.json
+            .release/server-tests/**/services.json
             test-results/release/
             playwright-report/release/
           include-hidden-files: true
