@@ -1,0 +1,132 @@
+# Standalone EC2 configuration. Never merge with development/local release Compose.
+x-logs: &logs
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-application: &application
+  image: ${RELEASE_IMAGE:?Use the tested ECR repository@sha256 digest}
+  platform: linux/amd64
+  env_file: ${SERVER_ENV_FILE:?Use scripts/server/compose.sh}
+  environment:
+    APP_ENV: production
+    APP_DEBUG: "false"
+    APP_URL: https://${SERVER_HOST:?Set the verified public hostname}
+    TRUSTED_PROXIES: ${SERVER_PROXY_IP:-172.29.110.2}
+    SESSION_SECURE_COOKIE: "true"
+    SESSION_HTTP_ONLY: "true"
+    SESSION_SAME_SITE: lax
+    SESSION_COOKIE: ${COMPOSE_PROJECT_NAME}_session
+    DB_CONNECTION: pgsql
+    DB_URL: ""
+    DB_HOST: postgres
+    DB_PORT: "5432"
+    QUEUE_CONNECTION: database
+    DB_QUEUE_RETRY_AFTER: "120"
+    SESSION_DRIVER: database
+    CACHE_STORE: database
+    LOG_CHANNEL: stderr
+  volumes:
+    - uploads:/var/www/html/storage/app
+  networks: [backend]
+  init: true
+  restart: unless-stopped
+  stop_grace_period: 90s
+  security_opt: [no-new-privileges:true]
+  logging: *logs
+
+services:
+  proxy:
+    image: caddy:2.11.7-alpine@sha256:eb4d35b7452d1ab6171fbdbe8d9275b2301dad6dad92115d91e19fb9b24d510f
+    environment:
+      SERVER_HOST: ${SERVER_HOST:?Set the verified public hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/server/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      ingress:
+        ipv4_address: ${SERVER_PROXY_IP:-172.29.110.2}
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    logging: *logs
+
+  postgres:
+    image: postgres:16-bookworm@sha256:e8a07d2c7579b038938cdba6c539e580e5001caf9ea203d397b5cc83e76bd938
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:?Set DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME:?Set DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Generate a server database password}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks: [backend]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    stop_grace_period: 60s
+    logging: *logs
+
+  web:
+    <<: *application
+    networks: [ingress, backend]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, php, -r, "exit(@file_get_contents('http://127.0.0.1:8080/ready') === false ? 1 : 0);"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  worker:
+    <<: *application
+    command: [php, artisan, 'queue:work', '--sleep=2', '--tries=3', '--timeout=70', '--memory=192', '--max-time=3600', '--no-interaction']
+    stop_signal: SIGTERM
+    depends_on:
+      web:
+        condition: service_healthy
+
+  scheduler:
+    <<: *application
+    command: [php, artisan, 'schedule:work', '--no-interaction']
+    stop_signal: SIGTERM
+    depends_on:
+      web:
+        condition: service_healthy
+
+  tools:
+    <<: *application
+    profiles: [tools]
+    restart: "no"
+    command: [php, artisan, list]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  mailpit:
+    image: axllent/mailpit:v1.31.5@sha256:94f6b70c1436defae6799d9ac7ff0eeff9540465b842026d5cdb018f1c0234ea
+    networks: [backend]
+    restart: unless-stopped
+    logging: *logs
+    # Initial demo mail capture only. No public SMTP or inbox port.
+
+networks:
+  ingress:
+    ipam:
+      config:
+        - subnet: ${SERVER_PROXY_SUBNET:-172.29.110.0/28}
+  backend:
+
+volumes:
+  postgres-data:
+  uploads:
+  caddy-data:
+  caddy-config:

@@ -18,6 +18,8 @@ return Application::configure(basePath: dirname(__DIR__))
         then: fn () => Route::get('/ready', ReadinessController::class)->name('readiness'),
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Trust configured proxy addresses for client IP and scheme only.
+        $middleware->trustProxies(headers: Request::HEADER_X_FORWARDED_FOR | Request::HEADER_X_FORWARDED_PROTO);
         $middleware->web(append: [HandleInertiaRequests::class, EncryptHistoryMiddleware::class]);
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('account'));

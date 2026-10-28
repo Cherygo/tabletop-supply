@@ -1,0 +1,10 @@
+{
+	# The admin API is unnecessary for this single-file deployment.
+	admin off
+}
+
+{$SERVER_HOST} {
+	encode zstd gzip
+	header X-Content-Type-Options nosniff
+	reverse_proxy web:8080
+}

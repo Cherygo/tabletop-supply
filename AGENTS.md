@@ -45,7 +45,8 @@ the actual setup. The plan describes future work, not implemented features.
   photography-led compositions (options 1 and 2): hero, selected products, then a
   featured banner. Preserve that implemented direction using `DESIGN.md`; source
   and shipping image provenance is documented in `docs/ASSETS.md`. Follow
-  `docs/IMPLEMENTATION_PLAN.md` for delivery order; AWS prerequisites are next.
+  `docs/IMPLEMENTATION_PLAN.md` for delivery order; Stage 11 server preparation is
+  in progress.
 - Filament 5.10.2/Livewire 4.4.7 administration is installed at `/admin`, with
   customer/admin policies and a separate compiled frontend. Manage products,
   categories, variants, images, kit eligibility, inventory and order fulfilment.
@@ -106,10 +107,18 @@ the actual setup. The plan describes future work, not implemented features.
   publisher/runtime policies, EC2 instance profile and seven-day untagged-image
   cleanup were applied manually and verified. The publisher role is actually
   named `TabbleSupplyPublisher`; its assumption/repository read passed. The
-  USD 25 monthly budget and 80%/100% actual alerts are verified; recipient
-  verification and credit/refund exclusions still need confirmation. Keep tagged
-  current/rollback images and use a temporary hostname initially. Do not launch
-  EC2 during this preparation. See `docs/STAGE10.md` for remaining checks.
+  USD 25 monthly budget and 80%/100% actual alerts are verified; the user confirmed
+  email verification and the saved charge-type filter excludes Credit/Refund.
+  Keep tagged current/rollback images and use a temporary hostname initially. Do not launch
+  EC2 during configuration preparation. See `docs/STAGE10.md` for verified
+  prerequisites.
+- Stage 11 part 1 adds standalone `compose.server.yaml`, private `.env.server`
+  initialization/validation and a Caddy HTTPS proxy. Only the proxy publishes
+  ports; application processes use one ECR digest, with exact private proxy trust
+  and secure cookies. Local/CI rehearsal uses isolated disposable server-test
+  volumes and an explicitly trusted internal CA. `docs/STAGE11.md` records the
+  later release/backup/recovery procedures and limits. No server is provisioned,
+  no image is pushed and no public certificate is issued by this step.
 - One application and one PostgreSQL database per environment. Start with database-backed
   sessions, cache, and queues; local file storage and log mail need no AWS account.
 - `compose.yaml` provides PostgreSQL and optional Mailpit; PHP, the queue worker,

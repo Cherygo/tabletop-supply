@@ -2,8 +2,9 @@
 
 Verified 27 October 2026. The user applied the IAM roles, instance profile and
 ECR lifecycle policy manually through the AWS console. Read-only CLI checks
-verified those settings and the monthly budget/alert thresholds. Stage 10 remains
-in progress pending budget email and cost-filter confirmation. No server has
+verified those settings and the monthly budget/alert thresholds. Stage 10 is
+complete after the final manual budget check: email verification was confirmed
+by the user and the saved API filter excludes Credit and Refund. No server has
 been launched; the creation commands below are references, not steps to repeat.
 
 ## Verified account setup
@@ -25,8 +26,9 @@ been launched; the creation commands below are references, not steps to repeat.
 - Verified active ECR cleanup: expire untagged images seven days after push.
   Tagged images are retained; the repository still contains zero images.
 - Verified `tabletop-supply-monthly`: monthly USD 25 cost budget using
-  `UnblendedCost`, with actual-cost alerts at 80% and 100%. Recipient email
-  verification and credit/refund exclusions were not independently confirmed.
+  `UnblendedCost`, with actual-cost alerts at 80% and 100%. The user confirms the
+  recipient email is verified. A subsequent API check with filter expressions
+  enabled verified `NOT RECORD_TYPE IN (Credit, Refund)`.
 - The user selected a temporary hostname for initial HTTPS. The actual hostname
   and DNS/control will be verified during Stage 11.
 
@@ -77,9 +79,10 @@ at 80% and 100%. Verify each recipient email using the AWS verification
 message/prompt. Add a forecast alert at 100% once sufficient history exists; AWS
 currently documents five weeks. Check the account/project scope and cost preview,
 including that credits/refunds are excluded. The budget now exists, with both
-actual thresholds verified; the API returned no explicit cost-type/filter
-configuration, so credit/refund exclusion remains a manual check. Budgets update
-with a delay and do not stop resources. $25 is a warning target, not a complete
+actual thresholds and the charge-type exclusions verified. In the current console,
+use **Budget scope → Filters → Charge type** to exclude **Credit** and **Refund**;
+the API reports a negated `RECORD_TYPE` filter rather than legacy CostTypes flags.
+Budgets update with a delay and do not stop resources. $25 is a warning target, not a complete
 cost allowance.
 
 References: [cost budget setup](https://docs.aws.amazon.com/cost-management/latest/userguide/create-cost-budget.html),
@@ -217,8 +220,9 @@ server and remain untested.
 
 The roles, registry and cleanup gates are satisfied. The initial temporary HTTPS
 hostname approach is selected; actual hostname/control and certificate issuance
-will be verified during Stage 11. Before closing Stage 10, confirm the budget
-recipient is verified and credits/refunds are excluded. Record the actual credit
-expiry/plan end date before provisioning. Stage 11 then launches the server and
+will be verified during Stage 11. The user confirmed budget email verification;
+a subsequent saved-budget API check verified credit/refund exclusions and
+unchanged thresholds. Stage 10 prerequisites are complete. Record the actual
+credit expiry/plan end date before provisioning. Stage 11 then launches the server and
 manually publishes the already-tested image, after rechecking artifact availability
 and current prices. GitHub Actions remains CI-only.

@@ -184,7 +184,7 @@ current run results before using an artifact; no automatic deployment is configu
 
 ## First AWS deployment
 
-### 10. In progress: set up the AWS account and deployment prerequisites
+### 10. Complete: set up the AWS account and deployment prerequisites
 
 This is the first point that needs the user's AWS account and billing decisions.
 Verify current plan/credit eligibility and price the selected region, instance,
@@ -205,11 +205,11 @@ records regional prices and the manually applied scoped IAM roles, EC2 instance
 profile and untagged-image cleanup rule. Publisher role `TabbleSupplyPublisher`
 was assumed successfully and could read the repository. Runtime policies/profile
 and active cleanup are verified. The USD 25 monthly budget has actual alerts at
-80% and 100%; recipient verification and credit/refund exclusions still need
-confirmation before closing this stage. A temporary HTTPS hostname is selected
+80% and 100%; the user confirmed email verification and the saved charge-type
+filter excludes credits/refunds. A temporary HTTPS hostname is selected
 as the initial approach, to be verified during Stage 11.
 
-### 11. Deploy the first cloud release deliberately
+### 11. In progress: deploy the first cloud release deliberately
 
 Provision one small EC2 instance with persistent EBS-backed PostgreSQL storage,
 restricted network access, and HTTPS. Configure runtime secrets, the stable
@@ -224,6 +224,14 @@ practise returning to the previous compatible application image.
 
 **Complete when:** the demo is reachable over HTTPS, survives process/instance
 restart, and has demonstrated backup restore and application rollback.
+
+Part 1 prepares standalone server Compose, digest-only application settings,
+private stable secrets, exact proxy trust and Caddy HTTPS with persistent TLS
+state. Offline safety checks and a local/CI internal-CA rehearsal exercise
+redirects, secure cookies, readiness and container replacement. See
+`docs/STAGE11.md` for prepared operations/recovery instructions and the remaining
+cloud checks. No EC2 instance, public hostname/certificate or ECR image has been
+created by this part.
 
 ### 12. Add continuous deployment
 
@@ -265,8 +273,10 @@ package compatibility and AWS details at implementation time. Completion gates
 determine readiness; this plan makes no calendar or cost guarantees.
 
 Stage 10 has verified the AWS account, budget thresholds, access roles, EC2
-profile, ECR and cleanup. Confirm the remaining budget email/cost settings before
-Stage 11 provisioning. Stage 9 validates and retains release images in CI. Stage 8 packages and verifies the application locally with
+profile, ECR, cleanup and budget email/cost settings. Stage 11 part 1 prepares
+the server configuration; instance provisioning remains a later part. Stage 9
+validates and retains release images in CI. Stage 8 packages and verifies the
+application locally with
 persistent volumes, backup/restore and compatible image rollback. Kits, coupons,
 protected administration and Stage 7 background work are implemented. Checkout is local and
 simulated, with Bulgaria/€5.00 shipping.
