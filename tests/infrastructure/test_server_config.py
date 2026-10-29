@@ -64,6 +64,13 @@ class ServerConfigurationTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             server.validate(self.config)
 
+    def test_web_address_cannot_collide_with_proxy_or_leave_the_subnet(self):
+        for address in ('172.29.110.2', '172.29.110.0', '172.29.110.15', '172.29.111.3'):
+            with self.subTest(address=address):
+                self.config['services']['web']['networks']['ingress']['ipv4_address'] = address
+                with self.assertRaises(ValueError):
+                    server.validate(self.config)
+
     def test_development_project_and_readable_secrets_are_rejected(self):
         self.environment['SERVER_PROJECT'] = 'tabletop-release'
         command = ['python3', str(ROOT / 'scripts/server/config.py'), 'check']

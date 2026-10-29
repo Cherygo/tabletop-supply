@@ -75,7 +75,11 @@ services:
 
   web:
     <<: *application
-    networks: [ingress, backend]
+    networks:
+      ingress:
+        # Reserve a different address even when web starts before the proxy.
+        ipv4_address: ${SERVER_WEB_IP:-172.29.110.3}
+      backend:
     depends_on:
       postgres:
         condition: service_healthy

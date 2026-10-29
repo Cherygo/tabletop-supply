@@ -23,7 +23,7 @@ export SERVER_ENV_FILE="$work/runtime.env"
 python3 scripts/server/config.py init \
     '988038089335.dkr.ecr.eu-north-1.amazonaws.com/tabletop-supply@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' \
     shop.example.test "$SERVER_ENV_FILE"
-export SERVER_PROXY_SUBNET=172.29.111.0/28 SERVER_PROXY_IP=172.29.111.2
+export SERVER_PROXY_SUBNET=172.29.111.0/28 SERVER_PROXY_IP=172.29.111.2 SERVER_WEB_IP=172.29.111.3
 SERVER_PROJECT="$project" python3 scripts/server/config.py check
 compose=(docker compose --env-file "$SERVER_ENV_FILE" -p "$project" -f compose.server.yaml -f tests/infrastructure/compose.server.yaml)
 cleanup() {
@@ -51,7 +51,9 @@ docker run --rm --network none -e SERVER_HOST=shop.example.test \
     "$proxy_image" caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 "${compose[@]}" up -d --wait --wait-timeout 120 postgres mailpit
 "${compose[@]}" run --rm --no-deps tools php artisan migrate --force --no-interaction
-"${compose[@]}" up -d --wait --wait-timeout 120 web worker scheduler proxy
+# Match first deployment: web must not consume the proxy's reserved address.
+"${compose[@]}" up -d --wait --wait-timeout 120 web worker scheduler
+"${compose[@]}" up -d --wait --wait-timeout 120 proxy
 for attempt in {1..30}; do
     if "${compose[@]}" exec -T proxy test -f /data/caddy/pki/authorities/local/root.crt; then break; fi
     sleep 1

@@ -38,13 +38,14 @@ container stdout/stderr only, not database/uploads, Mailpit memory or backups.
 
 The `ingress` Docker bridge joins proxy and web; `backend` joins application
 processes, database and mail capture. The proxy's fixed private IP defaults to
-`172.29.110.2` in `172.29.110.0/28`. Laravel trusts only that address for forwarded
-client IP and HTTPS scheme. Forwarded Host/port/prefix are ignored. Caddy matches
+`172.29.110.2` and web uses `172.29.110.3` in `172.29.110.0/28`. Both are
+explicit: otherwise starting web first can consume the proxy's address. Laravel
+trusts only the proxy address for forwarded client IP and HTTPS scheme. Forwarded Host/port/prefix are ignored. Caddy matches
 the configured hostname and sanitizes forwarded client headers by default.
 
 Check for subnet overlap with the eventual VPC, host routes and Docker networks
-before starting. Change `SERVER_PROXY_SUBNET` and `SERVER_PROXY_IP` together if
-needed. Both networks permit outbound connections (certificate issuance and
+before starting. Change `SERVER_PROXY_SUBNET`, `SERVER_PROXY_IP` and
+`SERVER_WEB_IP` together if needed. Both networks permit outbound connections (certificate issuance and
 future SMTP); `backend` is not an Internet ingress boundary by itself. Instance
 security groups, no published backend ports and host access restrictions remain
 required. Do not expose port 8080 or attach untrusted containers to these networks.
@@ -185,7 +186,9 @@ and client-IP handling, spoofed headers and unchanged default local HTTP behavio
 The rehearsal uses a generated `tabletop-server-test-*` project, its own database
 and volumes, and loopback ports 18082/18443. It uses the already-built application
 image with a test-only override and Caddy's internal CA. curl trusts the generated
-root explicitly; there is no skipped certificate verification. It checks HTTP
+root explicitly; there is no skipped certificate verification. It starts
+web/worker/scheduler before creating the proxy, matching the first deployment
+sequence that exposed an automatic-address collision. It checks HTTP
 redirects, HTTPS readiness, secure session cookies, forwarded-header handling and
 web/proxy replacement with persistent certificate trust. Only volumes created for
 that new test project are removed. Test environment files/cookies are removed;
@@ -212,3 +215,18 @@ part is reported complete.
 - [Caddy automatic HTTPS prerequisites](https://caddyserver.com/docs/automatic-https)
 - [Docker Compose networking](https://docs.docker.com/compose/how-tos/networking/)
 - [Laravel trusted proxies](https://laravel.com/framework/docs/13.x/requests#configuring-trusted-proxies)
+
+## Startup address collision recovery
+
+The first EC2 attempt reached a healthy database and web/worker/scheduler, but
+proxy startup failed with `Address already in use`. Network inspection showed
+web had automatically taken `172.29.110.2`, reserved in configuration for proxy.
+The fix gives web its own fixed ingress address (`172.29.110.3`), validates that
+the two addresses are distinct, and rehearses web-before-proxy startup in CI.
+
+For an already initialized deployment, update only the reviewed Compose and
+configuration-validator files, holding the deployment lock. Stop worker and
+scheduler, recreate web with its new address, then restart worker/scheduler and
+start proxy. Verify readiness and HTTPS. Preserve the private environment and all
+volumes; do not rerun initialization, migrations, seeding or `down --volumes`.
+No application image rebuild or registry push is needed for this configuration fix.

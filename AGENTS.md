@@ -114,7 +114,8 @@ the actual setup. The plan describes future work, not implemented features.
   prerequisites.
 - Stage 11 part 1 adds standalone `compose.server.yaml`, private `.env.server`
   initialization/validation and a Caddy HTTPS proxy. Only the proxy publishes
-  ports; application processes use one ECR digest, with exact private proxy trust
+  ports; web and proxy have distinct fixed ingress IPs so startup order cannot
+  consume the trusted proxy address. Application processes use one ECR digest, with exact private proxy trust
   and secure cookies. Local/CI rehearsal uses isolated disposable server-test
   volumes and an explicitly trusted internal CA. `docs/STAGE11.md` records the
   later release/backup/recovery procedures and limits. No server is provisioned,

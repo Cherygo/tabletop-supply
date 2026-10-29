@@ -50,6 +50,8 @@ def validate(config):
     proxy = services['proxy']['networks']['ingress']['ipv4_address']
     address = ipaddress.ip_address(proxy)
     require(ingress.is_private and address in ingress and address not in (ingress.network_address, ingress.broadcast_address), 'Proxy IP must be a usable address in the private ingress subnet.')
+    web = ipaddress.ip_address(services['web']['networks']['ingress']['ipv4_address'])
+    require(web in ingress and web not in (ingress.network_address, ingress.broadcast_address, address), 'Web must have its own usable address in the ingress subnet.')
     for name in ('web', 'worker', 'scheduler', 'tools'):
         service = services[name]
         require(IMAGE.fullmatch(service['image']), 'Application images must use the tested ECR digest.')
