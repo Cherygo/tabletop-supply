@@ -56,18 +56,18 @@ class CartManager
         DB::transaction(function () use ($cart, $quantities): void {
             $locked = Cart::whereKey($cart->id)->lockForUpdate()->firstOrFail();
             $variants = ProductVariant::with('product')->whereIn('id', array_keys($quantities))->orderBy('id')->sharedLock()->get()->keyBy('id');
+            $lines = $locked->items()->whereIn('product_variant_id', array_keys($quantities))->get()->keyBy('product_variant_id');
             $totals = [];
             foreach ($quantities as $variantId => $quantity) {
                 $variant = $variants->get($variantId);
                 if (! $variant) {
                     throw ValidationException::withMessages(['variant_id' => 'This variant is no longer available.']);
                 }
-                $line = $locked->items()->where('product_variant_id', $variantId)->first();
-                $totals[$variantId] = ($line?->quantity ?? 0) + $quantity;
+                $totals[$variantId] = ($lines->get($variantId)?->quantity ?? 0) + $quantity;
                 $this->validateSelection($variant, $totals[$variantId]);
             }
             foreach ($totals as $variantId => $totalQuantity) {
-                $locked->items()->updateOrCreate(['product_variant_id' => $variantId], ['quantity' => $totalQuantity]);
+                $this->setLineQuantity($locked, $lines->get($variantId), $variantId, $totalQuantity);
             }
         }, 3);
     }
@@ -88,6 +88,12 @@ class CartManager
             Cart::whereKey($item->cart_id)->lockForUpdate()->firstOrFail();
             CartItem::whereKey($item->id)->delete();
         }, 3);
+    }
+
+    /** Callers hold the parent cart lock, so the preloaded line is current. */
+    private function setLineQuantity(Cart $cart, ?CartItem $line, int $variantId, int $quantity): void
+    {
+        $line ? $line->update(['quantity' => $quantity]) : $cart->items()->create(['product_variant_id' => $variantId, 'quantity' => $quantity]);
     }
 
     private function validateSelection(ProductVariant $variant, int $quantity): void
@@ -124,8 +130,9 @@ class CartManager
                 return false;
             }
             $adjusted = false;
+            $lines = $account->items()->get()->keyBy('product_variant_id');
             foreach ($guest->items()->with('variant.product')->get() as $line) {
-                $existing = $account->items()->where('product_variant_id', $line->product_variant_id)->first();
+                $existing = $lines->get($line->product_variant_id);
                 $requested = ($existing?->quantity ?? 0) + $line->quantity;
                 $quantity = min($requested, self::MAX_QUANTITY);
                 $variant = $line->variant;
@@ -133,7 +140,7 @@ class CartManager
                     $quantity = min($quantity, $variant->stock_quantity);
                 }
                 $adjusted = $adjusted || $quantity !== $requested;
-                $account->items()->updateOrCreate(['product_variant_id' => $line->product_variant_id], ['quantity' => $quantity]);
+                $this->setLineQuantity($account, $existing, $line->product_variant_id, $quantity);
             }
             $guest->delete();
 
