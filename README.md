@@ -352,6 +352,11 @@ PHPUnit forces PostgreSQL and `tabletop_supply_test`, and clears `DB_URL`. Host,
 port, username, and password come from `.env` or the process environment. Never
 point this test database at shared or production data. Database feature tests use
 Laravel's `RefreshDatabase` trait on that isolated database, including PostgreSQL constraints and JSONB round trips.
+Race and real-queue tests need committed rows, so they use `Tests\Support\CommittedDatabase`:
+the schema is migrated once per run and emptied after each test, while
+`MigrationRollbackTest` checks the full rollback/re-migration path. PHPUnit sets
+`AUTH_TIMEBOX_DURATION=0` so failed sign-ins skip Laravel's 200 ms anti-enumeration
+delay; never set it outside tests.
 
 Verify migrations on the dedicated test database outside PHPUnit with:
 
@@ -365,8 +370,10 @@ product pages and variant selection, seed repeatability, JSONB, foreign keys,
 unique SKUs, and nonnegative stock/prices. Account/cart coverage includes password
 reset, rate limits, ownership, cookie persistence, merge-once behavior, server
 pricing, stock validation, and simultaneous additions from separate PostgreSQL
-connections. The concurrency test uses `tests/Support/cart-writer.php` and
-committed test records; it requires `proc_open` in the PHP test runtime. Checkout, concurrent inventory changes, kit eligibility and all-or-nothing kit
+connections. Race tests run `tests/Support/writer.php` in separate processes
+through `Tests\Support\RunsConcurrentWriters`: one writer holds a row lock until
+PostgreSQL reports the competing writer waiting for it, so each race genuinely
+contends. They require `proc_open` in the PHP test runtime. Checkout, concurrent inventory changes, kit eligibility and all-or-nothing kit
 additions are also covered. Admin tests cover role enforcement, uploads, EUR entry,
 kit eligibility, immutable receipts, fulfil/cancel transitions, adjustment retries,
 and separate-process adjustment/checkout and fulfil/cancel races. Coupon

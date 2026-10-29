@@ -114,4 +114,17 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Authentication Timebox
+    |--------------------------------------------------------------------------
+    |
+    | Failed sign-ins and reset-link requests take at least this many
+    | microseconds, so response time does not reveal which accounts exist.
+    | PHPUnit sets zero; keep the default everywhere else.
+    |
+    */
+
+    'timebox_duration' => (int) env('AUTH_TIMEBOX_DURATION', 200000),
+
 ];
