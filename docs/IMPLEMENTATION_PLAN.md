@@ -233,6 +233,15 @@ redirects, secure cookies, readiness and container replacement. See
 cloud checks. No EC2 instance, public hostname/certificate or ECR image has been
 created by this part.
 
+A manual EC2 release is now live at
+`https://tabletop-13-62-106-196.sslip.io`. The tested main image `b850c72b` was
+published/pulled by digest and initialized once. Network fix `a326b85` recovered
+the first proxy startup. Public HTTPS/readiness, basic route responses and
+scheduler invocation are verified. Cloud customer/admin flows, actual background
+work, restart persistence, off-instance restore and compatible image rollback
+remain; this stage is not complete. Exact identity and teardown inventory are in
+`docs/STAGE11.md`.
+
 ### 12. Add continuous deployment
 
 Connect GitHub Actions to AWS using OIDC and narrowly scoped temporary credentials.
@@ -274,7 +283,8 @@ determine readiness; this plan makes no calendar or cost guarantees.
 
 Stage 10 has verified the AWS account, budget thresholds, access roles, EC2
 profile, ECR, cleanup and budget email/cost settings. Stage 11 part 1 prepares
-the server configuration; instance provisioning remains a later part. Stage 9
+the server configuration. EC2 and public HTTPS are now running; cloud journey,
+background-job, persistence and recovery checks remain. Stage 9
 validates and retains release images in CI. Stage 8 packages and verifies the
 application locally with
 persistent volumes, backup/restore and compatible image rollback. Kits, coupons,
@@ -282,7 +292,8 @@ protected administration and Stage 7 background work are implemented. Checkout i
 simulated, with Bulgaria/€5.00 shipping.
 Carts do not reserve stock; successful checkout deducts inventory atomically,
 and cancellation restores it once. AWS IAM/ECR prerequisites and budget alerts
-are configured; no server has been launched and no cloud application is deployed.
+are configured; a manually deployed cloud demo is live, with Stage 11
+verification still in progress.
 
 ## Verified deployment references
 
