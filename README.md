@@ -443,6 +443,9 @@ packages and verifies release containers, persistent storage, backup/restore and
 compatible image replacement locally. Stage 9 adds release image/runtime checks
 and retained image archives to CI. Stage 10 prepares the AWS account, budget,
 roles, ECR and hostname plan. Stage 11 part 1 prepares separate server Compose,
-private secrets, proxy trust and a local HTTPS rehearsal. No EC2 deployment has
-started. Development remains local; follow the sequence and
-completion gates in `docs/IMPLEMENTATION_PLAN.md` before provisioning AWS.
+private secrets, proxy trust and a local HTTPS rehearsal. A manual EC2 release
+is now live at https://tabletop-13-62-106-196.sslip.io (fictional products and
+simulated checkout). Public HTTPS/readiness are verified; cloud shopping,
+background-job, restart and recovery checks remain. See `docs/STAGE11.md` for
+release identity, resource inventory and verification limits. Development remains
+local and GitHub Actions remains CI-only.

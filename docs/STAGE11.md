@@ -2,10 +2,10 @@
 
 ## Part 1: prepared configuration, no cloud deployment
 
-Prepared 28 October 2026. Only the configuration and local/CI rehearsal in this
-section are implemented. No EC2 instance, public address, DNS record, certificate
-or registry image is created by these files. Later parts still require pricing,
-credit/plan expiry checks and the user's guided console setup.
+Part 1 was prepared 28 October 2026 without provisioning resources. The user
+subsequently completed the guided AWS and server setup. The cloud deployment
+record below distinguishes verified results from the remaining Stage 11 checks.
+Configuration files and CI themselves do not provision or deploy AWS resources.
 
 Stage 10's final budget check passed: `tabletop-supply-monthly` uses a USD 25
 monthly limit, UnblendedCost and `NOT RECORD_TYPE IN (Credit, Refund)`, with
@@ -230,3 +230,81 @@ scheduler, recreate web with its new address, then restart worker/scheduler and
 start proxy. Verify readiness and HTTPS. Preserve the private environment and all
 volumes; do not rerun initialization, migrations, seeding or `down --volumes`.
 No application image rebuild or registry push is needed for this configuration fix.
+
+## Verified cloud deployment — 29 October 2026
+
+The user performed console changes, package installation, image publishing/pull,
+file transfer, private configuration initialization and first startup. The agent
+verified AWS configuration and executed read-only server checks through SSM.
+Continue the guided manual workflow; no GitHub OIDC deployment is configured.
+
+### Resource and release identity
+
+- Region/account: `eu-north-1` / `988038089335`.
+- EC2: `tabletop-supply-demo`, `i-0cbc6b61ba83481fc`, `t3.small`, Ubuntu 24.04
+  x86_64, Standard CPU credits, IMDSv2 required with hop limit 1.
+- Runtime instance profile: `TabletopSupplyRuntime`; SSM is online. The server's
+  AWS CLI 2.35.21 uses the instance role, with no configured permanent access keys.
+- Docker 29.9.2 / Compose 5.6.1; Docker enabled at boot. Deployment directory
+  `/opt/tabletop-supply` belongs to `ssm-user:ssm-user` with mode 750.
+- Root EBS: `vol-009395f16c821da71`, encrypted 30 GiB gp3, baseline 3,000 IOPS /
+  125 MiB/s. DeleteOnTermination is false and instance termination protection is
+  enabled. Retention does not replace off-instance backups.
+- Security group `sg-0971ec2b111c43942` (`tabletop-supply-web`) allows incoming
+  TCP 80/443 only; outbound access retains the default rule.
+- Elastic IP `13.62.106.196`, allocation `eipalloc-048e3e88427dff63a`, association
+  `eipassoc-01c3fc87bdbfec438`, replaces the initial ephemeral address.
+- Temporary hostname: `tabletop-13-62-106-196.sslip.io`. DNS was checked both
+  locally and on EC2. The third-party DNS service maps the embedded IP; no domain
+  ownership or Route 53 hosted zone was established.
+- Application source: main merge `b850c72b881035ac9b1fb3a3df5cfae1d112a7cb`,
+  tested by [CI run 40676832328](https://github.com/Cherygo/tabletop-supply/actions/runs/40676832328).
+- Deployed image:
+  `988038089335.dkr.ecr.eu-north-1.amazonaws.com/tabletop-supply@sha256:fb47d6a71d192cb52c420a75f4e07158e716b4d4e20beda8d13ec7b564260186`.
+  The registry configuration digest matches CI's
+  `sha256:9b813c4d957b6a3cf94f553e3a9d155429ba982070a8850dc15067eccb6c78bb`.
+  It was downloaded, verified, published and pulled without rebuilding on EC2.
+- Server configuration includes network fix `a326b85` (PR #5, merged). Only
+  Compose and the validator were patched on EC2; the application image stayed
+  unchanged. The private `.env.server` was generated once with mode 600 and was
+  not copied into Git, the image, deployment bundle or SSM command parameters.
+
+### Observed behavior and remaining work
+
+After the address-collision recovery, public HTTPS `/ready` returned 200 with
+all checks true. HTTP redirects to HTTPS with 308. Public `/`, `/catalog` and
+`/login` returned 200. Certificate hostname/chain validation passed with TLS 1.3;
+the certificate observed at this check expires 27 January 2027. Future renewal
+has not yet been exercised. Web uses ingress `.3` and proxy `.2`; only proxy has
+published ports. PostgreSQL, mail capture, web, worker and scheduler are running.
+The scheduler log shows a completed `background:dispatch` invocation. That does
+not yet prove queued email/WebP processing on EC2.
+
+The initial migration and fictional catalogue/coupon seed completed before the
+proxy failure. Recovery recreated web and resumed background processes/proxy,
+without reseeding, migrating again or deleting volumes. Cached ECR credentials
+were checked after logout: zero registry logins remained in the temporary Docker
+configuration under `/run/tabletop-ecr-auth`.
+
+Stage 11 remains incomplete: verify customer/admin journeys and actual background
+jobs; test container and instance restart persistence; implement and exercise the
+server backup/isolated restore adapter and compatible application rollback. No
+cloud admin account or permanent backup schedule has been created by these steps.
+Email currently goes to private Mailpit, not an external recipient. Current
+credit balance/expiry remains an account-console check before further spending.
+
+### Teardown inventory
+
+Before teardown, verify the off-instance backup and retain APP_KEY, private
+settings, uploads and image identities. Then disable termination protection and
+terminate the intended instance only. Its root disk is deliberately retained;
+remove `vol-009395f16c821da71` explicitly only after recovery/data-retention review.
+Release Elastic IP allocation `eipalloc-048e3e88427dff63a` when the demo no longer
+needs its address. Stopped compute does not release that address or its charges.
+A released address also makes the IP-derived hostname unsafe to keep using.
+
+Review ECR tags deliberately after confirming no current/rollback deployment
+needs them; the untagged-only lifecycle rule does not delete tagged releases.
+Review any later snapshots/backups separately. Keep budget alerts until resource
+cleanup and subsequent billing have been checked. Do not delete the AWS-managed
+owner role or shared/default VPC resources as part of this project's teardown.

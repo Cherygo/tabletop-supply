@@ -120,6 +120,15 @@ the actual setup. The plan describes future work, not implemented features.
   volumes and an explicitly trusted internal CA. `docs/STAGE11.md` records the
   later release/backup/recovery procedures and limits. No server is provisioned,
   no image is pushed and no public certificate is issued by this step.
+- Stage 11 manual cloud deployment is live at
+  `https://tabletop-13-62-106-196.sslip.io` on EC2 `i-0cbc6b61ba83481fc`.
+  ECR image source remains `b850c72b`, with digest and resource inventory in
+  `docs/STAGE11.md`; network fix `a326b85` was applied separately. HTTPS/readiness,
+  route responses and scheduler invocation are verified. Customer/admin flows,
+  actual background jobs, instance restart, off-instance restore and rollback
+  remain unverified on EC2. Continue guided manual cloud changes and read-only
+  SSM verification; no automatic deployment is configured. Preserve the server's
+  private settings, data volumes, retained EBS and Elastic IP.
 - One application and one PostgreSQL database per environment. Start with database-backed
   sessions, cache, and queues; local file storage and log mail need no AWS account.
 - `compose.yaml` provides PostgreSQL and optional Mailpit; PHP, the queue worker,
