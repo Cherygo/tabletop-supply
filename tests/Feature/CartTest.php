@@ -40,6 +40,15 @@ class CartTest extends TestCase
         $this->assertSame(10, $variant->fresh()->stock_quantity);
     }
 
+    public function test_mini_cart_lines_load_only_on_partial_request(): void
+    {
+        $variant = ProductVariant::factory()->create(['price_minor' => 1200, 'stock_quantity' => 5]);
+        $this->post(route('cart.store'), ['variant_id' => $variant->id, 'quantity' => 2])->assertSessionHasNoErrors();
+        $this->get(route('home'))->assertInertia(fn (Assert $page) => $page->missing('miniCart')->where('cartQuantity', 2));
+        $this->get(route('home'))->assertInertia(fn (Assert $page) => $page->reloadOnly('miniCart', fn (Assert $reload) => $reload
+            ->where('miniCart.quantity', 2)->where('miniCart.subtotal_minor', 2400)->where('miniCart.items.0.variant_id', $variant->id)));
+    }
+
     public function test_guest_cart_survives_session_expiry_using_its_encrypted_http_only_cookie(): void
     {
         $variant = ProductVariant::factory()->create();

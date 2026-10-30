@@ -4,7 +4,9 @@ namespace App\Http\Middleware;
 
 use App\Models\RestockSubscription;
 use App\Services\CartManager;
+use App\Support\CartData;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -42,6 +44,7 @@ class HandleInertiaRequests extends Middleware
             'appName' => config('app.name'),
             'auth' => ['user' => fn () => $request->user()?->only('id', 'name', 'email')],
             'cartQuantity' => fn () => app(CartManager::class)->current($request)?->items()->sum('quantity') ?? 0,
+            'miniCart' => Inertia::optional(fn () => CartData::from(app(CartManager::class)->current($request))),
             'restockVariantIds' => fn () => $request->user() ? RestockSubscription::where('user_id', $request->user()->id)->whereNull('cancelled_at')->whereNull('notified_at')->pluck('product_variant_id') : [],
             'flash' => ['status' => fn () => $request->session()->get('status'), 'toast' => fn () => $request->session()->get('toast')],
             'storeRoutes' => [
