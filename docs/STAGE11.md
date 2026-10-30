@@ -311,9 +311,34 @@ Private local evidence references include SSM commands
 
 Server-specific backup and isolated recovery tooling is described in
 [SERVER_RECOVERY.md](SERVER_RECOVERY.md). It is prepared/tested separately from
-production execution. Stage 11 remains incomplete until an off-instance copy of
-a real server backup has been restored and inspected, and a compatible
-application rollback has been exercised. No permanent backup schedule exists.
+production execution.
+
+The first production backup completed at `20261030T222911Z`, in
+`.release/server-backups/20261030T222911Z-qs4vrz38` on EC2. Read-only verification
+confirmed valid checksums, directory mode 700, file modes 600, resumed application
+services and passing public HTTPS readiness. Its private transport archive was
+copied through an authenticated SSM tunnel to the local recovery checkout. The
+1,666,266-byte archive matched SHA-256
+`6eef9b8dd90810f01e20f492478bdf209fdfe681abc25f8c51278c695828d330`.
+The temporary SSM tunnel was terminated after download.
+
+The first restore attempt safely refused before creating target resources:
+Docker Desktop included null `OnBuild`/`Volumes` inspection fields that EC2's
+classic engine omitted. Filesystem layers, platform and all other image settings
+matched. The compatibility fix normalizes only those absent/null fields and
+accepts existing format-1 fingerprint representations; meaningful image changes
+remain rejected. The original backup/archive was not edited.
+
+The real off-instance archive then restored into local project
+`tabletop-recovery-stage11`, at `http://localhost:18081`. Readiness and direct
+checks verified the €29.00 order (fulfilled at backup time), administrator access,
+one inventory adjustment (SKU stock 8), two completed imports with one test SKU,
+original PNG and both WebPs, preserved APP_KEY and sent-delivery history.
+There were zero pending/failed jobs at that check. Only PostgreSQL, private
+Mailpit, web and the loopback preview relay were running; no worker/scheduler.
+The production image, settings and data volumes were unchanged by local restore.
+Manual browser inspection of the restored copy remains available. No permanent
+backup schedule exists. Stage 11 still requires compatible application rollback.
 Email currently goes to private Mailpit, not an external recipient. Current
 credit balance/expiry remains an account-console check before further spending.
 

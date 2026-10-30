@@ -119,7 +119,11 @@ and infrastructure images referenced by the manifest must already be local;
 restore never pulls or builds them. Pull the application digest from ECR using
 the existing scoped publisher procedure if needed. A local alias is accepted
 with `--image`, but its complete image configuration and filesystem identity
-must match the archived image.
+must match the archived image. Docker engines may omit or add null `OnBuild`
+and `Volumes` inspection fields; identity normalizes only those absent/null
+representations. Existing format-1 fingerprints remain accepted across that
+conversion. Nonempty settings, every other configuration field, platform and
+filesystem layers must still match.
 
 ```sh
 python3 scripts/server/recovery.py unpack \

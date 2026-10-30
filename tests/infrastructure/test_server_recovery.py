@@ -41,6 +41,51 @@ class RecoverySafetyTest(unittest.TestCase):
         for path in self.backup.iterdir():
             path.chmod(0o600)
 
+    def image_fixture(self):
+        return {'Config': {'Cmd': ['apache2-foreground'], 'Env': ['APP_ENV=production'],
+                           'User': '1000', 'Entrypoint': ['release-entrypoint']},
+                'RootFS': {'Type': 'layers', 'Layers': ['sha256:' + 'a' * 64]},
+                'Os': 'linux', 'Architecture': 'amd64'}
+
+    def test_classic_and_containerd_inspect_metadata_have_same_identity(self):
+        classic = self.image_fixture()
+        desktop = json.loads(json.dumps(classic))
+        desktop['Config'].update(OnBuild=None, Volumes=None)
+        with patch.object(recovery, 'image_content', side_effect=[classic, desktop]):
+            self.assertEqual(recovery.image_identity('classic'), recovery.image_identity('desktop'))
+
+    def test_existing_backups_keep_all_absent_null_fingerprints_compatible(self):
+        content = self.image_fixture()
+        with patch.object(recovery, 'image_content', return_value=content):
+            candidates = recovery.compatible_image_identities('fixture')
+        self.assertEqual(4, len(candidates))
+        for on_build in (False, True):
+            for volumes in (False, True):
+                config = dict(content['Config'])
+                if on_build:
+                    config['OnBuild'] = None
+                if volumes:
+                    config['Volumes'] = None
+                self.assertIn(recovery.fingerprint({**content, 'Config': config}), candidates)
+
+    def test_meaningful_config_filesystem_and_platform_changes_still_fail(self):
+        baseline = self.image_fixture()
+        expected = recovery.fingerprint(baseline)
+        changes = [('Config', 'OnBuild', ['RUN echo changed']),
+                   ('Config', 'Volumes', {'/data': {}}),
+                   ('Config', 'Cmd', ['different-command']),
+                   ('Config', 'Env', ['APP_ENV=local']),
+                   ('Config', 'User', '0'),
+                   ('Config', 'Entrypoint', ['different-entrypoint']),
+                   ('RootFS', 'Layers', ['sha256:' + 'b' * 64]),
+                   (None, 'Architecture', 'arm64')]
+        for section, key, value in changes:
+            with self.subTest(section=section, key=key):
+                changed = json.loads(json.dumps(baseline))
+                (changed[section] if section else changed)[key] = value
+                with patch.object(recovery, 'image_content', return_value=changed):
+                    self.assertNotIn(expected, recovery.compatible_image_identities('changed'))
+
     def test_valid_private_backup(self):
         self.assertEqual(1, recovery.verify(self.backup)['format'])
 
@@ -109,7 +154,7 @@ class RecoverySafetyTest(unittest.TestCase):
         manifest = {'format': 1, 'application_image': 'fixture', 'image_identity': 'identity',
                     'postgres_image': 'postgres', 'mailpit_image': 'mailpit', 'proxy_image': 'proxy'}
         with patch.object(recovery, 'verify', return_value=manifest), \
-                patch.object(recovery, 'image_identity', return_value='identity'), \
+                patch.object(recovery, 'compatible_image_identities', return_value={'identity'}), \
                 patch.object(recovery, 'output', side_effect=['[]', '[]', '[]', 'existing-volume']), \
                 patch.object(recovery, 'run') as run:
             with self.assertRaisesRegex(ValueError, 'already has resources'):
@@ -129,7 +174,7 @@ class RecoverySafetyTest(unittest.TestCase):
     def test_different_image_content_is_rejected_before_creating_resources(self):
         with patch.object(recovery, 'verify', return_value={
             'application_image': 'fixture', 'image_identity': 'expected'
-        }), patch.object(recovery, 'image_identity', return_value='different'), \
+        }), patch.object(recovery, 'compatible_image_identities', return_value={'different'}), \
                 patch.object(recovery, 'output') as output:
             with self.assertRaisesRegex(ValueError, 'differs'):
                 recovery.restore(self.backup, 'tabletop-recovery-safety-test', 18081)
