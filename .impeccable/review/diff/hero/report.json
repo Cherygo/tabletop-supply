@@ -1,0 +1,2507 @@
+{
+  "tool": "comp-diff",
+  "version": 1,
+  "createdAt": "2026-10-30T19:59:26.317Z",
+  "label": "hero-repro",
+  "comp": ".impeccable/mocks/decision/redesign/r1/pick.png",
+  "build": ".impeccable/review/hero-repro.png",
+  "spec": ".impeccable/build/spec.json",
+  "compSize": "1536x1024",
+  "buildSize": "1536x1024",
+  "align": "top",
+  "overall": 0.525,
+  "verdict": "contradicted",
+  "scores": {
+    "overall": 0.525,
+    "structure": 0.243,
+    "color": 0.6672,
+    "colorIntersection": 0.4317,
+    "paletteMatch": 0.794,
+    "detail": 0.5792,
+    "detailRaw": 0.5896,
+    "detailAdded": 0.0208,
+    "bands": 0.856
+  },
+  "palette": {
+    "comp": [
+      {
+        "hex": "#bfb5aa",
+        "coverage": 0.6011
+      },
+      {
+        "hex": "#d4a12e",
+        "coverage": 0.1244
+      },
+      {
+        "hex": "#837361",
+        "coverage": 0.1237
+      },
+      {
+        "hex": "#162a3b",
+        "coverage": 0.0578
+      },
+      {
+        "hex": "#111010",
+        "coverage": 0.0472
+      },
+      {
+        "hex": "#0a3737",
+        "coverage": 0.0458
+      }
+    ],
+    "build": [
+      {
+        "hex": "#bcafa1",
+        "coverage": 0.5837
+      },
+      {
+        "hex": "#dea847",
+        "coverage": 0.1848
+      },
+      {
+        "hex": "#27424f",
+        "coverage": 0.0857
+      },
+      {
+        "hex": "#7f6f5e",
+        "coverage": 0.0734
+      },
+      {
+        "hex": "#d3d0bf",
+        "coverage": 0.0456
+      },
+      {
+        "hex": "#554940",
+        "coverage": 0.0268
+      }
+    ]
+  },
+  "regions": [
+    {
+      "id": "demo-strip",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.0273,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.4834,
+        "structure": 0.8765,
+        "color": 0.4116,
+        "colorIntersection": 0.0687,
+        "paletteMatch": 0.5962,
+        "detail": 0.0551,
+        "detailRaw": 0.1072,
+        "detailAdded": 0.1042,
+        "bands": 0.4
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 24,
+          "y": 7,
+          "w": 1488,
+          "h": 21
+        },
+        "build": {
+          "x": 643,
+          "y": 8,
+          "w": 251,
+          "h": 12
+        }
+      }
+    },
+    {
+      "id": "demo-text",
+      "x": 0.013,
+      "y": 0.0039,
+      "w": 0.1771,
+      "h": 0.0195,
+      "kind": "text",
+      "score": {
+        "overall": 0.5031,
+        "structure": 0.7338,
+        "color": 0.3481,
+        "colorIntersection": 0.0662,
+        "paletteMatch": 0.4999,
+        "detail": 0.0609,
+        "detailRaw": 0.0609,
+        "detailAdded": 0,
+        "bands": 0.4
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 4,
+          "y": 3,
+          "w": 263,
+          "h": 14
+        },
+        "build": null
+      }
+    },
+    {
+      "id": "shipping-text",
+      "x": 0.8438,
+      "y": 0.0039,
+      "w": 0.1432,
+      "h": 0.0195,
+      "kind": "text",
+      "score": {
+        "overall": 0.4826,
+        "structure": 0.7054,
+        "color": 0.3207,
+        "colorIntersection": 0.0227,
+        "paletteMatch": 0.4811,
+        "detail": 0.0651,
+        "detailRaw": 0.0651,
+        "detailAdded": 0,
+        "bands": 0.4
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 4,
+          "y": 3,
+          "w": 212,
+          "h": 14
+        },
+        "build": null
+      }
+    },
+    {
+      "id": "wordmark",
+      "x": 0.0234,
+      "y": 0.0391,
+      "w": 0.2552,
+      "h": 0.0469,
+      "kind": "text",
+      "score": {
+        "overall": 0.3655,
+        "structure": 0.2477,
+        "color": 0.5154,
+        "colorIntersection": 0.1418,
+        "paletteMatch": 0.7165,
+        "detail": 0.5489,
+        "detailRaw": 0.6114,
+        "detailAdded": 0.125,
+        "bands": 0.3048
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 1,
+          "y": 6,
+          "w": 389,
+          "h": 35
+        },
+        "build": {
+          "x": 17,
+          "y": 12,
+          "w": 340,
+          "h": 33
+        }
+      }
+    },
+    {
+      "id": "nav-catalog",
+      "x": 0.3086,
+      "y": 0.0488,
+      "w": 0.0586,
+      "h": 0.0273,
+      "kind": "control",
+      "score": {
+        "overall": 0.4524,
+        "structure": 0.456,
+        "color": 0.5986,
+        "colorIntersection": 0.1254,
+        "paletteMatch": 0.8533,
+        "detail": 0.1888,
+        "detailRaw": 0.2721,
+        "detailAdded": 0.1667,
+        "bands": 0
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 3,
+          "y": 7,
+          "w": 81,
+          "h": 17
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 84,
+          "h": 28
+        }
+      }
+    },
+    {
+      "id": "search",
+      "x": 0.3971,
+      "y": 0.042,
+      "w": 0.3626,
+      "h": 0.04,
+      "kind": "control",
+      "score": {
+        "overall": 0.581,
+        "structure": 0.8311,
+        "color": 0.4999,
+        "colorIntersection": 0.2053,
+        "paletteMatch": 0.6586,
+        "detail": 0.1599,
+        "detailRaw": 0.2589,
+        "detailAdded": 0.1979,
+        "bands": 0.3333
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 557,
+          "h": 41
+        },
+        "build": {
+          "x": 0,
+          "y": 2,
+          "w": 530,
+          "h": 39
+        }
+      }
+    },
+    {
+      "id": "signin",
+      "x": 0.819,
+      "y": 0.0488,
+      "w": 0.0586,
+      "h": 0.0273,
+      "kind": "control",
+      "score": {
+        "overall": 0.5049,
+        "structure": 0.4386,
+        "color": 0.7009,
+        "colorIntersection": 0.4381,
+        "paletteMatch": 0.8424,
+        "detail": 0.3113,
+        "detailRaw": 0.3843,
+        "detailAdded": 0.1458,
+        "bands": 0.4667
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 3,
+          "y": 3,
+          "w": 83,
+          "h": 21
+        },
+        "build": {
+          "x": 2,
+          "y": 11,
+          "w": 88,
+          "h": 16
+        }
+      }
+    },
+    {
+      "id": "cart",
+      "x": 0.9036,
+      "y": 0.0459,
+      "w": 0.0742,
+      "h": 0.0332,
+      "kind": "control",
+      "score": {
+        "overall": 0.4714,
+        "structure": 0.3435,
+        "color": 0.7252,
+        "colorIntersection": 0.5201,
+        "paletteMatch": 0.8356,
+        "detail": 0.3151,
+        "detailRaw": 0.4037,
+        "detailAdded": 0.1771,
+        "bands": 0.2857
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 1,
+          "y": 3,
+          "w": 108,
+          "h": 28
+        },
+        "build": {
+          "x": 2,
+          "y": 7,
+          "w": 86,
+          "h": 27
+        }
+      }
+    },
+    {
+      "id": "headline-1",
+      "x": 0.0247,
+      "y": 0.1367,
+      "w": 0.2767,
+      "h": 0.1074,
+      "kind": "text",
+      "score": {
+        "overall": 0.3906,
+        "structure": 0.2764,
+        "color": 0.5503,
+        "colorIntersection": 0.2491,
+        "paletteMatch": 0.7126,
+        "detail": 0.5446,
+        "detailRaw": 0.5758,
+        "detailAdded": 0.0625,
+        "bands": 0.3314
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 425,
+          "h": 110
+        },
+        "build": {
+          "x": 19,
+          "y": 19,
+          "w": 406,
+          "h": 91
+        }
+      }
+    },
+    {
+      "id": "headline-2",
+      "x": 0.0247,
+      "y": 0.2441,
+      "w": 0.3203,
+      "h": 0.0977,
+      "kind": "text",
+      "score": {
+        "overall": 0.4095,
+        "structure": 0.3549,
+        "color": 0.4785,
+        "colorIntersection": 0.2359,
+        "paletteMatch": 0.6091,
+        "detail": 0.5497,
+        "detailRaw": 0.5966,
+        "detailAdded": 0.0938,
+        "bands": 0.3
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 490,
+          "h": 100
+        },
+        "build": {
+          "x": 14,
+          "y": 0,
+          "w": 451,
+          "h": 100
+        }
+      }
+    },
+    {
+      "id": "tagline",
+      "x": 0.0273,
+      "y": 0.3535,
+      "w": 0.2096,
+      "h": 0.0508,
+      "kind": "text",
+      "score": {
+        "overall": 0.3707,
+        "structure": 0.3088,
+        "color": 0.6423,
+        "colorIntersection": 0.4279,
+        "paletteMatch": 0.7577,
+        "detail": 0.2605,
+        "detailRaw": 0.3125,
+        "detailAdded": 0.1042,
+        "bands": 0.1667
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 3,
+          "y": 4,
+          "w": 316,
+          "h": 48
+        },
+        "build": {
+          "x": 11,
+          "y": 0,
+          "w": 311,
+          "h": 27
+        }
+      }
+    },
+    {
+      "id": "board",
+      "x": 0.026,
+      "y": 0.4199,
+      "w": 0.0977,
+      "h": 0.043,
+      "kind": "texture",
+      "score": {
+        "overall": 0.7689,
+        "structure": 0.9209,
+        "color": 0.8071,
+        "colorIntersection": 0.6285,
+        "paletteMatch": 0.9032,
+        "detail": 0.6965,
+        "detailRaw": 0.6965,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "drift",
+      "inkBox": {
+        "comp": null,
+        "build": null
+      }
+    },
+    {
+      "id": "hero-tab",
+      "x": 0.3359,
+      "y": 0.1055,
+      "w": 0.4206,
+      "h": 0.0957,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.4079,
+        "structure": 0.4688,
+        "color": 0.412,
+        "colorIntersection": 0.0868,
+        "paletteMatch": 0.5871,
+        "detail": 0.2661,
+        "detailRaw": 0.3078,
+        "detailAdded": 0.0833,
+        "bands": 0.4952
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 646,
+          "h": 98
+        },
+        "build": {
+          "x": 0,
+          "y": 2,
+          "w": 646,
+          "h": 96
+        }
+      }
+    },
+    {
+      "id": "hero-name",
+      "x": 0.3516,
+      "y": 0.1191,
+      "w": 0.1042,
+      "h": 0.0273,
+      "kind": "text",
+      "score": {
+        "overall": 0.3275,
+        "structure": 0.4418,
+        "color": 0.3309,
+        "colorIntersection": 0.0116,
+        "paletteMatch": 0.5028,
+        "detail": 0.1594,
+        "detailRaw": 0.1594,
+        "detailAdded": 0,
+        "bands": 0
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 1,
+          "y": 3,
+          "w": 156,
+          "h": 18
+        },
+        "build": {
+          "x": 57,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        }
+      }
+    },
+    {
+      "id": "hero-desc",
+      "x": 0.3516,
+      "y": 0.1445,
+      "w": 0.1335,
+      "h": 0.0313,
+      "kind": "text",
+      "score": {
+        "overall": 0.4096,
+        "structure": 0.4533,
+        "color": 0.4746,
+        "colorIntersection": 0.125,
+        "paletteMatch": 0.6628,
+        "detail": 0.2898,
+        "detailRaw": 0.3211,
+        "detailAdded": 0.0625,
+        "bands": 0.2083
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 2,
+          "y": 2,
+          "w": 196,
+          "h": 30
+        },
+        "build": {
+          "x": 78,
+          "y": 17,
+          "w": 127,
+          "h": 15
+        }
+      }
+    },
+    {
+      "id": "hero-price",
+      "x": 0.5794,
+      "y": 0.1309,
+      "w": 0.0638,
+      "h": 0.0332,
+      "kind": "text",
+      "score": {
+        "overall": 0.3008,
+        "structure": 0.3916,
+        "color": 0.3486,
+        "colorIntersection": 0.0612,
+        "paletteMatch": 0.5033,
+        "detail": 0.119,
+        "detailRaw": 0.1242,
+        "detailAdded": 0.0104,
+        "bands": 0
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 3,
+          "y": 4,
+          "w": 92,
+          "h": 24
+        },
+        "build": null
+      }
+    },
+    {
+      "id": "hero-add",
+      "x": 0.6497,
+      "y": 0.123,
+      "w": 0.0924,
+      "h": 0.0469,
+      "kind": "control",
+      "score": {
+        "overall": 0.2926,
+        "structure": 0.3151,
+        "color": 0.4233,
+        "colorIntersection": 0.0505,
+        "paletteMatch": 0.624,
+        "detail": 0.0135,
+        "detailRaw": 0.1437,
+        "detailAdded": 0.2604,
+        "bands": 0.4333
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 142,
+          "h": 48
+        },
+        "build": {
+          "x": 62,
+          "y": 40,
+          "w": 80,
+          "h": 8
+        }
+      }
+    },
+    {
+      "id": "hero-well",
+      "x": 0.3568,
+      "y": 0.1875,
+      "w": 0.3854,
+      "h": 0.2754,
+      "kind": "plate",
+      "score": {
+        "overall": 0.4195,
+        "structure": 0.2017,
+        "color": 0.4804,
+        "colorIntersection": 0.2549,
+        "paletteMatch": 0.6019,
+        "detail": 0.4884,
+        "detailRaw": 0.4936,
+        "detailAdded": 0.0104,
+        "bands": 0.5771
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 592,
+          "h": 282
+        },
+        "build": {
+          "x": 42,
+          "y": 10,
+          "w": 550,
+          "h": 272
+        }
+      }
+    },
+    {
+      "id": "kit-panel",
+      "x": 0.7695,
+      "y": 0.1074,
+      "w": 0.2201,
+      "h": 0.3945,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.511,
+        "structure": 0.4214,
+        "color": 0.5254,
+        "colorIntersection": 0.3353,
+        "paletteMatch": 0.6277,
+        "detail": 0.5137,
+        "detailRaw": 0.5241,
+        "detailAdded": 0.0208,
+        "bands": 0.6914
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 337,
+          "h": 404
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 305,
+          "h": 404
+        }
+      }
+    },
+    {
+      "id": "kit-title",
+      "x": 0.7839,
+      "y": 0.125,
+      "w": 0.1055,
+      "h": 0.0391,
+      "kind": "text",
+      "score": {
+        "overall": 0.2736,
+        "structure": 0.3032,
+        "color": 0.3272,
+        "colorIntersection": 0.1123,
+        "paletteMatch": 0.4429,
+        "detail": 0.2675,
+        "detailRaw": 0.2727,
+        "detailAdded": 0.0104,
+        "bands": 0
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 2,
+          "y": 3,
+          "w": 158,
+          "h": 29
+        },
+        "build": {
+          "x": 1,
+          "y": 19,
+          "w": 161,
+          "h": 21
+        }
+      }
+    },
+    {
+      "id": "kit-subtitle",
+      "x": 0.7852,
+      "y": 0.1738,
+      "w": 0.1055,
+      "h": 0.0273,
+      "kind": "text",
+      "score": {
+        "overall": 0.2321,
+        "structure": 0.1949,
+        "color": 0.3758,
+        "colorIntersection": 0.0556,
+        "paletteMatch": 0.5482,
+        "detail": 0.2715,
+        "detailRaw": 0.3653,
+        "detailAdded": 0.1875,
+        "bands": 0
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 2,
+          "y": 2,
+          "w": 158,
+          "h": 24
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 162,
+          "h": 28
+        }
+      }
+    },
+    {
+      "id": "kit-img-1",
+      "x": 0.7878,
+      "y": 0.2148,
+      "w": 0.0599,
+      "h": 0.0547,
+      "kind": "plate",
+      "score": {
+        "overall": 0.3589,
+        "structure": 0.3528,
+        "color": 0.5094,
+        "colorIntersection": 0.1693,
+        "paletteMatch": 0.6925,
+        "detail": 0.2776,
+        "detailRaw": 0.3922,
+        "detailAdded": 0.2292,
+        "bands": 0.6
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 8,
+          "y": 0,
+          "w": 73,
+          "h": 56
+        },
+        "build": {
+          "x": 13,
+          "y": 0,
+          "w": 79,
+          "h": 56
+        }
+      }
+    },
+    {
+      "id": "kit-row-1",
+      "x": 0.8542,
+      "y": 0.2168,
+      "w": 0.1055,
+      "h": 0.043,
+      "kind": "text",
+      "score": {
+        "overall": 0.3676,
+        "structure": 0.413,
+        "color": 0.3741,
+        "colorIntersection": 0.0247,
+        "paletteMatch": 0.5623,
+        "detail": 0.155,
+        "detailRaw": 0.1758,
+        "detailAdded": 0.0417,
+        "bands": 0.4429
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 5,
+          "y": 3,
+          "w": 151,
+          "h": 36
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 54,
+          "h": 16
+        }
+      }
+    },
+    {
+      "id": "kit-img-2",
+      "x": 0.7852,
+      "y": 0.2832,
+      "w": 0.0625,
+      "h": 0.0547,
+      "kind": "plate",
+      "score": {
+        "overall": 0.371,
+        "structure": 0.3473,
+        "color": 0.5224,
+        "colorIntersection": 0.3065,
+        "paletteMatch": 0.6386,
+        "detail": 0.2995,
+        "detailRaw": 0.4505,
+        "detailAdded": 0.3021,
+        "bands": 0.6
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 96,
+          "h": 56
+        },
+        "build": {
+          "x": 20,
+          "y": 0,
+          "w": 71,
+          "h": 56
+        }
+      }
+    },
+    {
+      "id": "kit-row-2",
+      "x": 0.8568,
+      "y": 0.2891,
+      "w": 0.1055,
+      "h": 0.043,
+      "kind": "text",
+      "score": {
+        "overall": 0.3505,
+        "structure": 0.3792,
+        "color": 0.3836,
+        "colorIntersection": 0.0365,
+        "paletteMatch": 0.5706,
+        "detail": 0.1263,
+        "detailRaw": 0.1575,
+        "detailAdded": 0.0625,
+        "bands": 0.46
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 5,
+          "y": 4,
+          "w": 154,
+          "h": 34
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 85,
+          "h": 9
+        }
+      }
+    },
+    {
+      "id": "kit-img-3",
+      "x": 0.7839,
+      "y": 0.3535,
+      "w": 0.0651,
+      "h": 0.0605,
+      "kind": "plate",
+      "score": {
+        "overall": 0.4052,
+        "structure": 0.317,
+        "color": 0.4979,
+        "colorIntersection": 0.2387,
+        "paletteMatch": 0.6375,
+        "detail": 0.3927,
+        "detailRaw": 0.4864,
+        "detailAdded": 0.1875,
+        "bands": 0.6
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 100,
+          "h": 62
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 94,
+          "h": 62
+        }
+      }
+    },
+    {
+      "id": "kit-row-3",
+      "x": 0.8568,
+      "y": 0.3613,
+      "w": 0.112,
+      "h": 0.043,
+      "kind": "text",
+      "score": {
+        "overall": 0.3035,
+        "structure": 0.401,
+        "color": 0.3711,
+        "colorIntersection": 0.0497,
+        "paletteMatch": 0.5442,
+        "detail": 0.0681,
+        "detailRaw": 0.1306,
+        "detailAdded": 0.125,
+        "bands": 0
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 5,
+          "y": 4,
+          "w": 163,
+          "h": 35
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 113,
+          "h": 6
+        }
+      }
+    },
+    {
+      "id": "kit-cta",
+      "x": 0.7852,
+      "y": 0.4297,
+      "w": 0.1888,
+      "h": 0.043,
+      "kind": "control",
+      "score": {
+        "overall": 0.3502,
+        "structure": 0.6807,
+        "color": 0.0407,
+        "colorIntersection": 0.0172,
+        "paletteMatch": 0.0533,
+        "detail": 0.1483,
+        "detailRaw": 0.2785,
+        "detailAdded": 0.2604,
+        "bands": 0.35
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 85,
+          "y": 15,
+          "w": 123,
+          "h": 15
+        },
+        "build": {
+          "x": 17,
+          "y": 0,
+          "w": 261,
+          "h": 30
+        }
+      }
+    },
+    {
+      "id": "kit-save",
+      "x": 0.8073,
+      "y": 0.4785,
+      "w": 0.1445,
+      "h": 0.0234,
+      "kind": "text",
+      "score": {
+        "overall": 0.4663,
+        "structure": 0.6107,
+        "color": 0.3037,
+        "colorIntersection": 0.0143,
+        "paletteMatch": 0.4596,
+        "detail": 0.1861,
+        "detailRaw": 0.1965,
+        "detailAdded": 0.0208,
+        "bands": 0.5714
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 6,
+          "y": 5,
+          "w": 207,
+          "h": 13
+        },
+        "build": {
+          "x": 3,
+          "y": 4,
+          "w": 219,
+          "h": 2
+        }
+      }
+    },
+    {
+      "id": "lunar-tab",
+      "x": 0.0143,
+      "y": 0.4766,
+      "w": 0.319,
+      "h": 0.0898,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.2832,
+        "structure": 0.4278,
+        "color": 0.0598,
+        "colorIntersection": 0.0247,
+        "paletteMatch": 0.0788,
+        "detail": 0.2242,
+        "detailRaw": 0.3075,
+        "detailAdded": 0.1667,
+        "bands": 0.4167
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 490,
+          "h": 92
+        },
+        "build": {
+          "x": 23,
+          "y": 24,
+          "w": 449,
+          "h": 68
+        }
+      }
+    },
+    {
+      "id": "lunar-name",
+      "x": 0.0286,
+      "y": 0.4883,
+      "w": 0.1042,
+      "h": 0.0273,
+      "kind": "text",
+      "score": {
+        "overall": 0.2508,
+        "structure": 0.3602,
+        "color": 0.0011,
+        "colorIntersection": 0,
+        "paletteMatch": 0.0017,
+        "detail": 0.2025,
+        "detailRaw": 0.2338,
+        "detailAdded": 0.0625,
+        "bands": 0.4
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 2,
+          "y": 4,
+          "w": 158,
+          "h": 24
+        },
+        "build": {
+          "x": 23,
+          "y": 12,
+          "w": 82,
+          "h": 16
+        }
+      }
+    },
+    {
+      "id": "lunar-desc",
+      "x": 0.0286,
+      "y": 0.5176,
+      "w": 0.1237,
+      "h": 0.0293,
+      "kind": "text",
+      "score": {
+        "overall": 0.2115,
+        "structure": 0.3781,
+        "color": 0.0296,
+        "colorIntersection": 0,
+        "paletteMatch": 0.0456,
+        "detail": 0.1003,
+        "detailRaw": 0.1836,
+        "detailAdded": 0.1667,
+        "bands": 0
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 2,
+          "y": 2,
+          "w": 186,
+          "h": 28
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 190,
+          "h": 30
+        }
+      }
+    },
+    {
+      "id": "lunar-price",
+      "x": 0.2669,
+      "y": 0.4883,
+      "w": 0.0521,
+      "h": 0.0293,
+      "kind": "text",
+      "score": {
+        "overall": 0.2794,
+        "structure": 0.437,
+        "color": 0,
+        "colorIntersection": 0,
+        "paletteMatch": 0,
+        "detail": 0.1394,
+        "detailRaw": 0.1394,
+        "detailAdded": 0,
+        "bands": 0.4
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 3,
+          "y": 5,
+          "w": 73,
+          "h": 19
+        },
+        "build": null
+      }
+    },
+    {
+      "id": "lunar-add",
+      "x": 0.2461,
+      "y": 0.5215,
+      "w": 0.0755,
+      "h": 0.0391,
+      "kind": "control",
+      "score": {
+        "overall": 0.2249,
+        "structure": 0.3005,
+        "color": 0.1504,
+        "colorIntersection": 0.0026,
+        "paletteMatch": 0.23,
+        "detail": 0.1854,
+        "detailRaw": 0.2479,
+        "detailAdded": 0.125,
+        "bands": 0.55
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 116,
+          "h": 40
+        },
+        "build": {
+          "x": 3,
+          "y": 36,
+          "w": 110,
+          "h": 4
+        }
+      }
+    },
+    {
+      "id": "lunar-well",
+      "x": 0.0195,
+      "y": 0.5684,
+      "w": 0.3138,
+      "h": 0.2207,
+      "kind": "plate",
+      "score": {
+        "overall": 0.2954,
+        "structure": 0.182,
+        "color": 0.3405,
+        "colorIntersection": 0.0689,
+        "paletteMatch": 0.4868,
+        "detail": 0.3136,
+        "detailRaw": 0.3449,
+        "detailAdded": 0.0625,
+        "bands": 0.5
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 482,
+          "h": 226
+        },
+        "build": {
+          "x": 16,
+          "y": 0,
+          "w": 466,
+          "h": 224
+        }
+      }
+    },
+    {
+      "id": "slate-tab",
+      "x": 0.3438,
+      "y": 0.4766,
+      "w": 0.1836,
+      "h": 0.084,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.2463,
+        "structure": 0.2537,
+        "color": 0.0806,
+        "colorIntersection": 0.1097,
+        "paletteMatch": 0.0649,
+        "detail": 0.3095,
+        "detailRaw": 0.3512,
+        "detailAdded": 0.0833,
+        "bands": 0.4
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 282,
+          "h": 86
+        },
+        "build": {
+          "x": 71,
+          "y": 0,
+          "w": 211,
+          "h": 86
+        }
+      }
+    },
+    {
+      "id": "slate-name",
+      "x": 0.3555,
+      "y": 0.4902,
+      "w": 0.0846,
+      "h": 0.0234,
+      "kind": "text",
+      "score": {
+        "overall": 0.2668,
+        "structure": 0.3983,
+        "color": 0.0287,
+        "colorIntersection": 0.0051,
+        "paletteMatch": 0.0414,
+        "detail": 0.1367,
+        "detailRaw": 0.1888,
+        "detailAdded": 0.1042,
+        "bands": 0.4
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 1,
+          "y": 2,
+          "w": 127,
+          "h": 15
+        },
+        "build": {
+          "x": 53,
+          "y": 0,
+          "w": 77,
+          "h": 24
+        }
+      }
+    },
+    {
+      "id": "slate-desc",
+      "x": 0.3555,
+      "y": 0.5137,
+      "w": 0.0977,
+      "h": 0.0313,
+      "kind": "text",
+      "score": {
+        "overall": 0.2504,
+        "structure": 0.3454,
+        "color": 0.0752,
+        "colorIntersection": 0.0325,
+        "paletteMatch": 0.0981,
+        "detail": 0.126,
+        "detailRaw": 0.1937,
+        "detailAdded": 0.1354,
+        "bands": 0.4
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 2,
+          "y": 1,
+          "w": 147,
+          "h": 27
+        },
+        "build": {
+          "x": 53,
+          "y": 0,
+          "w": 97,
+          "h": 32
+        }
+      }
+    },
+    {
+      "id": "slate-price",
+      "x": 0.4714,
+      "y": 0.4902,
+      "w": 0.0417,
+      "h": 0.0234,
+      "kind": "text",
+      "score": {
+        "overall": 0.2618,
+        "structure": 0.3216,
+        "color": 0.0981,
+        "colorIntersection": 0.0286,
+        "paletteMatch": 0.1355,
+        "detail": 0.2431,
+        "detailRaw": 0.2796,
+        "detailAdded": 0.0729,
+        "bands": 0.4
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 3,
+          "y": 5,
+          "w": 58,
+          "h": 16
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 45,
+          "h": 24
+        }
+      }
+    },
+    {
+      "id": "slate-add",
+      "x": 0.457,
+      "y": 0.5215,
+      "w": 0.0599,
+      "h": 0.0313,
+      "kind": "control",
+      "score": {
+        "overall": 0.1539,
+        "structure": 0.2411,
+        "color": 0.0567,
+        "colorIntersection": 0.0258,
+        "paletteMatch": 0.0733,
+        "detail": 0.1281,
+        "detailRaw": 0.3103,
+        "detailAdded": 0.3646,
+        "bands": 0.4
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 92,
+          "h": 32
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 74,
+          "h": 32
+        }
+      }
+    },
+    {
+      "id": "slate-well",
+      "x": 0.3568,
+      "y": 0.5625,
+      "w": 0.1628,
+      "h": 0.2266,
+      "kind": "plate",
+      "score": {
+        "overall": 0.3515,
+        "structure": 0.2813,
+        "color": 0.2947,
+        "colorIntersection": 0.0656,
+        "paletteMatch": 0.418,
+        "detail": 0.4446,
+        "detailRaw": 0.5175,
+        "detailAdded": 0.1458,
+        "bands": 0
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 250,
+          "h": 232
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 250,
+          "h": 232
+        }
+      }
+    },
+    {
+      "id": "ember-tab",
+      "x": 0.5339,
+      "y": 0.4766,
+      "w": 0.207,
+      "h": 0.084,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.2333,
+        "structure": 0.192,
+        "color": 0.0871,
+        "colorIntersection": 0.1122,
+        "paletteMatch": 0.0736,
+        "detail": 0.3371,
+        "detailRaw": 0.4413,
+        "detailAdded": 0.2083,
+        "bands": 0.4
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 1,
+          "y": 0,
+          "w": 317,
+          "h": 78
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 294,
+          "h": 86
+        }
+      }
+    },
+    {
+      "id": "ember-name",
+      "x": 0.5456,
+      "y": 0.4902,
+      "w": 0.0977,
+      "h": 0.0234,
+      "kind": "text",
+      "score": {
+        "overall": 0.2042,
+        "structure": 0.2445,
+        "color": 0.0782,
+        "colorIntersection": 0.0311,
+        "paletteMatch": 0.1036,
+        "detail": 0.1495,
+        "detailRaw": 0.2901,
+        "detailAdded": 0.2813,
+        "bands": 0.4
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 2,
+          "y": 3,
+          "w": 134,
+          "h": 16
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 149,
+          "h": 24
+        }
+      }
+    },
+    {
+      "id": "ember-desc",
+      "x": 0.5456,
+      "y": 0.5137,
+      "w": 0.1198,
+      "h": 0.0313,
+      "kind": "text",
+      "score": {
+        "overall": 0.2797,
+        "structure": 0.3959,
+        "color": 0.0863,
+        "colorIntersection": 0.07,
+        "paletteMatch": 0.0951,
+        "detail": 0.1342,
+        "detailRaw": 0.2696,
+        "detailAdded": 0.2708,
+        "bands": 0.4
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 2,
+          "y": 3,
+          "w": 181,
+          "h": 28
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 182,
+          "h": 32
+        }
+      }
+    },
+    {
+      "id": "ember-price",
+      "x": 0.681,
+      "y": 0.4902,
+      "w": 0.0469,
+      "h": 0.0234,
+      "kind": "text",
+      "score": {
+        "overall": 0.2523,
+        "structure": 0.3088,
+        "color": 0.0947,
+        "colorIntersection": 0.0486,
+        "paletteMatch": 0.1195,
+        "detail": 0.2284,
+        "detailRaw": 0.2909,
+        "detailAdded": 0.125,
+        "bands": 0.4
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 2,
+          "y": 4,
+          "w": 65,
+          "h": 17
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 68,
+          "h": 24
+        }
+      }
+    },
+    {
+      "id": "ember-add",
+      "x": 0.668,
+      "y": 0.5215,
+      "w": 0.0612,
+      "h": 0.0313,
+      "kind": "control",
+      "score": {
+        "overall": 0.16,
+        "structure": 0.2703,
+        "color": 0.0622,
+        "colorIntersection": 0.0239,
+        "paletteMatch": 0.0828,
+        "detail": 0.0829,
+        "detailRaw": 0.2235,
+        "detailAdded": 0.2813,
+        "bands": 0.4
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 94,
+          "h": 32
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 90,
+          "h": 32
+        }
+      }
+    },
+    {
+      "id": "ember-well",
+      "x": 0.5417,
+      "y": 0.5625,
+      "w": 0.1966,
+      "h": 0.2266,
+      "kind": "plate",
+      "score": {
+        "overall": 0.3377,
+        "structure": 0.1417,
+        "color": 0.4377,
+        "colorIntersection": 0.1255,
+        "paletteMatch": 0.6058,
+        "detail": 0.3628,
+        "detailRaw": 0.3889,
+        "detailAdded": 0.0521,
+        "bands": 0.6667
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 302,
+          "h": 232
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 302,
+          "h": 232
+        }
+      }
+    },
+    {
+      "id": "tray-tab",
+      "x": 0.7539,
+      "y": 0.5234,
+      "w": 0.2357,
+      "h": 0.0703,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.4143,
+        "structure": 0.4085,
+        "color": 0.6392,
+        "colorIntersection": 0.394,
+        "paletteMatch": 0.7712,
+        "detail": 0.1994,
+        "detailRaw": 0.2567,
+        "detailAdded": 0.1146,
+        "bands": 0.4114
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 358,
+          "h": 71
+        },
+        "build": {
+          "x": 4,
+          "y": 0,
+          "w": 322,
+          "h": 72
+        }
+      }
+    },
+    {
+      "id": "tray-name",
+      "x": 0.7656,
+      "y": 0.5332,
+      "w": 0.1003,
+      "h": 0.0254,
+      "kind": "text",
+      "score": {
+        "overall": 0.4257,
+        "structure": 0.4386,
+        "color": 0.5995,
+        "colorIntersection": 0.4545,
+        "paletteMatch": 0.6775,
+        "detail": 0.1861,
+        "detailRaw": 0.1965,
+        "detailAdded": 0.0208,
+        "bands": 0.2857
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 2,
+          "y": 2,
+          "w": 150,
+          "h": 20
+        },
+        "build": {
+          "x": 1,
+          "y": 0,
+          "w": 29,
+          "h": 26
+        }
+      }
+    },
+    {
+      "id": "tray-desc",
+      "x": 0.7656,
+      "y": 0.5566,
+      "w": 0.1042,
+      "h": 0.0332,
+      "kind": "text",
+      "score": {
+        "overall": 0.4207,
+        "structure": 0.477,
+        "color": 0.5478,
+        "colorIntersection": 0.1868,
+        "paletteMatch": 0.7422,
+        "detail": 0.1126,
+        "detailRaw": 0.1803,
+        "detailAdded": 0.1354,
+        "bands": 0.2833
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 3,
+          "y": 2,
+          "w": 154,
+          "h": 28
+        },
+        "build": {
+          "x": 1,
+          "y": 0,
+          "w": 159,
+          "h": 34
+        }
+      }
+    },
+    {
+      "id": "tray-price",
+      "x": 0.9219,
+      "y": 0.5332,
+      "w": 0.056,
+      "h": 0.0254,
+      "kind": "text",
+      "score": {
+        "overall": 0.4793,
+        "structure": 0.4659,
+        "color": 0.6025,
+        "colorIntersection": 0.3864,
+        "paletteMatch": 0.7188,
+        "detail": 0.1715,
+        "detailRaw": 0.1923,
+        "detailAdded": 0.0417,
+        "bands": 0.7
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 14,
+          "y": 4,
+          "w": 61,
+          "h": 16
+        },
+        "build": {
+          "x": 19,
+          "y": 0,
+          "w": 49,
+          "h": 26
+        }
+      }
+    },
+    {
+      "id": "tray-stock",
+      "x": 0.9102,
+      "y": 0.5605,
+      "w": 0.0651,
+      "h": 0.0313,
+      "kind": "control",
+      "score": {
+        "overall": 0.291,
+        "structure": 0.5622,
+        "color": 0.0518,
+        "colorIntersection": 0.0362,
+        "paletteMatch": 0.0602,
+        "detail": 0.0992,
+        "detailRaw": 0.1408,
+        "detailAdded": 0.0833,
+        "bands": 0.4
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 100,
+          "h": 32
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 86,
+          "h": 32
+        }
+      }
+    },
+    {
+      "id": "tray-hole",
+      "x": 0.7591,
+      "y": 0.5957,
+      "w": 0.2253,
+      "h": 0.1934,
+      "kind": "plate",
+      "score": {
+        "overall": 0.469,
+        "structure": 0.4721,
+        "color": 0.5382,
+        "colorIntersection": 0.1313,
+        "paletteMatch": 0.7573,
+        "detail": 0.4531,
+        "detailRaw": 0.5364,
+        "detailAdded": 0.1667,
+        "bands": 0.3364
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 346,
+          "h": 198
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 318,
+          "h": 198
+        }
+      }
+    },
+    {
+      "id": "acc-title",
+      "x": 0.0221,
+      "y": 0.8184,
+      "w": 0.1432,
+      "h": 0.0469,
+      "kind": "text",
+      "score": {
+        "overall": 0.3196,
+        "structure": 0.2475,
+        "color": 0.5044,
+        "colorIntersection": 0.2121,
+        "paletteMatch": 0.6618,
+        "detail": 0.1982,
+        "detailRaw": 0.2971,
+        "detailAdded": 0.1979,
+        "bands": 0.4
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 4,
+          "w": 217,
+          "h": 32
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 220,
+          "h": 48
+        }
+      }
+    },
+    {
+      "id": "acc-viewall",
+      "x": 0.8659,
+      "y": 0.8262,
+      "w": 0.112,
+      "h": 0.0293,
+      "kind": "control",
+      "score": {
+        "overall": 0.3754,
+        "structure": 0.4325,
+        "color": 0.4499,
+        "colorIntersection": 0.0457,
+        "paletteMatch": 0.6675,
+        "detail": 0.1166,
+        "detailRaw": 0.1635,
+        "detailAdded": 0.0938,
+        "bands": 0.4
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 1,
+          "y": 6,
+          "w": 165,
+          "h": 17
+        },
+        "build": {
+          "x": 140,
+          "y": 0,
+          "w": 32,
+          "h": 30
+        }
+      }
+    },
+    {
+      "id": "acc-img-1",
+      "x": 0.0156,
+      "y": 0.873,
+      "w": 0.0964,
+      "h": 0.1191,
+      "kind": "plate",
+      "score": {
+        "overall": 0.4562,
+        "structure": 0.4757,
+        "color": 0.4902,
+        "colorIntersection": 0.2408,
+        "paletteMatch": 0.6244,
+        "detail": 0.4384,
+        "detailRaw": 0.4905,
+        "detailAdded": 0.1042,
+        "bands": 0.4
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 148,
+          "h": 122
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 148,
+          "h": 122
+        }
+      }
+    },
+    {
+      "id": "acc-text-1",
+      "x": 0.1146,
+      "y": 0.8789,
+      "w": 0.0846,
+      "h": 0.0625,
+      "kind": "text",
+      "score": {
+        "overall": 0.3781,
+        "structure": 0.3828,
+        "color": 0.4875,
+        "colorIntersection": 0.0702,
+        "paletteMatch": 0.7122,
+        "detail": 0.1658,
+        "detailRaw": 0.2908,
+        "detailAdded": 0.25,
+        "bands": 0.4
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 3,
+          "y": 4,
+          "w": 108,
+          "h": 57
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 130,
+          "h": 42
+        }
+      }
+    },
+    {
+      "id": "acc-add-1",
+      "x": 0.1159,
+      "y": 0.9473,
+      "w": 0.0768,
+      "h": 0.0332,
+      "kind": "control",
+      "score": {
+        "overall": 0.3637,
+        "structure": 0.4791,
+        "color": 0.3497,
+        "colorIntersection": 0.014,
+        "paletteMatch": 0.5305,
+        "detail": 0.1283,
+        "detailRaw": 0.2377,
+        "detailAdded": 0.2188,
+        "bands": 0.4
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 118,
+          "h": 34
+        },
+        "build": {
+          "x": 12,
+          "y": 0,
+          "w": 106,
+          "h": 33
+        }
+      }
+    },
+    {
+      "id": "acc-img-2",
+      "x": 0.2148,
+      "y": 0.873,
+      "w": 0.0964,
+      "h": 0.1191,
+      "kind": "plate",
+      "score": {
+        "overall": 0.4085,
+        "structure": 0.465,
+        "color": 0.1081,
+        "colorIntersection": 0.0115,
+        "paletteMatch": 0.1601,
+        "detail": 0.4812,
+        "detailRaw": 0.5333,
+        "detailAdded": 0.1042,
+        "bands": 0.6
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 13,
+          "y": 12,
+          "w": 135,
+          "h": 100
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 122,
+          "h": 119
+        }
+      }
+    },
+    {
+      "id": "acc-text-2",
+      "x": 0.3138,
+      "y": 0.8789,
+      "w": 0.0846,
+      "h": 0.0625,
+      "kind": "text",
+      "score": {
+        "overall": 0.4152,
+        "structure": 0.4164,
+        "color": 0.6284,
+        "colorIntersection": 0.3,
+        "paletteMatch": 0.8052,
+        "detail": 0.066,
+        "detailRaw": 0.2222,
+        "detailAdded": 0.3125,
+        "bands": 0.4
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 1,
+          "w": 125,
+          "h": 61
+        },
+        "build": {
+          "x": 9,
+          "y": 0,
+          "w": 121,
+          "h": 64
+        }
+      }
+    },
+    {
+      "id": "acc-add-2",
+      "x": 0.3151,
+      "y": 0.9473,
+      "w": 0.0768,
+      "h": 0.0332,
+      "kind": "control",
+      "score": {
+        "overall": 0.2777,
+        "structure": 0.3711,
+        "color": 0.2808,
+        "colorIntersection": 0.0548,
+        "paletteMatch": 0.4024,
+        "detail": 0.062,
+        "detailRaw": 0.213,
+        "detailAdded": 0.3021,
+        "bands": 0.4
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 118,
+          "h": 34
+        },
+        "build": {
+          "x": 11,
+          "y": 0,
+          "w": 107,
+          "h": 34
+        }
+      }
+    },
+    {
+      "id": "acc-img-3",
+      "x": 0.4076,
+      "y": 0.873,
+      "w": 0.0964,
+      "h": 0.1191,
+      "kind": "plate",
+      "score": {
+        "overall": 0.4806,
+        "structure": 0.4217,
+        "color": 0.2606,
+        "colorIntersection": 0.0591,
+        "paletteMatch": 0.3691,
+        "detail": 0.5462,
+        "detailRaw": 0.6191,
+        "detailAdded": 0.1458,
+        "bands": 1
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 148,
+          "h": 112
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 148,
+          "h": 122
+        }
+      }
+    },
+    {
+      "id": "acc-text-3",
+      "x": 0.5065,
+      "y": 0.8789,
+      "w": 0.0846,
+      "h": 0.0625,
+      "kind": "text",
+      "score": {
+        "overall": 0.4527,
+        "structure": 0.4534,
+        "color": 0.6222,
+        "colorIntersection": 0.2567,
+        "paletteMatch": 0.8191,
+        "detail": 0.2027,
+        "detailRaw": 0.3121,
+        "detailAdded": 0.2188,
+        "bands": 0.4
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 64
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 130,
+          "h": 64
+        }
+      }
+    },
+    {
+      "id": "acc-add-3",
+      "x": 0.5078,
+      "y": 0.9473,
+      "w": 0.0768,
+      "h": 0.0332,
+      "kind": "control",
+      "score": {
+        "overall": 0.3351,
+        "structure": 0.4538,
+        "color": 0.3628,
+        "colorIntersection": 0.0907,
+        "paletteMatch": 0.5093,
+        "detail": 0.0198,
+        "detailRaw": 0.2282,
+        "detailAdded": 0.4167,
+        "bands": 0.4
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 118,
+          "h": 34
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 118,
+          "h": 34
+        }
+      }
+    },
+    {
+      "id": "acc-img-4",
+      "x": 0.6016,
+      "y": 0.873,
+      "w": 0.0964,
+      "h": 0.1191,
+      "kind": "plate",
+      "score": {
+        "overall": 0.4313,
+        "structure": 0.3076,
+        "color": 0.2796,
+        "colorIntersection": 0.2029,
+        "paletteMatch": 0.3208,
+        "detail": 0.557,
+        "detailRaw": 0.7028,
+        "detailAdded": 0.2917,
+        "bands": 0.4
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 148,
+          "h": 122
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 148,
+          "h": 122
+        }
+      }
+    },
+    {
+      "id": "acc-text-4",
+      "x": 0.7005,
+      "y": 0.8789,
+      "w": 0.0846,
+      "h": 0.0625,
+      "kind": "text",
+      "score": {
+        "overall": 0.3928,
+        "structure": 0.3495,
+        "color": 0.57,
+        "colorIntersection": 0.2308,
+        "paletteMatch": 0.7527,
+        "detail": 0.2371,
+        "detailRaw": 0.3778,
+        "detailAdded": 0.2813,
+        "bands": 0.4
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 5,
+          "w": 96,
+          "h": 56
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 130,
+          "h": 64
+        }
+      }
+    },
+    {
+      "id": "acc-add-4",
+      "x": 0.7018,
+      "y": 0.9473,
+      "w": 0.0768,
+      "h": 0.0332,
+      "kind": "control",
+      "score": {
+        "overall": 0.2218,
+        "structure": 0.3745,
+        "color": 0.1296,
+        "colorIntersection": 0.0857,
+        "paletteMatch": 0.1532,
+        "detail": 0.0397,
+        "detailRaw": 0.2689,
+        "detailAdded": 0.4583,
+        "bands": 0.4
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 118,
+          "h": 34
+        },
+        "build": {
+          "x": 21,
+          "y": 0,
+          "w": 97,
+          "h": 34
+        }
+      }
+    },
+    {
+      "id": "acc-img-5",
+      "x": 0.7943,
+      "y": 0.873,
+      "w": 0.0964,
+      "h": 0.1191,
+      "kind": "plate",
+      "score": {
+        "overall": 0.3549,
+        "structure": 0.4951,
+        "color": 0.1785,
+        "colorIntersection": 0.0707,
+        "paletteMatch": 0.2366,
+        "detail": 0.3508,
+        "detailRaw": 0.3612,
+        "detailAdded": 0.0208,
+        "bands": 0.4
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 13,
+          "y": 2,
+          "w": 129,
+          "h": 111
+        },
+        "build": {
+          "x": 1,
+          "y": 41,
+          "w": 14,
+          "h": 71
+        }
+      }
+    },
+    {
+      "id": "acc-text-5",
+      "x": 0.8932,
+      "y": 0.8789,
+      "w": 0.0846,
+      "h": 0.0625,
+      "kind": "text",
+      "score": {
+        "overall": 0.4309,
+        "structure": 0.4514,
+        "color": 0.5637,
+        "colorIntersection": 0.1582,
+        "paletteMatch": 0.782,
+        "detail": 0.1619,
+        "detailRaw": 0.2296,
+        "detailAdded": 0.1354,
+        "bands": 0.4
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 7,
+          "y": 5,
+          "w": 111,
+          "h": 56
+        },
+        "build": {
+          "x": 98,
+          "y": 0,
+          "w": 32,
+          "h": 64
+        }
+      }
+    },
+    {
+      "id": "acc-add-5",
+      "x": 0.8945,
+      "y": 0.9473,
+      "w": 0.0768,
+      "h": 0.0332,
+      "kind": "control",
+      "score": {
+        "overall": 0.2282,
+        "structure": 0.4086,
+        "color": 0.1266,
+        "colorIntersection": 0.0499,
+        "paletteMatch": 0.1679,
+        "detail": 0,
+        "detailRaw": 0.173,
+        "detailAdded": 0.4063,
+        "bands": 0.4
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 118,
+          "h": 34
+        },
+        "build": {
+          "x": 71,
+          "y": 0,
+          "w": 47,
+          "h": 34
+        }
+      }
+    }
+  ],
+  "files": {
+    "sideBySide": "/home/cherygo/store-devops/.impeccable/review/diff/hero/side-by-side.png",
+    "heatmap": "/home/cherygo/store-devops/.impeccable/review/diff/hero/heatmap.png",
+    "regionFiles": [
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/demo-strip.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/demo-text.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/shipping-text.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/wordmark.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/nav-catalog.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/search.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/signin.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/cart.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/headline-1.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/headline-2.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/tagline.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/board.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/hero-tab.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/hero-name.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/hero-desc.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/hero-price.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/hero-add.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/hero-well.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/kit-panel.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/kit-title.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/kit-subtitle.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/kit-img-1.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/kit-row-1.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/kit-img-2.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/kit-row-2.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/kit-img-3.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/kit-row-3.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/kit-cta.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/kit-save.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/lunar-tab.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/lunar-name.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/lunar-desc.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/lunar-price.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/lunar-add.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/lunar-well.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/slate-tab.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/slate-name.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/slate-desc.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/slate-price.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/slate-add.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/slate-well.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/ember-tab.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/ember-name.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/ember-desc.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/ember-price.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/ember-add.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/ember-well.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/tray-tab.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/tray-name.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/tray-desc.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/tray-price.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/tray-stock.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/tray-hole.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/acc-title.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/acc-viewall.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/acc-img-1.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/acc-text-1.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/acc-add-1.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/acc-img-2.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/acc-text-2.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/acc-add-2.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/acc-img-3.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/acc-text-3.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/acc-add-3.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/acc-img-4.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/acc-text-4.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/acc-add-4.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/acc-img-5.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/acc-text-5.png",
+      "/home/cherygo/store-devops/.impeccable/review/diff/hero/regions/acc-add-5.png"
+    ]
+  }
+}

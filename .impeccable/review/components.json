@@ -1,0 +1,982 @@
+{
+  "schemaVersion": 3,
+  "stage": "components",
+  "id": "components",
+  "title": "Plan and asset review · resources/js/pages/Welcome.vue",
+  "comp": {
+    "path": ".impeccable/mocks/decision/redesign/r1/pick.png",
+    "width": 1536,
+    "height": 1024
+  },
+  "specSha256": "d919355862c0e7b5458eb1b2c0b11c4f03fd9dfe5506ff9a0640367187c605ba",
+  "components": [
+    {
+      "id": "board",
+      "name": "Board",
+      "kind": "texture",
+      "role": "asset",
+      "box": {
+        "x": 0.026,
+        "y": 0.4199,
+        "w": 0.0977,
+        "h": 0.043
+      },
+      "note": "clean grey chipboard ground sample",
+      "medium": "raster",
+      "preview": {
+        "kind": "image",
+        "path": "assets/plates/board.png"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "hero-well",
+      "name": "Hero well",
+      "kind": "plate",
+      "role": "asset",
+      "box": {
+        "x": 0.3568,
+        "y": 0.1875,
+        "w": 0.3854,
+        "h": 0.2754
+      },
+      "note": "ivory dice with gold numerals sitting in a recessed die-cut chipboard well with nubs",
+      "medium": "raster",
+      "preview": {
+        "kind": "image",
+        "path": "assets/plates/hero-well.png"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "kit-img-1",
+      "name": "Kit img 1",
+      "kind": "plate",
+      "role": "asset",
+      "box": {
+        "x": 0.7878,
+        "y": 0.2148,
+        "w": 0.0599,
+        "h": 0.0547
+      },
+      "note": "small ivory dice pile",
+      "medium": "raster",
+      "preview": {
+        "kind": "image",
+        "path": "assets/plates/kit-img-1.png"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "kit-img-2",
+      "name": "Kit img 2",
+      "kind": "plate",
+      "role": "asset",
+      "box": {
+        "x": 0.7852,
+        "y": 0.2832,
+        "w": 0.0625,
+        "h": 0.0547
+      },
+      "note": "small walnut tray",
+      "medium": "raster",
+      "preview": {
+        "kind": "image",
+        "path": "assets/plates/kit-img-2.png"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "kit-img-3",
+      "name": "Kit img 3",
+      "kind": "plate",
+      "role": "asset",
+      "box": {
+        "x": 0.7839,
+        "y": 0.3535,
+        "w": 0.0651,
+        "h": 0.0605
+      },
+      "note": "rolled lunar playmat",
+      "medium": "raster",
+      "preview": {
+        "kind": "image",
+        "path": "assets/plates/kit-img-3.png"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "lunar-well",
+      "name": "Lunar well",
+      "kind": "plate",
+      "role": "asset",
+      "box": {
+        "x": 0.0195,
+        "y": 0.5684,
+        "w": 0.3138,
+        "h": 0.2207
+      },
+      "note": "rolled night-sky playmat in a die-cut well",
+      "medium": "raster",
+      "preview": {
+        "kind": "image",
+        "path": "assets/plates/lunar-well.png"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "slate-well",
+      "name": "Slate well",
+      "kind": "plate",
+      "role": "asset",
+      "box": {
+        "x": 0.3568,
+        "y": 0.5625,
+        "w": 0.1628,
+        "h": 0.2266
+      },
+      "note": "dark slate deck box in a die-cut well",
+      "medium": "raster",
+      "preview": {
+        "kind": "image",
+        "path": "assets/plates/slate-well.png"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "ember-well",
+      "name": "Ember well",
+      "kind": "plate",
+      "role": "asset",
+      "box": {
+        "x": 0.5417,
+        "y": 0.5625,
+        "w": 0.1966,
+        "h": 0.2266
+      },
+      "note": "translucent red dice in a die-cut well",
+      "medium": "raster",
+      "preview": {
+        "kind": "image",
+        "path": "assets/plates/ember-well.png"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "tray-hole",
+      "name": "Tray hole",
+      "kind": "plate",
+      "role": "asset",
+      "box": {
+        "x": 0.7591,
+        "y": 0.5957,
+        "w": 0.2253,
+        "h": 0.1934
+      },
+      "note": "empty punched-out hole showing darker board, sold out",
+      "medium": "raster",
+      "preview": {
+        "kind": "image",
+        "path": "assets/plates/tray-hole.png"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "acc-img-1",
+      "name": "Acc img 1",
+      "kind": "plate",
+      "role": "asset",
+      "box": {
+        "x": 0.0156,
+        "y": 0.873,
+        "w": 0.0964,
+        "h": 0.1191
+      },
+      "note": "Dice Tin product photo (invented product; replaced by real catalogue items)",
+      "medium": "raster",
+      "preview": {
+        "kind": "image",
+        "path": "assets/plates/acc-img-1.png"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "acc-img-2",
+      "name": "Acc img 2",
+      "kind": "plate",
+      "role": "asset",
+      "box": {
+        "x": 0.2148,
+        "y": 0.873,
+        "w": 0.0964,
+        "h": 0.1191
+      },
+      "note": "Card Sleeves product photo (invented product; replaced by real catalogue items)",
+      "medium": "raster",
+      "preview": {
+        "kind": "image",
+        "path": "assets/plates/acc-img-2.png"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "acc-img-3",
+      "name": "Acc img 3",
+      "kind": "plate",
+      "role": "asset",
+      "box": {
+        "x": 0.4076,
+        "y": 0.873,
+        "w": 0.0964,
+        "h": 0.1191
+      },
+      "note": "Token Set product photo (invented product; replaced by real catalogue items)",
+      "medium": "raster",
+      "preview": {
+        "kind": "image",
+        "path": "assets/plates/acc-img-3.png"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "acc-img-4",
+      "name": "Acc img 4",
+      "kind": "plate",
+      "role": "asset",
+      "box": {
+        "x": 0.6016,
+        "y": 0.873,
+        "w": 0.0964,
+        "h": 0.1191
+      },
+      "note": "Initiative Tracker product photo (invented product; replaced by real catalogue items)",
+      "medium": "raster",
+      "preview": {
+        "kind": "image",
+        "path": "assets/plates/acc-img-4.png"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "acc-img-5",
+      "name": "Acc img 5",
+      "kind": "plate",
+      "role": "asset",
+      "box": {
+        "x": 0.7943,
+        "y": 0.873,
+        "w": 0.0964,
+        "h": 0.1191
+      },
+      "note": "Condition Markers product photo (invented product; replaced by real catalogue items)",
+      "medium": "raster",
+      "preview": {
+        "kind": "image",
+        "path": "assets/plates/acc-img-5.png"
+      },
+      "dependencies": []
+    },
+    {
+      "id": "lunar-tab",
+      "name": "Lunar tab",
+      "kind": "chrome",
+      "role": "plan",
+      "box": {
+        "x": 0.0143,
+        "y": 0.4766,
+        "w": 0.319,
+        "h": 0.0898
+      },
+      "note": "mustard tab of Lunar Playmat piece",
+      "medium": "code",
+      "preview": {
+        "kind": "comp-crop"
+      },
+      "codeDrawn": false,
+      "dependencies": []
+    },
+    {
+      "id": "slate-tab",
+      "name": "Slate tab",
+      "kind": "chrome",
+      "role": "plan",
+      "box": {
+        "x": 0.3438,
+        "y": 0.4766,
+        "w": 0.1836,
+        "h": 0.084
+      },
+      "note": "mustard tab of Slate Deck Box",
+      "medium": "code",
+      "preview": {
+        "kind": "comp-crop"
+      },
+      "codeDrawn": false,
+      "dependencies": []
+    },
+    {
+      "id": "ember-tab",
+      "name": "Ember tab",
+      "kind": "chrome",
+      "role": "plan",
+      "box": {
+        "x": 0.5339,
+        "y": 0.4766,
+        "w": 0.207,
+        "h": 0.084
+      },
+      "note": "mustard tab of Ember Dice Set",
+      "medium": "code",
+      "preview": {
+        "kind": "comp-crop"
+      },
+      "codeDrawn": false,
+      "dependencies": []
+    },
+    {
+      "id": "tray-tab",
+      "name": "Tray tab",
+      "kind": "chrome",
+      "role": "plan",
+      "box": {
+        "x": 0.7539,
+        "y": 0.5234,
+        "w": 0.2357,
+        "h": 0.0703
+      },
+      "note": "grey sold-out tab of Walnut Dice Tray",
+      "medium": "code",
+      "preview": {
+        "kind": "comp-crop"
+      },
+      "codeDrawn": false,
+      "dependencies": []
+    }
+  ],
+  "codeRegions": [
+    {
+      "id": "demo-strip",
+      "name": "Demo strip",
+      "kind": "chrome",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.0273
+      },
+      "note": "mustard demo notice band across the top"
+    },
+    {
+      "id": "demo-text",
+      "name": "Demo text",
+      "kind": "text",
+      "box": {
+        "x": 0.013,
+        "y": 0.0039,
+        "w": 0.1771,
+        "h": 0.0195
+      },
+      "note": "Demo store · Fictional products & prices"
+    },
+    {
+      "id": "shipping-text",
+      "name": "Shipping text",
+      "kind": "text",
+      "box": {
+        "x": 0.8438,
+        "y": 0.0039,
+        "w": 0.1432,
+        "h": 0.0195
+      },
+      "note": "invented free-shipping claim; will not ship, band stays quiet on the right"
+    },
+    {
+      "id": "wordmark",
+      "name": "Wordmark",
+      "kind": "text",
+      "box": {
+        "x": 0.0234,
+        "y": 0.0391,
+        "w": 0.2552,
+        "h": 0.0469
+      },
+      "note": "TABLETOP SUPPLY heavy condensed wordmark in deep teal"
+    },
+    {
+      "id": "nav-catalog",
+      "name": "Nav catalog",
+      "kind": "control",
+      "box": {
+        "x": 0.3086,
+        "y": 0.0488,
+        "w": 0.0586,
+        "h": 0.0273
+      },
+      "note": "Catalog link with chevron"
+    },
+    {
+      "id": "search",
+      "name": "Search",
+      "kind": "control",
+      "box": {
+        "x": 0.3971,
+        "y": 0.042,
+        "w": 0.3626,
+        "h": 0.04
+      },
+      "note": "rounded search field on board"
+    },
+    {
+      "id": "signin",
+      "name": "Signin",
+      "kind": "control",
+      "box": {
+        "x": 0.819,
+        "y": 0.0488,
+        "w": 0.0586,
+        "h": 0.0273
+      },
+      "note": "person icon and Sign in"
+    },
+    {
+      "id": "cart",
+      "name": "Cart",
+      "kind": "control",
+      "box": {
+        "x": 0.9036,
+        "y": 0.0459,
+        "w": 0.0742,
+        "h": 0.0332
+      },
+      "note": "cart icon, Cart label and count badge"
+    },
+    {
+      "id": "headline-1",
+      "name": "Headline 1",
+      "kind": "text",
+      "box": {
+        "x": 0.0247,
+        "y": 0.1367,
+        "w": 0.2767,
+        "h": 0.1074
+      },
+      "note": "Pop out — heavy grotesk, deep teal"
+    },
+    {
+      "id": "headline-2",
+      "name": "Headline 2",
+      "kind": "text",
+      "box": {
+        "x": 0.0247,
+        "y": 0.2441,
+        "w": 0.3203,
+        "h": 0.0977
+      },
+      "note": "game night. — heavy grotesk, tomato"
+    },
+    {
+      "id": "tagline",
+      "name": "Tagline",
+      "kind": "text",
+      "box": {
+        "x": 0.0273,
+        "y": 0.3535,
+        "w": 0.2096,
+        "h": 0.0508
+      },
+      "note": "two-line tracked caps line in teal under the headline"
+    },
+    {
+      "id": "hero-tab",
+      "name": "Hero tab",
+      "kind": "chrome",
+      "box": {
+        "x": 0.3359,
+        "y": 0.1055,
+        "w": 0.4206,
+        "h": 0.0957
+      },
+      "note": "mustard die-cut header tab of the featured piece"
+    },
+    {
+      "id": "hero-name",
+      "name": "Hero name",
+      "kind": "text",
+      "box": {
+        "x": 0.3516,
+        "y": 0.1191,
+        "w": 0.1042,
+        "h": 0.0273
+      },
+      "note": "Aether Dice Set"
+    },
+    {
+      "id": "hero-desc",
+      "name": "Hero desc",
+      "kind": "text",
+      "box": {
+        "x": 0.3516,
+        "y": 0.1445,
+        "w": 0.1335,
+        "h": 0.0313
+      },
+      "note": "two-line product description"
+    },
+    {
+      "id": "hero-price",
+      "name": "Hero price",
+      "kind": "text",
+      "box": {
+        "x": 0.5794,
+        "y": 0.1309,
+        "w": 0.0638,
+        "h": 0.0332
+      },
+      "note": "€24.00 large printed text on the board tab"
+    },
+    {
+      "id": "hero-add",
+      "name": "Hero add",
+      "kind": "control",
+      "box": {
+        "x": 0.6497,
+        "y": 0.123,
+        "w": 0.0924,
+        "h": 0.0469
+      },
+      "note": "deep teal Add to cart button"
+    },
+    {
+      "id": "kit-panel",
+      "name": "Kit panel",
+      "kind": "chrome",
+      "box": {
+        "x": 0.7695,
+        "y": 0.1074,
+        "w": 0.2201,
+        "h": 0.3945
+      },
+      "note": "Contents panel die-cut on the board"
+    },
+    {
+      "id": "kit-title",
+      "name": "Kit title",
+      "kind": "text",
+      "box": {
+        "x": 0.7839,
+        "y": 0.125,
+        "w": 0.1055,
+        "h": 0.0391
+      },
+      "note": "Contents printed text on the board tab"
+    },
+    {
+      "id": "kit-subtitle",
+      "name": "Kit subtitle",
+      "kind": "text",
+      "box": {
+        "x": 0.7852,
+        "y": 0.1738,
+        "w": 0.1055,
+        "h": 0.0273
+      },
+      "note": "Game Night Kit"
+    },
+    {
+      "id": "kit-row-1",
+      "name": "Kit row 1",
+      "kind": "text",
+      "box": {
+        "x": 0.8542,
+        "y": 0.2168,
+        "w": 0.1055,
+        "h": 0.043
+      },
+      "note": "1 × Aether Dice Set + material line"
+    },
+    {
+      "id": "kit-row-2",
+      "name": "Kit row 2",
+      "kind": "text",
+      "box": {
+        "x": 0.8568,
+        "y": 0.2891,
+        "w": 0.1055,
+        "h": 0.043
+      },
+      "note": "1 × Walnut Dice Tray + material line"
+    },
+    {
+      "id": "kit-row-3",
+      "name": "Kit row 3",
+      "kind": "text",
+      "box": {
+        "x": 0.8568,
+        "y": 0.3613,
+        "w": 0.112,
+        "h": 0.043
+      },
+      "note": "1 × Lunar Playmat + size line"
+    },
+    {
+      "id": "kit-cta",
+      "name": "Kit cta",
+      "kind": "control",
+      "box": {
+        "x": 0.7852,
+        "y": 0.4297,
+        "w": 0.1888,
+        "h": 0.043
+      },
+      "note": "mustard Build the kit button with arrow"
+    },
+    {
+      "id": "kit-save",
+      "name": "Kit save",
+      "kind": "text",
+      "box": {
+        "x": 0.8073,
+        "y": 0.4785,
+        "w": 0.1445,
+        "h": 0.0234
+      },
+      "note": "invented discount line; replaced by the real kit total"
+    },
+    {
+      "id": "lunar-name",
+      "name": "Lunar name",
+      "kind": "text",
+      "box": {
+        "x": 0.0286,
+        "y": 0.4883,
+        "w": 0.1042,
+        "h": 0.0273
+      },
+      "note": "Lunar Playmat"
+    },
+    {
+      "id": "lunar-desc",
+      "name": "Lunar desc",
+      "kind": "text",
+      "box": {
+        "x": 0.0286,
+        "y": 0.5176,
+        "w": 0.1237,
+        "h": 0.0293
+      },
+      "note": "size and description"
+    },
+    {
+      "id": "lunar-price",
+      "name": "Lunar price",
+      "kind": "text",
+      "box": {
+        "x": 0.2669,
+        "y": 0.4883,
+        "w": 0.0521,
+        "h": 0.0293
+      },
+      "note": "€32.00 printed text on the board tab"
+    },
+    {
+      "id": "lunar-add",
+      "name": "Lunar add",
+      "kind": "control",
+      "box": {
+        "x": 0.2461,
+        "y": 0.5215,
+        "w": 0.0755,
+        "h": 0.0391
+      },
+      "note": "Add to cart"
+    },
+    {
+      "id": "slate-name",
+      "name": "Slate name",
+      "kind": "text",
+      "box": {
+        "x": 0.3555,
+        "y": 0.4902,
+        "w": 0.0846,
+        "h": 0.0234
+      },
+      "note": "Slate Deck Box"
+    },
+    {
+      "id": "slate-desc",
+      "name": "Slate desc",
+      "kind": "text",
+      "box": {
+        "x": 0.3555,
+        "y": 0.5137,
+        "w": 0.0977,
+        "h": 0.0313
+      },
+      "note": "description printed text on the board tab"
+    },
+    {
+      "id": "slate-price",
+      "name": "Slate price",
+      "kind": "text",
+      "box": {
+        "x": 0.4714,
+        "y": 0.4902,
+        "w": 0.0417,
+        "h": 0.0234
+      },
+      "note": "€18.00 printed text on the board tab"
+    },
+    {
+      "id": "slate-add",
+      "name": "Slate add",
+      "kind": "control",
+      "box": {
+        "x": 0.457,
+        "y": 0.5215,
+        "w": 0.0599,
+        "h": 0.0313
+      },
+      "note": "Add to cart"
+    },
+    {
+      "id": "ember-name",
+      "name": "Ember name",
+      "kind": "text",
+      "box": {
+        "x": 0.5456,
+        "y": 0.4902,
+        "w": 0.0977,
+        "h": 0.0234
+      },
+      "note": "Ember Dice Set"
+    },
+    {
+      "id": "ember-desc",
+      "name": "Ember desc",
+      "kind": "text",
+      "box": {
+        "x": 0.5456,
+        "y": 0.5137,
+        "w": 0.1198,
+        "h": 0.0313
+      },
+      "note": "description printed text on the board tab"
+    },
+    {
+      "id": "ember-price",
+      "name": "Ember price",
+      "kind": "text",
+      "box": {
+        "x": 0.681,
+        "y": 0.4902,
+        "w": 0.0469,
+        "h": 0.0234
+      },
+      "note": "€28.00 printed text on the board tab"
+    },
+    {
+      "id": "ember-add",
+      "name": "Ember add",
+      "kind": "control",
+      "box": {
+        "x": 0.668,
+        "y": 0.5215,
+        "w": 0.0612,
+        "h": 0.0313
+      },
+      "note": "Add to cart"
+    },
+    {
+      "id": "tray-name",
+      "name": "Tray name",
+      "kind": "text",
+      "box": {
+        "x": 0.7656,
+        "y": 0.5332,
+        "w": 0.1003,
+        "h": 0.0254
+      },
+      "note": "Walnut Dice Tray"
+    },
+    {
+      "id": "tray-desc",
+      "name": "Tray desc",
+      "kind": "text",
+      "box": {
+        "x": 0.7656,
+        "y": 0.5566,
+        "w": 0.1042,
+        "h": 0.0332
+      },
+      "note": "material and size"
+    },
+    {
+      "id": "tray-price",
+      "name": "Tray price",
+      "kind": "text",
+      "box": {
+        "x": 0.9219,
+        "y": 0.5332,
+        "w": 0.056,
+        "h": 0.0254
+      },
+      "note": "€48.00 printed text on the board tab"
+    },
+    {
+      "id": "tray-stock",
+      "name": "Tray stock",
+      "kind": "control",
+      "box": {
+        "x": 0.9102,
+        "y": 0.5605,
+        "w": 0.0651,
+        "h": 0.0313
+      },
+      "note": "Out of stock pill"
+    },
+    {
+      "id": "acc-title",
+      "name": "Acc title",
+      "kind": "text",
+      "box": {
+        "x": 0.0221,
+        "y": 0.8184,
+        "w": 0.1432,
+        "h": 0.0469
+      },
+      "note": "Accessories printed text on the board tab"
+    },
+    {
+      "id": "acc-viewall",
+      "name": "Acc viewall",
+      "kind": "control",
+      "box": {
+        "x": 0.8659,
+        "y": 0.8262,
+        "w": 0.112,
+        "h": 0.0293
+      },
+      "note": "View all accessories link with arrow"
+    },
+    {
+      "id": "acc-text-1",
+      "name": "Acc text 1",
+      "kind": "text",
+      "box": {
+        "x": 0.1146,
+        "y": 0.8789,
+        "w": 0.0846,
+        "h": 0.0625
+      },
+      "note": "Dice Tin name, line and price"
+    },
+    {
+      "id": "acc-add-1",
+      "name": "Acc add 1",
+      "kind": "control",
+      "box": {
+        "x": 0.1159,
+        "y": 0.9473,
+        "w": 0.0768,
+        "h": 0.0332
+      },
+      "note": "Add to cart"
+    },
+    {
+      "id": "acc-text-2",
+      "name": "Acc text 2",
+      "kind": "text",
+      "box": {
+        "x": 0.3138,
+        "y": 0.8789,
+        "w": 0.0846,
+        "h": 0.0625
+      },
+      "note": "Card Sleeves name, line and price"
+    },
+    {
+      "id": "acc-add-2",
+      "name": "Acc add 2",
+      "kind": "control",
+      "box": {
+        "x": 0.3151,
+        "y": 0.9473,
+        "w": 0.0768,
+        "h": 0.0332
+      },
+      "note": "Add to cart"
+    },
+    {
+      "id": "acc-text-3",
+      "name": "Acc text 3",
+      "kind": "text",
+      "box": {
+        "x": 0.5065,
+        "y": 0.8789,
+        "w": 0.0846,
+        "h": 0.0625
+      },
+      "note": "Token Set name, line and price"
+    },
+    {
+      "id": "acc-add-3",
+      "name": "Acc add 3",
+      "kind": "control",
+      "box": {
+        "x": 0.5078,
+        "y": 0.9473,
+        "w": 0.0768,
+        "h": 0.0332
+      },
+      "note": "Add to cart"
+    },
+    {
+      "id": "acc-text-4",
+      "name": "Acc text 4",
+      "kind": "text",
+      "box": {
+        "x": 0.7005,
+        "y": 0.8789,
+        "w": 0.0846,
+        "h": 0.0625
+      },
+      "note": "Initiative Tracker name, line and price"
+    },
+    {
+      "id": "acc-add-4",
+      "name": "Acc add 4",
+      "kind": "control",
+      "box": {
+        "x": 0.7018,
+        "y": 0.9473,
+        "w": 0.0768,
+        "h": 0.0332
+      },
+      "note": "Add to cart"
+    },
+    {
+      "id": "acc-text-5",
+      "name": "Acc text 5",
+      "kind": "text",
+      "box": {
+        "x": 0.8932,
+        "y": 0.8789,
+        "w": 0.0846,
+        "h": 0.0625
+      },
+      "note": "Condition Markers name, line and price"
+    },
+    {
+      "id": "acc-add-5",
+      "name": "Acc add 5",
+      "kind": "control",
+      "box": {
+        "x": 0.8945,
+        "y": 0.9473,
+        "w": 0.0768,
+        "h": 0.0332
+      },
+      "note": "Add to cart"
+    }
+  ]
+}

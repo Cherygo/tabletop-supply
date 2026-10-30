@@ -21,7 +21,7 @@ until the later AWS milestone.
 ## Operating Context
 
 The storefront uses Laravel 13, Vue 3, Inertia 3, PostgreSQL 16, Vite, and Tailwind.
-The application has a responsive Studio Supply homepage, a PostgreSQL catalogue
+The application has a responsive Punchboard homepage, a PostgreSQL catalogue
 with six categories, 12 individual products plus a configurable Game Night Kit,
 23 variants, and dedicated product pages. Card selectors support quick additions
 and retain the selected SKU when opening its product page.
@@ -52,16 +52,19 @@ explore different themes rather than five small palette changes.
 ## Brand Commitments
 
 “Tabletop Supply” is the working name. The user wants a memorable, premium-ish
-store, without making maximal visual beauty the project's main goal. The selected
-visual direction is Studio Supply: light neutral surfaces, charcoal sans type,
-restrained clay-red actions, and material product photography. The working name
-and exact production tokens/fonts can be finalized during implementation.
+store, without making maximal visual beauty the project's main goal.
 
-The user approved proceeding with a combination of the original Studio Supply
-and its photography-led composition (options 1 and 2 in the refinement gallery).
-Preserve the homepage's hero → selected products → featured banner rhythm. The
-user requested replacing circular product arrows with product-name hover/focus
-underlines, keeping the photograph and metadata clickable. Cart glyphs identify
+On 30 October 2026 the user released the earlier Studio Supply identity entirely
+and asked for a modern, fast, interactive store with a real identity. After a
+research pass and one re-roll they chose **Punchboard**: the store is an unpunched
+board-game component sheet, with real chipboard material (they rejected a smooth,
+artificial-looking render), products as die-cut pieces that pop out of their
+sockets on hover with printed option tabs, a Contents manifest for the Game Night
+Kit, a d20 "Roll for a pick", a slide-out "Your box" cart drawer, a visual kit
+builder and card-to-product view transitions. The approved comp
+(`.impeccable/mocks/decision/redesign/r1/pick.png`) is a layout guide only; its
+painted product pictures are replaced by the catalogue photography. Avoid toy-like
+tone and gamer RGB/neon. `DESIGN.md` records the implemented system. Cart glyphs identify
 purchase actions separately: cards select the first/small option by default,
 allow changing options, and add the selected variant directly. Prices always have two decimals without “From”; out-of-stock
 cards fade imagery and show a clear label, while unavailable variants replace

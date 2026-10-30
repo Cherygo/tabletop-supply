@@ -1,0 +1,12 @@
+{
+  "prompt": "A desktop landing page for Tabletop Supply, an online shop for tabletop gaming accessories, rendered edge to edge as a 1536x1024 screen with crisp readable text, no browser window, device or desk around it.\n\nThe visitor wants to find and buy accessories for game night. The whole page is one real, unpunched board-game component sheet, photographed flat under soft daylight: thick grey-brown chipboard with visible fibres, slightly crushed die-cut edges, tiny torn sprue nubs, matte ink that soaks unevenly into the board, faint press grain. Deep teal, mustard and tomato spot inks; a heavy grotesk printed onto the board. Nothing glossy, nothing smooth or 3D-rendered.\n\nFrame: a thin printed strip \"Demo store · Fictional products & prices\"; header printed along the sheet's top edge: wordmark TABLETOP SUPPLY, Catalog, search, Sign in, Cart 0.\n\nWhat leads: one dice set is being popped out — the Aether Dice Set piece is lifted half out of its die-cut frame, casting a real shadow, revealing the darker board layer in the hole. Printed on the board around it: \"Pop out game night.\", the price €24.00 on the piece's tab, and an \"Add to cart\" tab. Smaller live pieces: Lunar Playmat €32.00, Slate Deck Box €18.00, Brass Counter Tokens €16.00. The Walnut Dice Tray piece is already punched out: an empty hole labelled \"Out of stock\". A round d20 token printed \"Roll for a pick\". A narrow back-of-box \"Contents\" panel lists the Game Night Kit: 1 dice set, 1 dice tray, 1 playmat, with \"Build the kit\". The next section starts below the sheet as \"Accessories\".\n",
+  "tool": "image_gen.imagegen",
+  "model": null,
+  "origin": "native image_gen via Codex gpt-6.1-sol",
+  "source_path": "/home/cherygo/.codex/generated_images/01a189b3-1ad1-7ae1-bd1c-3491a8499cc6/exec-4fc93aff-8a1d-48eb-9b31-a9c1ae1b0611.png",
+  "width": 1536,
+  "height": 1024,
+  "created_at": "2026-10-29T22:07:32.383880+00:00",
+  "purpose": "Punchboard comp round option 2",
+  "approved": false
+}

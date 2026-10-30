@@ -1,0 +1,12 @@
+{
+  "prompt": "A desktop landing page for Tabletop Supply, an online shop for tabletop gaming accessories (dice sets, dice trays, playmats, deck boxes, card sleeves, tokens, organizers), rendered edge to edge as a 1536x1024 screen with crisp readable text, no browser window, device or desk around it.\n\nThe visitor wants to find and buy an accessory for game night. Every product is presented as a playable collectible card, and the page ground is the matte card-back field.\n\nVisual law: a matte deep-violet card-back ground (#3b2470) with a fine repeating geometric card-back pattern; product cards have clean white faces with flat, contemporary frames, no fantasy ornament, no gold foil, no parchment. Each category owns a frame colour: dice amber, trays walnut brown, playmats sky blue, card storage jade, tokens brass, organizers coral. A sturdy contemporary sans for names; small caps type lines.\n\nFrame: a thin strip \"Demo store · Fictional products & prices\"; header with wordmark TABLETOP SUPPLY, Catalog, search, Sign in, Cart 0.\n\nReading order: a hand of five product cards fanned across the first viewport. The lead card is large and fully playable: name bar \"Aether Dice Set\", art window with ivory resin dice with gold numerals, type line \"Dice — Resin · 7 pieces\", option pips \"Seven-piece set €24.00\" (selected) and \"Double set €42.00\", stock \"In stock · 17\" with a small gauge, collector number \"001/013\", and an \"Add to cart\" button. Fanned behind it: Lunar Playmat €32.00, Slate Deck Box €18.00, Ember Dice Set €28.00, Walnut Dice Tray €48.00 (Out of stock, greyed). Beside the hand, a headline \"Draw your next favourite.\" and a \"Draw a card\" control with a d20. The section below begins: \"Build the Game Night Kit\" as three card slots.\n",
+  "tool": "image_gen.imagegen",
+  "model": "gpt-image (native tool; model version undisclosed)",
+  "origin": "native image_gen via Codex gpt-6.1-sol",
+  "source_path": "/home/cherygo/.codex/generated_images/01a189ae-d6c1-7191-90d9-4bc614f643ee/exec-5fd170fd-50ca-4ca7-b094-938f7c06494e.png",
+  "width": 1536,
+  "height": 1024,
+  "created_at": "2026-10-29T22:02:45.325798+00:00",
+  "purpose": "decision comp – Card Frame direction (re-roll 1)",
+  "approved": false
+}

@@ -58,7 +58,8 @@ Inertia middleware and Blade document shell. SSR is disabled. Accounts and
 persistent carts, simulated checkout and orders are implemented. This is adapter
 integration into the existing scaffold, not the complete official authentication starter kit.
 
-Update, 14 October 2026: the user selected the Studio Supply visual direction.
+Update, 14 October 2026: the user selected the Studio Supply visual direction
+(replaced by the Punchboard redesign on 30 October 2026; see `DESIGN.md`).
 Stages 1 and 2 now implement the responsive homepage/shared storefront and a
 PostgreSQL catalogue with dedicated product pages. Stage 3 adds session accounts
 and persistent guest/account carts. Stage 4 adds simulated checkout, immutable

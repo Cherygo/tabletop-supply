@@ -1,396 +1,341 @@
 ---
-name: Tabletop Supply — Studio Supply
-description: A light, material-led storefront for considered tabletop accessories.
+name: Tabletop Supply — Punchboard
+description: The storefront is one unpunched game component sheet; every product is a die-cut piece you pop into your box.
 colors:
-  store-accent: "#a63f2c"
-  store-accent-hover: "#863222"
-  store-paper: "#f7f7f3"
-  store-ink: "#242725"
-  store-muted: "#5a5d58"
-  store-line: "#d5d6cf"
-  store-surface: "#ecece5"
-  object-copy: "#363b35"
-  action-text: "#fff"
+  teal: "#0d3c45"
+  teal-press: "#072a31"
+  mustard: "#e2a92c"
+  tomato: "#c2452a"
+  tomato-ink: "#7a2410"
+  tomato-display: "#a8391f"
+  board: "#c6bdae"
+  board-light: "#dbd6cb"
+  board-deep: "#8d7e6a"
+  ink: "#1a1c1b"
+  ink-soft: "#443d31"
+  tab-ink: "#221a08"
+  on-teal: "#f4ecd9"
+  spent: "#a69d90"
+  spent-text: "#5a5245"
+  kerf: "rgb(52 42 30 / 0.5)"
 typography:
   display:
-    fontFamily: "Albert Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(44px, 4.4vw, 72px)"
-    fontWeight: 500
-    lineHeight: 1.04
-    letterSpacing: "-.035em"
-  headline:
-    fontFamily: "Albert Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(33px, 3.2vw, 51px)"
-    fontWeight: 500
-    lineHeight: 1.08
-    letterSpacing: "-.03em"
-  section-title:
-    fontFamily: "Albert Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(21px, 1.8vw, 28px)"
-    fontWeight: 500
-    lineHeight: 1.2
+    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(58px, 6.4vw, 98px)"
+    fontWeight: 900
+    lineHeight: 0.86
     letterSpacing: "-.025em"
-  title:
-    fontFamily: "Albert Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "16px"
-    fontWeight: 500
-    lineHeight: 1.3
-  body:
-    fontFamily: "Albert Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "15px"
-    fontWeight: 400
-    lineHeight: 1.6
-  label:
-    fontFamily: "Albert Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "15px"
-    fontWeight: 500
-    lineHeight: "22px"
-  navigation:
-    fontFamily: "Albert Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "14px"
-    fontWeight: 400
+    fontVariation: "'wdth' 76"
+  headline:
+    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(44px, 5vw, 76px)"
+    fontWeight: 900
+    lineHeight: 0.9
+    letterSpacing: "-.015em"
+    fontVariation: "'wdth' 74"
+  section-title:
+    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(34px, 3.6vw, 54px)"
+    fontWeight: 900
+    lineHeight: 0.95
+    letterSpacing: "-.015em"
+    fontVariation: "'wdth' 74"
   wordmark:
-    fontFamily: "Albert Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "19px"
-    fontWeight: 600
-    lineHeight: 1.3
-    letterSpacing: ".16em"
+    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(28px, 3vw, 46px)"
+    fontWeight: 900
+    lineHeight: 1
+    letterSpacing: "-.01em"
+    fontVariation: "'wdth' 70"
+  price:
+    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "27px"
+    fontWeight: 900
+    lineHeight: 1
+    fontFeature: "'tnum', 'lnum'"
+    fontVariation: "'wdth' 80"
+  title:
+    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "21px"
+    fontWeight: 800
+    lineHeight: 1.05
+    letterSpacing: "-.005em"
+    fontVariation: "'wdth' 82"
+  body:
+    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.5
+  label:
+    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 800
+    lineHeight: 1.35
 rounded:
-  rectangle: "0px"
+  notch: "16px"
+  image: "3px"
+  piece: "6px"
+  field: "8px"
+  button: "10px"
+  pill: "999px"
 spacing:
-  compact: "8px"
-  inline: "12px"
-  small: "16px"
-  medium: "20px"
-  standard: "24px"
-  generous: "28px"
-  section: "32px"
-  wide: "36px"
-  gutter: "clamp(24px, 5.35vw, 88px)"
+  gutter: "clamp(20px, 3.4vw, 56px)"
+  sheet-column-gap: "clamp(16px, 1.6vw, 26px)"
+  sheet-row-gap: "clamp(22px, 2.2vw, 34px)"
+  grid-gap: "24px"
+  rim: "14px"
+  panel: "20px 18px"
+  tab: "15px 18px 14px"
 components:
   button-primary:
-    backgroundColor: "{colors.store-accent}"
-    textColor: "{colors.action-text}"
+    backgroundColor: "{colors.teal}"
+    textColor: "{colors.on-teal}"
     typography: "{typography.label}"
-    rounded: "{rounded.rectangle}"
-    padding: "13px 21px"
+    rounded: "{rounded.button}"
+    padding: "12px 22px"
+    height: "48px"
   button-primary-hover:
-    backgroundColor: "{colors.store-accent-hover}"
+    backgroundColor: "{colors.teal-press}"
+    textColor: "{colors.on-teal}"
+  button-mustard:
+    backgroundColor: "{colors.mustard}"
+    textColor: "{colors.tab-ink}"
+    rounded: "{rounded.button}"
+    padding: "12px 22px"
+    height: "48px"
   button-secondary:
     backgroundColor: "transparent"
-    textColor: "{colors.store-ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.rectangle}"
-    padding: "13px 21px"
-  button-secondary-hover:
-    backgroundColor: "{colors.store-surface}"
-  icon-button:
-    backgroundColor: "transparent"
-    textColor: "{colors.store-ink}"
-    rounded: "{rounded.rectangle}"
-    padding: "10px"
-  text-button:
-    backgroundColor: "transparent"
-    textColor: "{colors.store-accent}"
-    typography: "{typography.navigation}"
-    padding: "12px 0"
-  search-field:
-    backgroundColor: "{colors.store-paper}"
-    textColor: "{colors.store-ink}"
-    rounded: "{rounded.rectangle}"
-    padding: "0 14px"
-  navigation:
-    textColor: "{colors.store-ink}"
-    typography: "{typography.navigation}"
-  product-card:
-    backgroundColor: "transparent"
-    textColor: "{colors.store-ink}"
-    rounded: "{rounded.rectangle}"
-    padding: "0"
-  account-field:
-    backgroundColor: "{colors.store-paper}"
-    textColor: "{colors.store-ink}"
-    rounded: "{rounded.rectangle}"
-    padding: "10px 12px"
+    textColor: "{colors.teal}"
+    rounded: "{rounded.button}"
+    padding: "12px 22px"
     height: "48px"
-  cart-row:
-    backgroundColor: "transparent"
-    textColor: "{colors.store-ink}"
-    rounded: "{rounded.rectangle}"
-    padding: "24px 0"
-  cart-summary:
-    backgroundColor: "{colors.store-surface}"
-    textColor: "{colors.store-ink}"
-    rounded: "{rounded.rectangle}"
-    padding: "24px"
-  card-cart-action:
-    backgroundColor: "transparent"
-    textColor: "{colors.store-accent}"
-    rounded: "{rounded.rectangle}"
-    size: "44px"
-  purchase-disabled:
-    backgroundColor: "{colors.store-line}"
-    textColor: "{colors.store-muted}"
-    rounded: "{rounded.rectangle}"
-  checkout-field:
-    backgroundColor: "transparent"
-    textColor: "{colors.store-ink}"
-    rounded: "{rounded.rectangle}"
+  button-disabled:
+    backgroundColor: "{colors.spent}"
+    textColor: "{colors.spent-text}"
+    rounded: "{rounded.button}"
+  piece-tab:
+    backgroundColor: "{colors.mustard}"
+    textColor: "{colors.tab-ink}"
+    typography: "{typography.title}"
+    padding: "{spacing.tab}"
+  piece-tab-sold-out:
+    backgroundColor: "{colors.spent}"
+    textColor: "{colors.tab-ink}"
+  option-tab:
+    backgroundColor: "{colors.board-light}"
+    textColor: "{colors.tab-ink}"
+    rounded: "{rounded.field}"
+    padding: "6px 12px"
+    height: "40px"
+  option-tab-selected:
+    backgroundColor: "{colors.mustard}"
+    textColor: "{colors.tab-ink}"
+  input-field:
+    backgroundColor: "{colors.board-light}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.field}"
     padding: "10px 12px"
-    height: "48px"
-  checkout-summary:
-    backgroundColor: "{colors.store-surface}"
-    textColor: "{colors.store-ink}"
-    rounded: "{rounded.rectangle}"
-    padding: "28px"
-  receipt-row:
-    backgroundColor: "transparent"
-    textColor: "{colors.store-ink}"
-    rounded: "{rounded.rectangle}"
-    padding: "24px 0"
+    height: "46px"
+  category-chit:
+    backgroundColor: "{colors.board-light}"
+    textColor: "{colors.teal}"
+    rounded: "{rounded.pill}"
+    padding: "8px 18px"
+    height: "44px"
+  category-chit-active:
+    backgroundColor: "{colors.teal}"
+    textColor: "{colors.on-teal}"
+  contents-panel:
+    backgroundColor: "{colors.board-light}"
+    textColor: "{colors.ink}"
+    padding: "{spacing.panel}"
+  cart-count:
+    backgroundColor: "{colors.teal}"
+    textColor: "{colors.on-teal}"
+    rounded: "{rounded.pill}"
+    size: "30px"
+  roll-token:
+    backgroundColor: "{colors.tomato}"
+    textColor: "{colors.on-teal}"
+    rounded: "{rounded.pill}"
+    size: "112px"
 ---
 
-# Design System: Tabletop Supply — Studio Supply
+# Design System: Tabletop Supply — Punchboard
 
 ## Overview
 
-**Creative North Star: "Studio Supply"**
+**Creative North Star: "The Unpunched Sheet"**
 
-Studio Supply treats tabletop accessories as considered physical objects. Light mineral surfaces, charcoal sans typography, and restrained clay-red actions give material photography room to carry the identity. Walnut, ivory, felt, and slate textures belong to the objects rather than decorative interface surfaces.
+The whole storefront is one printed game component sheet. The page ground is a tiled chipboard scan with visible fibre, held under a thin warm veil. Spot inks are printed onto that board at partial coverage, so the fibre always reads through the colour. Products are die-cut pieces seated in sockets punched into the sheet. A piece's printed tab carries its name, price, stock and cart action. Its photograph sits on a lighter top ply inside a crushed die-cut rim, with the darker inner ply showing at the edges. When a piece sells out, the socket shows the empty punched hole with the photograph ghosted into it.
 
-The interface is quiet and spacious, with clear labels and ordinary controls. Photography supplies richness; the surrounding system supplies orientation. Fictional products, imagery, and prices remain visibly identified as demo content. This document captures the implemented shared storefront; individual page compositions belong in their surface briefs.
+The system is dense and tactile, not airy. A 24-column sheet packs pieces of different sizes edge to edge the way a real punchboard does: one hero piece, wide pieces, narrow pieces, compact strip pieces, and a back-of-box Contents manifest. Interaction is physical. On hover or focus a piece lifts and tilts out of its socket, and printed option tabs slide out from under it. A d20 token rolls. Pieces drop into the "Your box" drawer, which is a socket well of its own.
+
+The world rejects the template of a hero headline above a row of equal cards. Size, seating and the empty hole carry the hierarchy.
 
 **Key Characteristics:**
-
-- Light mineral ground with charcoal text and one clay-red action family.
-- One locally served sans family with restrained weights and distinct type roles.
-- Rectangular photography, flat controls, and subtly outlined product cards.
-- Material depth in images; deliberate, limited interaction motion.
-- Visible keyboard focus and explicit demo disclosure.
+- Tiled chipboard ground (512px tile) under a light veil. No flat page colour.
+- Spot inks (teal, mustard, tomato) printed over the board texture at partial opacity, never as flat fills on panels.
+- Die-cut notched corners via clip-path on tabs, panels, drawer lines and dialogs.
+- Product pieces seated in sockets framed by a raster 9-slice rim around a darker inner ply.
+- Lift-and-tilt hover with printed option tabs sliding out. Empty punched holes for sold-out products.
+- Self-hosted Archivo variable font: black, condensed display; normal-width body.
 
 ## Colors
 
-The palette is warm and quiet, leaving the photographs' walnut, ivory, and slate tones as content rather than additional interface accents. Frontmatter values are normative and retain the source CSS names where named properties exist.
+The palette has three spot inks on grey-brown chipboard. Colour is ink on board, so every large fill is a translucent ink layer over the board texture.
 
 ### Primary
+- **Press Teal** (#0d3c45): Carries actions, headings, prices, the wordmark, navigation, field rules, focus outlines and the footer. It is printed as an ink layer at 90% over the board for buttons and the footer, and used solid for text, the cart count and pagination. **Deep Press Teal** (#072a31) is its pressed state and the 2px board edge under primary buttons.
 
-- **Clay red** (`store-accent`): primary buttons, product-name hover/focus underlines, selected controls, text actions, keyboard focus, caret, and text selection.
-- **Deep clay** (`store-accent-hover`): the hover response for filled buttons.
+### Secondary
+- **Tab Mustard** (#e2a92c): The colour of the printed piece tabs, the demo notice, flash status, selected option tabs, the selected gallery thumbnail, order status and the kit's "Build the kit" button. As a fill it is printed as `rgb(236 172 34 / .74)` over board, so the rendered tone shifts with the fibre. As a solid it marks the current nav underline, link underlines and the search field's focus-within outline.
+
+### Tertiary
+- **Tomato** (#c2452a): A rare accent. It colours the d20 roll token (90% ink over board), the cart-count bump flash, the input caret, nav hover underlines, invalid-field borders and the second line of the homepage headline. **Tomato Ink** (#7a2410) is the text-safe version for errors, "Out of stock" and discount rows (4.7:1 on board).
 
 ### Neutral
-
-- **Mineral paper** (`store-paper`): page ground and search-field surface.
-- **Charcoal** (`store-ink`): headings, product names, navigation, and interface icons.
-- **Muted stone** (`store-muted`): supporting copy, image failure text, and explanatory notices.
-- **Stone line** (`store-line`): field boundaries, mobile navigation dividers, variant and specification rows, and footer separation.
-- **Mineral surface** (`store-surface`): image fallback ground, icon/secondary-button hover, and mobile feature-copy panels.
-- **Object copy** (`object-copy`): descriptive paragraphs beside material photography.
-- **White action text** (`action-text`): text and SVG strokes on filled clay controls.
+- **Chipboard** (#c6bdae): The top ply. It is the page, header and drawer ground, the piece body and the ring around the d20. It is always paired with the board texture tile.
+- **Light Board** (#dbd6cb): Field and quantity-control backgrounds, the dialog ground and image placeholders inside pieces.
+- **Deep Ply** (#8d7e6a): The darker inner ply seen through punched holes and the image-loading ground, paired with the deep texture. Socket interiors use a `rgb(88 72 52 / .62)` layer over board.
+- **Ink** (#1a1c1b): Body text.
+- **Soft Ink** (#443d31): Secondary text, notes, meta and dt labels (6.1:1 on board).
+- **Tab Ink** (#221a08): Text printed on mustard tabs and option tabs (8.6:1 on mustard ink).
+- **Cream on Teal** (#f4ecd9): Text on teal and tomato ink, and inside deep-ply wells.
+- **Spent Board** (#a69d90) / **Spent Text** (#5a5245): Disabled buttons, sold-out tabs and unavailable option tabs. Spent board is printed at 82% over the texture.
+- **Kerf** (rgb(52 42 30 / .5)): The cut line. It draws 1px insets on panels and pieces, header and drawer rules, and 2px dashed manifest dividers.
 
 ### Named Rules
+**The Ink-On-Board Rule.** Any coloured surface larger than a badge is a translucent ink layer stacked over `board-1024.webp` at 512px. A flat opaque fill on a panel, tab or button breaks the material.
 
-**The Clay Action Rule.** Use clay red for actions and visible interaction states; let the neutral field and photography occupy the larger surfaces.
+**The Teal Acts Rule.** Teal is the action and heading ink. Mustard marks a printed tab or a selection. Tomato is reserved for the d20, alerts and moments of emphasis, never for a primary action.
 
 ## Typography
 
-**Display Font:** Albert Sans, with ui-sans-serif, system-ui, sans-serif fallback.
+**Display Font:** Archivo variable (wdth 62–125, wght 100–900), self-hosted at `/fonts/archivo/archivo-latin-wdth-normal.woff2` and preloaded in the app shell (with ui-sans-serif, system-ui fallback)
+**Body Font:** Archivo at normal width
 
-**Body Font:** The same Albert Sans stack. The build serves font files locally through Laravel Vite; configured weights are regular, medium, and semibold (400, 500, 600).
-
-**Character:** Open, contemporary sans lettering keeps the shop approachable. Medium-weight headings use tight tracking and compact leading; body copy stays looser. The uppercase, tracked wordmark is an identity treatment, not a general label style.
+**Character:** One family, two voices. Display and prices are black and condensed, like a grotesk printed heavy on the board. Body, labels and meta stay at normal width, so reading text never looks squeezed.
 
 ### Hierarchy
+- **Display** (900, clamp(58px, 6.4vw, 98px), 0.86, wdth 76): Homepage sheet headline only. Its second line is a block span in tomato display (#a8391f, 3.2:1 on the board for large text).
+- **Headline** (900, clamp(44px, 5vw, 76px), 0.9, wdth 74): Page h1 on catalogue, product, kit, cart, checkout, account, orders and 404. The auth page uses clamp(36px, 3.6vw, 48px).
+- **Section Title** (900, clamp(34px, 3.6vw, 54px), 0.95, wdth 74): Board section heads under a 2px teal rule. The Contents panel and drawer heads use the same voice (36–48px, wdth 74).
+- **Wordmark** (900, clamp(28px, 3vw, 46px), wdth 70, uppercase, word-spacing .14em): Header and footer wordmark. 24px under 560px.
+- **Price** (900, 27px, wdth 80, tabular lining numerals): Piece prices. The hero piece uses clamp(28px, 2.3vw, 36px), the product page clamp(36px, 3.4vw, 52px) and strip pieces 23px.
+- **Title** (800, 21px, 1.05, wdth 82): Piece names. The hero uses clamp(22px, 1.8vw, 28px), strip pieces 18px and mobile 18px.
+- **Body** (400, 16px, 1.5): Running text. Product descriptions use 17px at 1.6 with a 62ch measure.
+- **Label** (800, 14–15px): Field labels, legends and option text, in teal. Meta text is 500 weight at 14px.
 
-- **Display:** large feature heading; balanced wrapping. The desktop token narrows at the intermediate breakpoint, becomes fluid for stacked layouts, and settles to a fixed small-screen size (44px).
-- **Headline:** secondary photographic feature heading; below the main display role. Stacked layouts use a separate responsive range (`clamp(36px, 7vw, 48px)`).
-- **Section title:** medium-weight section headings; stacked layouts use a fixed size (24px).
-- **Title:** product names and kit-item names. Product labels step down on narrower screens (15px at 1100px and below; 14px at 1023px and below).
-- **Body:** supporting descriptions and explanatory copy. The homepage's decorative description paragraphs and inline product-preview descriptions have been removed; product-page descriptions are specified with the product-information component below.
-- **Label:** primary and secondary button lettering, in sentence case.
-- **Navigation:** quiet links, small text actions, and related interface text.
-- **Wordmark:** semibold uppercase identity. It reduces to 16px with `.13em` tracking below the desktop navigation breakpoint, then 13px with `.14em` tracking at 460px and below.
+### Named Rules
+**The Two Widths Rule.** Only display text, section heads, the wordmark, piece names and prices get condensed (wdth 70–82). Everything a shopper reads in sentences stays at normal width.
 
-Prices use tabular numerals and exactly two decimals throughout the storefront, cart, checkout, and order records. Display EUR with its symbol and no “From” prefix; catalogue cards show the selected variant price, initially the first active variant in admin order. Supporting text is smaller than product labels; demo disclosure remains normal readable copy rather than a decorative eyebrow.
+**The Tabular Money Rule.** Every price uses `tabular-nums lining-nums`, does not wrap, and is formatted as EUR with exactly two decimals (en-IE). There is never a "From" prefix.
 
 ## Layout
 
-Shared content uses a centered container capped at 1680px, with the fluid gutter token. At 1023px and below, gutters become 24px. Reused spacing values in frontmatter describe observed gaps and padding; the implementation does not enforce a single mathematical spacing scale.
+The page is a `page-width` container capped at 1600px, with a fluid gutter of clamp(20px, 3.4vw, 56px). The homepage is a **24-column sheet** with a fluid column gap (clamp(16px, 1.6vw, 26px)) and row gap (clamp(22px, 2.2vw, 34px)). At desktop it has four zones. The intro (headline, lede, d20) takes columns 1–9. The hero piece takes 10–19. The Contents manifest takes 20–24. Below them sits a row with a wide piece (1–9), two narrow pieces (5 columns each) and a standard piece under the manifest (20–24), preferring a sold-out piece there. "More from the sheet" follows as a 5-up strip of compact horizontal pieces.
 
-The homepage and related-product grids use four equal columns with a 24px gap, narrowing to an 18px gap at 1100px and below. At 1023px and below they become two columns with 28px row and 16px column gaps. Product-card photographs change from a 1.2 aspect ratio to square. These are reusable product-display patterns, not a prescribed composition for every page.
+Responsive behaviour:
+- **1280px:** The intro takes 10 columns and the hero 14. Contents spans the full width as a three-part horizontal band. Row pieces take 12 columns each, and the strip becomes 3-up. Desktop navigation hides.
+- **1023px:** The header collapses to wordmark, cart and menu, and the mobile menu holds the search. The intro and hero go full width. Contents stacks. Product, kit and cart layouts go single column.
+- **760px:** Every sheet piece goes full width and the strip becomes 1-up. Filters become a 2-column grid.
+- **560px:** Product grids go 1-up and piece images use a 1.45 ratio. The cart label hides, leaving the count. The d20 shrinks to 92px.
 
-The catalogue pairs a 210px filter column with a three-column result grid, separated by 44px. Result cards use 32px row and 24px column gaps. At 1200px and below, filters narrow to 190px, the separating gap becomes 30px, and results use two columns. At 760px and below, filters move above the two-column grid: search spans the width, category and sort share a row, and minimum/maximum price share the next row. Pagination follows the results.
-
-Dedicated product pages pair a square gallery with product information in a 1.15:1 column ratio and a 56px gap, reducing to 36px at 1200px and below. At 760px and below, the gallery precedes the information in one column. Breadcrumbs wrap above the pair; related products sit below it. Specifications use ruled label/value rows that allow text wrapping.
-
-Wide photographic features position copy in the photograph's open space on desktop. At 1023px and below, copy occupies a mineral panel before the image; the photograph crops toward the right. Small-screen image height settles at 210px. Navigation changes from inline desktop links to an explicit menu control and divided vertical links at the same breakpoint.
-
-Products open on dedicated pages. The homepage kit banner opens the dedicated configurable kit page; component photographs and links appear there. Footer groups stack and wrap below the desktop navigation breakpoint. Text/image order and readable names are preserved across layouts.
-
-Account forms remain centered in a single readable column; cart and account pages use the shared container. Desktop cart rows pair a 120px square photograph with flexible information and a separate line total; the list sits beside a 300px summary with a 64px gap. The gap reduces to 32px at 1100px. At 1023px and below, the summary is 270px wide with a 24px gap, photographs become 88px, and line totals move beneath the information. At 760px and below, the summary follows the list, page headings reduce from 36px to 30px, form gaps tighten from 24px to 20px, and row names reduce from 18px to 16px. At 380px and below, row photographs become 72px, row gaps 14px, and quantity controls wrap with an 8px gap. These are observed account/cart adaptations within the incumbent world.
-
-Checkout and receipts reuse the shared container with a flexible detail column beside a 380px summary and a 72px gap. At 1023px and below, the summary becomes 320px with a 32px gap; at 760px and below, it follows the details in one column with a 36px gap. Checkout details have a 600px maximum measure on wider screens. Contact and delivery fieldsets use a 36px separation; city/postal fields share two columns with a 20px gap, tightening to 14px on small screens. Summary padding steps from 28px to 24px to 20px at these breakpoints. Checkout/order headings reduce from 36px to 30px on small screens. Receipt rows use 88px photographs and 20px gaps; on small screens they use 64px photographs, 14px gaps, and move line totals below the item information. Order-history rows move from four columns to two at 760px and below, preserving number, date, status, total, and receipt link.
+Catalogue grids are 3-up beside a 230px sticky filter panel and drop to 2-up at 1100px. Generic product grids are 4-up, then 3, 2 and 1. The cart sits beside a 340px summary, and checkout beside a 400px summary.
 
 ## Elevation & Depth
 
-Product cards remain flat at rest. At the user’s request, fine-pointer hover adds a subtle `0 4px 12px rgb(36 39 37 / .08)` shadow over 160ms with the existing store easing. The fixed confirmation toast uses `0 8px 32px rgb(36 39 37 / .2)` to separate feedback from underlying content. Thin boundaries and spacing otherwise establish storefront separation; material photography supplies the substantial depth. Reduced motion retains the existing .01ms transition override.
+Depth here is physical, not ambient. There are three planes. The **deep ply** is darker and shows through holes. The **board** is the sheet surface. A **lifted piece** has been popped out. Sockets sink by framing the deep ply in a raster rim. Pieces sit flush at rest with only a kerf ring and a 2–3px contact shadow. They earn a long, warm lift shadow only on hover, on focus, or once popped out (kit slots, product gallery).
+
+### Shadow Vocabulary
+- **Lift** (`box-shadow: 0 22px 28px -14px rgb(38 26 12 / .55), 0 3px 6px rgb(38 26 12 / .18)`): A piece lifted out of its socket on hover or focus, seated kit-slot pieces and the product gallery photo.
+- **Seated contact** (`box-shadow: 0 0 0 1px var(--kerf), 0 2px 3px rgb(38 26 12 / .25)`): A piece at rest in its socket.
+- **Tab drop** (`box-shadow: 0 6px 12px -6px rgb(38 26 12 / .6), inset 0 0 0 1px var(--kerf)`): Option tabs and kit slot labels sliding out from under a piece.
+- **Board edge** (`box-shadow: 0 2px 1px #072a31`): The thickness of a printed button. It collapses to 0 with a 2px translateY on press.
+- **Drawer and dialog** (`-20px 0 40px -18px rgb(38 26 12 / .55)`; `0 30px 60px -20px rgb(26 22 16 / .6)`): Overlays only.
+- **Ringed token** (`0 0 0 6px var(--board), 0 0 0 7px var(--kerf), 0 8px 14px -6px rgb(38 26 12 / .5)`): A round token punched from the board (d20) and the gallery photo's board margin.
 
 ### Named Rules
+**The Flush-Until-Touched Rule.** Pieces rest flush in their sockets. Lift and tilt appear only in response to hover, focus or seating, never as a resting decoration.
 
-**The Object Depth Rule.** Let material photographs carry depth; keep surrounding controls and product cards flat.
+**The Hole Is Deeper Rule.** Anything that holds pieces (product sockets, the drawer well, cart lines, the kit table, the product gallery) is a deep-ply well framed by the rim, not a raised card.
 
 ## Shapes
 
-Controls, fields, photographs, and content panels have square corners. Thin neutral borders describe secondary controls and separation without enclosing every content block.
+There are two corner languages, and each has its own job. **Die-cut notches** (`--notch`, 16px chamfers on the two top corners via clip-path) shape everything printed on the board as a panel or tab. That covers piece tabs, the Contents manifest, filters, specifications, the kit manifest, cart and checkout summaries, account details, auth panels, order rows, cart and drawer lines, and confirmation dialogs. Strip-piece tabs chamfer only the top-right corner (14px). **Rounded die-cuts** shape the pieces you press: buttons (10px), fields and option tabs (8px), piece bodies (6px) and images inside them (3px). Chits, pills, the cart count, pagination and the d20 are fully round (999px / 50%).
 
-Interface icons are original inline SVG geometry with rounded stroke ends and joins (1.5 stroke width in a 24-unit viewBox). Default icons are 22px. Icon-only controls retain a minimum 44px target even when the glyph is smaller. Product names retain the hover/focus inspection cue; a separate cart SVG identifies purchase actions on cards and the product page.
+Sockets are framed by `rim-640.webp`, a crushed die-cut wall crop, applied as a `border-image` 9-slice (slice 16, 14px width, stretched; 11px on strip pieces) around the deep-ply padding box. Dividers inside manifests are 2px dashed kerf lines, like a fold or perforation. Section heads sit under a solid 2px teal rule.
 
 ## Components
 
 ### Buttons
+Tactile, printed and slightly thick.
+- **Shape:** Rounded die-cut (10px), minimum height 48px (44px in pieces, 56px for the main product and kit purchase).
+- **Primary:** Cream text on teal ink printed over board, 12px × 22px padding, 800 weight at 16px, with a 2px deep-teal board edge. Hover deepens the ink to 94% deep teal. Active presses down 2px and the edge disappears.
+- **Mustard:** Tab-ink text on mustard ink with an amber edge. Used for "Build the kit" in the Contents manifest.
+- **Secondary:** Transparent with a 2px inset teal ring. Hover adds an 8% teal wash. Used for "View cart" and the compact Notify.
+- **Disabled:** Spent board fill with spent text, no edge, not faded.
+- **Text button:** Teal, 700 weight, with a mustard 2px underline that turns teal on hover.
 
-Direct, rectangular actions with room for a contextual SVG.
-
-- **Primary:** clay fill, white text, square corners, minimum height (48px), and the frontmatter padding. Inline arrows identify navigation; cart SVGs identify product purchase actions and share the text color.
-- **Secondary:** transparent fill, charcoal text, and a stone-line border (1px). Hover uses the mineral surface.
-- **Hover / Focus:** filled actions deepen their clay color. Background and color transition over 180ms using the shared easing. Keyboard focus uses a clay outline (2px) offset outside the control (5px).
-- **Icon-only:** transparent, square control with minimum width and height (44px), compact padding, and mineral-surface hover over 160ms.
-- **Text action:** clay text, no enclosing border, minimum height (44px), and an underline on hover with a 5px offset.
-- **Disabled:** the shared button rule lowers opacity to .5 and uses a not-allowed cursor. Filter submission and quantity controls use this state while requests run or quantity reaches a limit.
-- **Purchase disabled:** available-product Add to cart disables during submission or variant updates with stone-line fill/border, muted text, full opacity, and a not-allowed cursor. Disabled checkout submission uses the same neutral treatment. Unavailable variants use the notification action instead.
+### Chips
+- **Category chits:** Pill-shaped (999px), light ink over board with a 2px teal inset ring, 800 weight at 15px. Hover pops them up 2px with the pop ease. The current chit inverts to teal ink with cream text.
+- **Order status:** Mustard-ink pill with tab ink, capitalised.
 
 ### Cards / Containers
-
-Physical objects first, with labels directly underneath.
-
-- **Corner Style:** square rectangular photography; no rounded card shell.
-- **Background:** transparent card; mineral surface behind image loading/failure content.
-- **Shadow Strategy:** flat at rest; product cards use only the subtle fine-pointer hover shadow. The separate fixed confirmation toast uses the feedback shadow described above.
-- **Border:** a subtle 1px stone-line outline encloses each card.
-- **Internal Padding:** photographs meet the outer border. Metadata and purchase controls have 12px horizontal insets; controls leave 12px below them. Metadata begins below the image (14px on desktop; 12px on stacked layouts).
-- **States:** the entire product image/name/price region is one link to the dedicated product page. Its accessible name includes the product name, two-decimal price, and out-of-stock status when applicable. Hover gently enlarges only the photo (`scale(1.035)`) over 500ms. Hover and keyboard focus turn the product name clay and draw a clay underline (1px thick, 5px offset); focus also retains the shared outline around the full link.
-- **Purchase action:** a separate square cart-SVG target (44px) sits below the metadata beside a labelled option dropdown or “Add to cart” hint. Multiple active variants are selected on the card and its cart button adds the selection directly; a single available variant adds one item. Product links retain the chosen variant. The target uses clay text, a stone-line border, and mineral hover with a clay border. Processing disables direct addition; server failures appear as clay alerts beneath the actions.
-- **Unavailable:** fade only the image to .45 opacity with .65 grayscale, keeping product text readable. Muted “Out of stock” text shares the price row. A selected unavailable variant replaces the cart target with compact “Notify”, or “Cancel alert” for an active request, with full accessible labels. Wholly unavailable products also default to their first variant, with Notify immediately available. The image/metadata link remains available for inspection; purchase controls align at the card bottom.
+- **Pieces** (the product card) are a notched mustard tab stacked over a rim-framed socket. Tab: name (title) and price (price, teal) on the first row, meta under the name, then stock and cart action. Socket: the piece body is a 6px-rounded board plate, 7px padded, holding the photo.
+- **Size variants:** `hero` (1.75 photo ratio, larger name and price, may use a feature plate photo), `wide` (1.9 ratio, socket fills a 240px minimum), `narrow` (price drops under the name, actions wrap), `standard`, and `strip` (socket and tab side by side at 46/54, meta and stock hidden, icon-only cart button with a visually hidden label).
+- **Panels** (Contents, filters, specifications, summaries, account details) use light ink over board, a kerf inset ring, the notch clip and 18–22px padding. Rows are divided by 2px dashed kerf.
+- **Wells** (cart lines, drawer well, kit table, gallery) use the deep ply inside the 14px rim. Empty-state wells (`empty-products`, `cart-empty`) are 16–18px rounded deep-ply blocks with an inset shadow and cream text.
 
 ### Inputs / Fields
-
-Plain, labelled fields and rectangular controls on the paper ground.
-
-- **Style:** stone-line border (1px), square corners, horizontal inset (14px), and an inline search SVG. The input has vertical padding (14px), charcoal text, muted placeholder text, and a clay caret.
-- **Focus:** a focus-within clay outline (2px) with a 3px offset surrounds the whole field; the internal input does not draw a second ring.
-- **Catalogue controls:** search, category, starting-price limits, and sort use visible labels, stone-line borders, square corners, and minimum 44px heights. Native selects remain ordinary controls. The price limits share a borderless fieldset with a visible legend.
-- **Feedback:** validation uses clay error text and invalid-field borders. Submitting filters focuses the result count on success or the first invalid field on failure. While applying filters, the button reads “Applying…” and disables; the result region exposes its busy state and dims. Filters are submitted to the server and preserved in the URL.
-
-### Pagination and Recovery
-
-Pagination uses ordinary links with 44px minimum targets. The current page has a clay fill, white text, and a current-page accessibility state; unavailable previous/next positions are muted text. Page links retain the active filter and sort query. Empty results have a plain heading, explanation, and secondary “Clear filters” action. Missing product URLs show a quiet page-not-found heading and a primary link back to the catalogue.
-
-### Product Gallery and Information
-
-The square main photograph is followed by thumbnail buttons when more than one image exists. Thumbnails are 80px wide on desktop and 68px at 760px and below; the current image has a clay border and a pressed state. Buttons have descriptive image-position names. Gallery selection changes the photograph without navigating away.
-
-Product information places the name, selected EUR price, and description before the variant controls. The price uses tabular numerals and a polite live region. Description text has loose leading (1.7) and a maximum measure (65ch). SKU text and ruled specification/selected-option rows follow availability and quantity.
-
-### Variants, Stock, and Quantity
-
-Variants are compact native radio choices with a 44px minimum target, arranged on one line when they fit and wrapping at narrow widths. Each choice displays its name and EUR price. Sold-out choices remain selectable, with muted stone text, mineral fill, a 2px grey border and screen-reader stock text; the visible availability status follows the choices. Selected unavailable choices retain the same grey border and use the checked radio to indicate selection; available selections retain the clay border and radio accent. Selecting a variant updates the URL and obtains its price, SKU, options, and stock from the server. During the request, the fieldset disables and status text reads “Updating selection…”.
-
-Availability appears as readable status text with the available count or a semibold clay “Out of stock”. Quantity is a bordered group with labelled numeric input and 44px decrease/increase buttons. It appears only for an in-stock variant, clamps to one through the allowed quantity limit, and resets to one on variant changes. The upper limit is the smaller of 99 and current displayed stock. The quantity label and control align together on the left with a 16px gap. “Add to cart” uses a cart SVG for available selections; the header cart icon provides cart navigation. Unavailable variants replace it with “Notify when available”, which sends guests through sign-in. Active requests expose “Cancel notification”. Subscription success appears in a dismissible bottom-right live-status toast without shifting page content. While adding, the action reads “Adding…” and disables alongside variant and quantity controls. Quantity or variant failures appear in clay alert text below the action; successful additions reset quantity to one and announce confirmation in the shared status strip. Server validation determines the accepted quantity and current price; adding does not reserve stock.
+- **Style:** Light board fill, 2px solid teal border, 8px radius, 46px minimum height (50px in checkout and account), 16px text, tomato caret.
+- **Focus:** A 3px solid teal outline offset 3px. The header search uses a mustard focus-within outline instead.
+- **Error:** The border turns tomato. The message below is tomato ink at 14px, 700 weight.
+- **Quantity control:** A 10px-rounded light-board bar with a teal inset ring and 46px minus/plus buttons on either side of a centred 56px number field.
 
 ### Navigation
+- **Header:** Sticky and printed along the top of the sheet, on the same veiled board with a kerf bottom rule. A 28px mustard-ink demo notice runs above it. Order: teal uppercase condensed wordmark, "Catalog" link, search field, then Sign in / Account / Orders and the "Your box" cart (box glyph, label, teal count pill). The current link gets a 3px mustard underline offset 8px, and hover gets the same in tomato. The count pill bumps (scale 1.35, -6° rotation, tomato flash, 520ms pop ease) when a piece is added.
+- **Mobile (≤1023px):** Wordmark, cart and a menu toggle. The menu holds the search plus a submit button, and 50px-tall links between dashed kerf rules, each with a trailing arrow.
+- **Footer:** A teal-ink band over board with a cream wordmark and links, mustard hover underlines and a mustard focus outline.
 
-The live-text wordmark anchors a quiet desktop header with three grid columns: equal flexible side columns and a central “Catalog” link. The link stays centered in the page regardless of the width of the right-hand account actions. At the mobile breakpoint the header returns to its compact flex layout and Catalog remains in the menu. The header stays at the top during scrolling, with an opaque paper background; anchor targets leave space below it, and the skip link remains above it when focused. The homepage-kit banner is no longer linked from the header or mobile menu. Links turn clay red on hover over 160ms. The responsive menu uses 48px-high link rows, stone dividers, and right-aligned SVG arrows. Search and menu controls expose their open state; Escape closes them, and search manages input/opener focus. Desktop header search remains on the homepage and product pages; it submits to the catalogue, where the filter form supplies search instead. Header “Sign in” becomes “Account” for an authenticated customer. A cart SVG and its tabular item count remain visible on every screen, with a count-bearing accessible name and a minimum 44px target. Desktop header actions appear in Cart / Orders / Account order; Orders appears only for signed-in customers. At 1023px and below, Orders and Account/Sign in move into the mobile menu and header search is hidden; Cart stays beside the menu control. The catalogue remains the search path on small screens. Breadcrumbs link back to all accessories and the product's category. The footer repeats small links and an SVG back-to-top action without a second visual navigation language. The short top demo notice is the retained disclosure; decorative taglines, the footer disclaimer paragraph, and the banner price have been removed.
+### Option Tabs
+Variant choice printed as tabs (radio inputs inside labels). On pieces, tabs hide behind the socket's right edge and slide out (opacity plus an 18px translateX, staggered 40ms) when the piece is hovered or focused. On touch devices (`hover: none` or `pointer: coarse`) they sit statically below the photo as wrapping rounded tabs. The selected tab is mustard ink, unavailable tabs are spent ink with "· Out of stock", and focus outlines the whole label in teal. Sold-out options stay selectable. On the product page, `variant-option` tabs use the same grammar with a teal inset ring, and the selected one lifts 3px with a -1° rotation.
 
-### Account Forms and Details
+### Sold-Out Piece
+The tab switches to spent ink and the stock line reads "Out of stock" in a deeper tomato (#5e1a0a) that holds 4.5:1 on spent ink. The piece body drops its board plate and contact shadow, so the socket reads as an empty punched hole. The photo sits inside at 38% opacity with grayscale(.8) sepia(.25) and multiply blending. The cart action becomes Notify: a compact secondary button when restock is available, otherwise a disabled spent button.
 
-Sign-in, registration, reset-link request, and new-password forms share a centered single column (maximum 460px), medium-weight heading, visible labels, and a full-width clay primary action. Fields reuse the catalogue's square paper-ground controls with a taller target (minimum 48px) and readable input text (16px). Name appears on registration; email appears on all forms; registration and new-password forms include password confirmation and a plain password requirement hint. Sign-in pairs a clay-accented “Remember me” checkbox with the reset path. Alternate sign-in/registration links and return/request-new-link paths are underlined clay text below the form.
+### Contents Manifest
+The back-of-box panel for the Game Night Kit. It has a large condensed "Contents" head with the kit name under it, then a list of 74px thumbnails, each with "qty × name" and the default variant (or "Currently unavailable"). A dashed-kerf "Together" total follows, with a note in place of the total when a slot is unavailable, then a full-width mustard "Build the kit" button. It reflows to a horizontal band at 1280px and stacks at 1023px.
 
-Field failures use the shared clay text and invalid-field border, associate the message with its input, and focus the first invalid field after a response. Password fields clear after success or failure. While submitting, the primary action disables and reads “Please wait…”. Reset-token failures use a clay alert. Successful reset requests and other account/cart confirmations appear in the shared mineral status strip (14px text, 16px vertical padding, status role).
+### Roll for a Pick
+A 112px round tomato-ink d20 token, ringed by the board and kerf, with a 30%-opacity d20 line glyph and a large tabular face number. Hover tilts it (-4px, -8°). Clicking hops and spins it (900ms) while the face cycles. It then settles on a random in-stock, non-kit product and announces "You rolled N: name price" in a live region. With reduced motion it settles at once.
 
-Account details show Name and Email in plain ruled label/value rows (maximum 640px), with wrapping email text. A clay “View your cart” link and bordered “Order history” and “Sign out” actions follow; sign-out disables and reads “Signing out…” while submitting. This surface shares the storefront header and footer rather than introducing a dashboard shell.
+### Your Box Drawer
+A native `<dialog>` opened modally from the right (440px max, slides in over 380ms) with a warm 45% backdrop. Clicking the backdrop or pressing Escape closes it. The header shows "Your box" and the piece count. The body is a rim-framed deep-ply well holding notched board lines (64px image, name link, variant · qty × unit price, Remove text button, line total) that seat in with a staggered drop-and-rotate. Its contents come from the server through the optional `miniCart` Inertia prop, reloaded when the drawer opens, after an add and after a remove. The foot holds the subtotal, the demo checkout note and the actions: primary Checkout or "Sign in to check out" listed first, with secondary View cart.
 
-### Cart Rows and Summary
+### Kit Builder
+A rim-framed kit table on a 2:1 grid. The first slot spans two rows. Each slot shows a seated board piece with a mustard slot label (name, variant, price). Empty slots ghost to 30% with grayscale, and seating a choice replays the seat-in pop. Beside it, a notched kit manifest holds the kit option tabs (`kit-tab`: light ink and teal ring, mustard when selected, spent when unavailable), a dashed-kerf total and a 56px primary purchase button.
 
-The cart heading pairs “Your cart” with a readable total item count. A populated cart uses a ruled list of square product photographs, linked product names where available, variant names, current EUR unit prices, labelled quantity inputs with automatic saving, clay “Remove” actions, and tabular line totals. Product names use the same clay underline cue on hover/focus as other inline product links. The server supplies current prices and quantities; these are cart values, not order snapshots.
-
-Quantity accepts one through the smaller of 99 and available stock. The native quantity arrows save immediately; typed edits save on change or form submission. Unchanged and invalid values are not submitted. The input disables while either row request runs, with a polite “Updating…” / “Quantity updated.” status; remove reads “Removing…”. Rejected quantity edits retain the attempted value, show an associated clay alert, and focus that row's input. Stock changes and unavailable or inactive selections remain visible with an explicit issue. Lines with no available quantity show their retained quantity as text and keep Remove available; the layout never hides them as if removal had succeeded.
-
-The mineral summary panel contains a plain “Summary” heading and ruled Subtotal row, followed by issue feedback when needed. Supporting text names €5.00 shipping within Bulgaria and explains that stock is checked when placing the demo order. A primary “Continue to checkout” action appears for account holders; guests see the sign-in explanation and “Sign in to checkout”. Carts with issues retain a disabled “Checkout unavailable” action. Everyone has “Continue shopping”. The cart shows its subtotal rather than a checkout grand total. The empty cart replaces rows and summary with a readable heading, brief explanation, and “Browse accessories” recovery action. Guest/account persistence and login/registration merging retain these same controls and visual states.
-
-### Demo Checkout
-
-The conventional single-page form continues the existing Studio Supply system. A clear demo disclosure states that no payment is taken, nothing is shipped, and fictional details should be used. The form contains Contact and Delivery address fieldsets; “Use example details” supplies a fictional identity and Sofia address. Country is the ordinary single-option Bulgaria select. There is no payment-choice section. The summary retains the explicit demo acknowledgement. After placement, purchased lines are cleared and encrypted browser history is invalidated so returning to the cart retrieves current server data.
-
-Fields have visible labels (14px), square stone-line boundaries, transparent fill, charcoal text, 48px height, and 10px/12px insets. Clay invalid borders and associated error text identify problems. Native inputs and selects retain visible keyboard focus; fieldsets disable while placing the order. A clay-bordered “Review your checkout” alert provides recovery copy and a return-to-cart link for cart issues; failed submissions focus the first invalid field or the alert.
-
-The mineral “Your order” panel shows square product thumbnails (56px), names, variants, quantities, line totals, and a ruled Subtotal / Shipping · Bulgaria / Total breakdown. A larger total (20px) is separated with a neutral rule. A labelled demo-acknowledgement checkbox precedes the full-width “Place demo order” action with its two-decimal EUR total; submission reads “Placing order…” and disables. “Edit cart” remains the recovery path. Declines and invalid details return actionable feedback within this same form.
-
-### Order Receipts and History
-
-Receipts show the order number, date, a neutral bordered status label, immutable item details, SKU/unit price/quantity/line totals, and the saved contact/delivery address. Their mineral summary repeats the saved subtotal, shipping, and total. Placed receipts reiterate the simulation; cancelled receipts state that stock was restored and the record remains.
-
-Eligible receipts expose “Cancel demo order” as an inline text action. It opens a native modal dialog with an order-specific cancellation message, secondary “Keep order” action, and primary “Confirm cancellation” action. The dialog has a paper surface, stone border, 28px padding, and a dim charcoal backdrop; it stays within the viewport. Native modal behavior traps focus and makes the background inert. Initial focus goes to Keep order, Escape dismisses it, and dismissing restores focus to the opener. Submitting reads “Cancelling…” and disables the confirmation controls; failures use the existing clay alert treatment. “Continue shopping” follows the summary.
-
-Order history uses ruled rows with an underlined order-number link, date, readable status, tabular total, and “View order” action. Its empty state uses a plain heading, brief guidance, and “Browse accessories”; longer histories reuse the established pagination treatment. No new dashboard chrome, palette, or motion language is introduced.
-
-### Configurable Game Night Kit
-
-The homepage hero action reads “View accessories”. The kit banner links to `/products/game-night-kit` without expanding homepage content. The kit page reuses the product gallery/information layout and existing kit photograph, followed by 88px component photographs and links. Three flat labelled selects choose eligible Aether dice, walnut tray, and lunar playmat variants. Each option names the variant and its EUR price; out-of-stock options are labelled and disabled. A live total sums component prices, and one cart action adds all selected items atomically as ordinary lines. Invalid selections leave the cart unchanged and show an actionable error.
-
-Catalogue cards have a subtle 1px stone-line border with square corners and no resting shadow; fine-pointer hover adds the user-requested soft shadow. Photographs meet the top border; product metadata and purchase controls have 12px horizontal insets, with 12px space below the controls. Cards use labelled native variant selects, followed by an actual cart button. Multi-variant products initially select the first active variant in admin order (normally small/standard); the card's price and product link follow that selection and any subsequent change. Single-variant cards add directly. Kit cards expose one selector per component and preserve all choices in the destination URL. Controls sit outside the photograph/name link and disable during submission. Stock text shares the price row; purchase controls align at the bottom of each card. Sold-out imagery stays faded. Sold-out individual options remain selectable and show grey styling; their cart action becomes a compact Notify action with a full accessible label, or Cancel alert for an active request. On phones, standard card selectors occupy their own row and kit cards span the full grid width so component names and selections remain readable.
-
-### Filament Administration
-
-The `/admin` panel uses Filament 5’s compiled native component system, local Inter,
-Heroicons and its generated clay-derived primary palette. Its rounded forms,
-white/neutral surfaces, searchable tables, responsive sidebar, notifications and
-confirmation dialogs remain independent of the Vue storefront’s square-cornered
-Studio Supply components. Do not import storefront CSS into the panel.
-
-Group navigation by Catalogue, Inventory and Orders. Use labelled EUR price fields,
-signed stock adjustments with required reasons and visible field errors, upload
-constraints beside the image control, and explicit eligible-option checkboxes for
-kit components. Order details show saved snapshots and totals without edit fields;
-confirmation dialogs guard fulfilment/cancellation. Refresh status and remove
-completed transition actions immediately. On narrow screens the sidebar collapses,
-forms stack, and wide tables scroll inside their container without page overflow.
-
-### Coupons
-
-Checkout adds a labelled coupon input with Apply and Remove in the existing quiet
-summary. Errors appear beside the input, with a clear recovery action. A successful
-application names the code and percentage; the totals show the negative discount
-before shipping and the revised total. Receipt totals retain the saved code,
-percentage and amount. The input's Enter key applies the code without placing an
-order. Controls expose loading, disabled and validation states. Admin coupon forms
-and read-only redemptions use native Filament conventions. No new color, font,
-shadow or motion tokens are introduced.
-
-### Material Photography
-
-Use the implemented responsive image pattern: defined dimensions, `srcset`, object-fit cover, descriptive alt text, and a readable “Image unavailable” fallback. Hero imagery is prioritized; the second feature is lazy loaded. Shipping WebP widths are 768/1536 for wide scenes and 480/960 for individual objects. Keep source and derivative provenance as recorded in `docs/ASSETS.md`; photography is illustrative demo content.
-
-### Named Rules
-
-**The Inspection Motion Rule.** Motion supports state changes and product-photo inspection; reduced motion removes the photo scale and smooth scrolling, with transition durations reduced to .01ms. Do not add entrance animations to this system.
+### Motion
+`--ease` (cubic-bezier(.16, 1, .3, 1)) handles settles, slides, fades and view transitions. `--ease-pop` (cubic-bezier(.34, 1.28, .64, 1)) handles physical overshoot: piece lift (420ms), option tabs (380ms), chits, thumbnails, the cart-count bump and seat-in. The card photo shares a `view-transition-name` (`product-{id}`) with the first product gallery image, so it morphs in 420ms. The root crossfades in 260ms. Under `prefers-reduced-motion`, all animations and transitions collapse to 0.01ms, piece lift and zoom are removed, view-transition animations are disabled and the d20 settles without rolling.
 
 ## Do's and Don'ts
 
 ### Do:
-
-- **Do** use the clay action family for controls, focus, and interaction feedback.
-- **Do** keep photographs rectangular and product metadata plainly readable beneath them.
-- **Do** use the same locally served Albert Sans family for display, body, and interface text.
-- **Do** preserve visible keyboard focus, accessible expanded states, and reduced-motion behavior.
-- **Do** visibly identify fictional products, imagery, and illustrative prices as demo content.
-- **Do** show EUR prices with exactly two decimals, keep purchase cart SVGs separate from product inspection links, and preserve explicit unavailable states.
+- **Do** print every coloured surface as an ink layer over `board-1024.webp` at 512px (`--teal-ink`, `--mustard-ink`, `--light-ink`, `--spent-ink`), so the fibre shows through.
+- **Do** frame anything that holds pieces in the `rim-640.webp` 9-slice (14px) around the deep ply.
+- **Do** clip printed panels and tabs with the 16px `--notch`, and keep pressed controls on the rounded die-cut radii (10px buttons, 8px fields and tabs).
+- **Do** show prices in EUR with two decimals and tabular numerals, never prefixed with "From".
+- **Do** show a sold-out product as an empty punched hole with the ghosted photo, keep sold-out options selectable, and replace the cart action with Notify.
+- **Do** keep the mustard demo notice ("Demo store · Fictional products & prices") above the header on every page.
+- **Do** use `--ease-pop` only for physical pops and seats and `--ease` for everything else, and honour reduced motion.
+- **Do** keep text on board at 4.5:1 or better: teal, ink, soft ink, or tomato ink for small text.
 
 ### Don't:
-
-- **Don't** add resting card shadows or raised shells; retain the requested subtle product-card hover shadow and the fixed confirmation toast's feedback shadow.
-- **Don't** spread the wordmark's uppercase tracking into ordinary headings and action labels.
-- **Don't** replace material photography with decorative interface texture.
-- **Don't** add entrance animations or retain product-photo scaling for reduced-motion users.
-- **Don't** treat this homepage's sequence as a mandatory layout for every future surface.
-- **Don't** add a “From” prefix, omit the notification action for an unavailable variant, or collect real payment details in demo checkout.
-
-Extraction sources: `resources/css/app.css`, `resources/js/components/storefront/`, `resources/js/pages/Welcome.vue`, `resources/js/pages/Catalogue.vue`, `resources/js/pages/Product.vue`, `resources/js/pages/auth/AuthForm.vue`, `resources/js/pages/Cart.vue`, `resources/js/pages/Account.vue`, `resources/js/pages/Checkout.vue`, `resources/js/pages/orders/`, `resources/js/utils/money.js`, `config/store.php`, `resources/views/errors/404.blade.php`, `vite.config.js`, and `resources/views/app.blade.php`. The original visual system remains grounded in the homepage review; stage-2 behavior and responsive layouts were checked against the final captures and `VERIFICATION.json` in `.impeccable/review/catalogue-stage2/`. Stage-3 account/cart behavior and responsive layouts are recorded against the final captures and `VERIFICATION.json` in `.impeccable/review/accounts-cart/`. Stage-4 checkout/order, price, cart-action, and unavailable patterns are derived from the shipped source and the ship verdict in `.impeccable/review/checkout-stage4/FINISH_REVIEW.md`, which records the 16 supplied captures; this documentation pass did not run a browser. Filament admin patterns are documented above. The later sold-out refinement follows the finished product/card/notification/toast source and all four inspected captures in `.impeccable/review/stock-refinement/`, with the ship verdict and capture context in `FINISH_REVIEW.md` and `VERIFICATION.md`. This extension preserves incumbent palette, fonts, spacing, typography, sidecar ramps, and image provenance. Pre-existing detector omissions and extraction limits remain reported in the review documentation rather than silently repaired. Synthetic dice limitations remain asset limitations, not system rules.
+- **Don't** fill panels, tabs or buttons with flat opaque colour that hides the board.
+- **Don't** give resting pieces a lift shadow. Lift is a hover, focus or seated state.
+- **Don't** use tomato for primary actions or small text on board. Use tomato ink (#7a2410) for text-sized alerts.
+- **Don't** condense body copy. Width below 100% is for display, heads, wordmark, piece names and prices only.
+- **Don't** lay products out as a row of equal cards on the homepage. The sheet mixes hero, wide, narrow, standard and strip pieces with the Contents manifest.
+- **Don't** add small uppercase labels above headings. Headings stand alone on the board.

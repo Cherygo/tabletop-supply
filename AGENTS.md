@@ -18,7 +18,7 @@ the actual setup. The plan describes future work, not implemented features.
 - Laravel 13, PHP 8.4+, Composer 2, PostgreSQL 16, PHPUnit, and Laravel Pint.
 - Vite and Tailwind CSS; Node 24 LTS is the recommended build runtime.
 - Vue 3 and Inertia 3 are installed for the storefront. The homepage renders
-  `resources/js/pages/Welcome.vue`, implementing the responsive Studio Supply
+  `resources/js/pages/Welcome.vue`, implementing the responsive Punchboard
   homepage with reusable components in `resources/js/components/storefront`.
   `resources/views/app.blade.php` is the Inertia document shell. `/catalog`
   is the database-backed catalogue and `/products/{slug}` is a
@@ -39,12 +39,14 @@ the actual setup. The plan describes future work, not implemented features.
 - Five unapproved desktop image mockups live in `.impeccable/mocks/decision/`,
   with a local comparison gallery in `public/designs/index.html`. These are
   exploration artifacts, not implemented storefronts. Read `PRODUCT.md` for the
-  confirmed shopping-first brief. Studio Supply is selected, with two further
-  compositions in `.impeccable/mocks/studio-supply/` and their comparison page at
-  `public/designs/studio-supply.html`. The user approved combining the original and
-  photography-led compositions (options 1 and 2): hero, selected products, then a
-  featured banner. Preserve that implemented direction using `DESIGN.md`; source
-  and shipping image provenance is documented in `docs/ASSETS.md`. Follow
+  confirmed shopping-first brief. The earlier Studio Supply direction (mocks in
+  `.impeccable/mocks/studio-supply/`) was replaced on 30 October 2026 by the
+  user-chosen Punchboard redesign: chipboard sheet, die-cut product pieces with
+  pop-out option tabs, Contents kit manifest, d20 roll, "Your box" cart drawer
+  (optional `miniCart` Inertia prop), visual kit builder and view transitions.
+  Preserve it using `DESIGN.md` and the direction contract in
+  `.impeccable/surfaces/resources-js-pages-welcome-vue.md`; source and shipping
+  image provenance is documented in `docs/ASSETS.md` (Sol 6.1 generated). Follow
   `docs/IMPLEMENTATION_PLAN.md` for delivery order; Stage 11 server preparation is
   in progress.
 - Filament 5.10.2/Livewire 4.4.7 administration is installed at `/admin`, with
