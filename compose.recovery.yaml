@@ -1,0 +1,91 @@
+# Isolated restore only; scripts/server/recovery.py creates its private settings.
+x-app: &app
+  image: ${RECOVERY_IMAGE:?Use the archived image}
+  pull_policy: never
+  env_file: ${RECOVERY_ENV_FILE:?Use recovery.py}
+  environment:
+    APP_ENV: production
+    APP_DEBUG: 'false'
+    APP_URL: http://127.0.0.1:${RECOVERY_HTTP_PORT:?Set loopback port}
+    TRUSTED_PROXIES: ''
+    SESSION_DOMAIN: ''
+    SESSION_SECURE_COOKIE: 'false'
+    SESSION_COOKIE: ${COMPOSE_PROJECT_NAME}_session
+    DB_CONNECTION: pgsql
+    CACHE_STORE: database
+    SESSION_DRIVER: database
+    DB_QUEUE_RETRY_AFTER: '120'
+    DB_URL: ''
+    DB_HOST: postgres
+    DB_PORT: '5432'
+    MAIL_MAILER: smtp
+    MAIL_HOST: mailpit
+    MAIL_PORT: '1025'
+    MAIL_URL: ''
+    MAIL_SCHEME: ''
+    MAIL_USERNAME: ''
+    MAIL_PASSWORD: ''
+    QUEUE_CONNECTION: database
+    LOG_CHANNEL: stderr
+  volumes:
+    - uploads:/var/www/html/storage/app
+  networks: [recovery]
+  init: true
+  restart: 'no'
+  security_opt: [no-new-privileges:true]
+  logging:
+    driver: json-file
+    options: {max-size: 10m, max-file: '3'}
+
+services:
+  postgres:
+    image: ${RECOVERY_POSTGRES_IMAGE:?Use archived PostgreSQL image}
+    pull_policy: never
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:?}
+      POSTGRES_USER: ${DB_USERNAME:?}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    networks: [recovery]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: 'no'
+  mailpit:
+    image: ${RECOVERY_MAILPIT_IMAGE:?Use archived capture image}
+    pull_policy: never
+    networks: [recovery]
+    restart: 'no'
+  web:
+    <<: *app
+    healthcheck:
+      test: [CMD, php, -r, "exit(@file_get_contents('http://127.0.0.1:8080/ready') === false ? 1 : 0);"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  preview:
+    # Publish through a relay: app/database remain on an internal-only network.
+    # This also works with Docker Desktop, which cannot forward an internal
+    # bridge's published port directly into WSL.
+    image: ${RECOVERY_PROXY_IMAGE:?Use archived proxy image}
+    pull_policy: never
+    command: [caddy, reverse-proxy, --from, ':8080', --to, 'web:8080']
+    ports: ['127.0.0.1:${RECOVERY_HTTP_PORT}:8080']
+    networks: [recovery, preview]
+    restart: 'no'
+    security_opt: [no-new-privileges:true]
+  tools:
+    <<: *app
+    profiles: [tools]
+    command: [php, artisan, list]
+
+# Prevent restored code from contacting the source database or external mail.
+networks:
+  preview:
+  recovery:
+    internal: true
+volumes:
+  postgres-data:
+  uploads:

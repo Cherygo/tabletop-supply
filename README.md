@@ -41,6 +41,7 @@ remains Vue/Inertia. AWS deployment is a future milestone.
 - [Stage 9 release CI, image downloads and branch/PR workflow](docs/STAGE9.md)
 - [Stage 10 Stockholm costs, scoped IAM roles and registry retention](docs/STAGE10.md)
 - [Stage 11 server configuration, HTTPS rehearsal and recovery plan](docs/STAGE11.md)
+- [Server backup and isolated recovery](docs/SERVER_RECOVERY.md)
 
 ## Design explorations
 
@@ -452,7 +453,8 @@ and retained image archives to CI. Stage 10 prepares the AWS account, budget,
 roles, ECR and hostname plan. Stage 11 part 1 prepares separate server Compose,
 private secrets, proxy trust and a local HTTPS rehearsal. A manual EC2 release
 is now live at https://tabletop-13-62-106-196.sslip.io (fictional products and
-simulated checkout). Public HTTPS/readiness are verified; cloud shopping,
-background-job, restart and recovery checks remain. See `docs/STAGE11.md` for
-release identity, resource inventory and verification limits. Development remains
+simulated checkout). Public HTTPS/readiness, cloud shopping/admin, queued
+email/WebP, repeat imports and restart persistence are verified. A real
+off-instance backup restore and compatible image rollback remain. See
+`docs/STAGE11.md` for release identity, resource inventory and verification limits. Development remains
 local and GitHub Actions remains CI-only.
