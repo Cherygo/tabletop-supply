@@ -140,6 +140,8 @@ jobs:
         run: npx playwright test --config playwright.release.config.js
       - name: Rehearse the server configuration with local HTTPS
         run: ./scripts/server/rehearse.sh "$RELEASE_IMAGE"
+      - name: Rehearse server backup and isolated recovery
+        run: python3 scripts/server/rehearse-recovery.py "$RELEASE_IMAGE"
       - name: Export and verify the tested image archive
         run: ./scripts/ci/export-image.sh
       - name: Retain the tested release image
