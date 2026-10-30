@@ -46,11 +46,39 @@ def digest(path):
         return hashlib.file_digest(source, 'sha256').hexdigest()
 
 
-def image_identity(image):
-    data = json.loads(output(['docker', 'image', 'inspect', image]))[0]
-    # Portable content identity, not an engine-dependent image/manifest ID.
-    content = {key: data[key] for key in ('Config', 'RootFS', 'Os', 'Architecture')}
+def fingerprint(content):
     return hashlib.sha256(json.dumps(content, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def image_content(image):
+    data = json.loads(output(['docker', 'image', 'inspect', image]))[0]
+    return {key: data[key] for key in ('Config', 'RootFS', 'Os', 'Architecture')}
+
+
+def image_identity(image):
+    content = image_content(image)
+    # Classic and containerd-backed engines differ only in whether these empty
+    # optional fields are omitted or returned as null. Preserve nonempty values.
+    for field in ('OnBuild', 'Volumes'):
+        if content['Config'].get(field) is None:
+            content['Config'].pop(field, None)
+    return fingerprint(content)
+
+
+def compatible_image_identities(image):
+    content = image_content(image)
+    configurations = [content['Config']]
+    # Existing format-1 backups predate normalization. Accept their four possible
+    # absent/null representations, without ignoring any actual image setting.
+    for field in ('OnBuild', 'Volumes'):
+        if content['Config'].get(field) is None:
+            variants = []
+            for config in configurations:
+                absent = dict(config)
+                absent.pop(field, None)
+                variants.extend([absent, {**absent, field: None}])
+            configurations = variants
+    return {fingerprint({**content, 'Config': config}) for config in configurations}
 
 
 @contextmanager
@@ -202,7 +230,7 @@ def restore(backup_dir, project, port, image_override=None):
     require(1024 <= port <= 65535, 'Use a loopback port between 1024 and 65535.')
     manifest = verify(backup_dir)
     image = image_override or manifest['application_image']
-    require(image_identity(image) == manifest['image_identity'], 'Restore image content differs from the archived image.')
+    require(manifest['image_identity'] in compatible_image_identities(image), 'Restore image content differs from the archived image.')
     for infrastructure in ('postgres_image', 'mailpit_image', 'proxy_image'):
         output(['docker', 'image', 'inspect', manifest[infrastructure]])
     # Check before creating configuration, networks or volumes. Failed restores
