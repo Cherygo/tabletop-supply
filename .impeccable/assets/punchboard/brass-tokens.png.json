@@ -1,0 +1,17 @@
+{
+  "id": "brass-tokens",
+  "synthetic": true,
+  "origin": "native image_gen via Codex gpt-6.1-sol",
+  "tool": "image_gen.imagegen",
+  "model": "not disclosed by native image_gen",
+  "source_path": "/home/cherygo/.codex/generated_images/01a189be-13d0-7cf3-b5f7-3b16098d489c/exec-8a03888f-b4d1-4262-899e-8548c96ce19a.png",
+  "prompt_path": "/home/cherygo/store-devops/.impeccable/assets/punchboard/brass-tokens.prompt.txt",
+  "prompt": "Use case: catalogue product photograph for an online tabletop-accessories store whose identity is a printed board-game punchboard.\nStyle/medium: exceptionally realistic photograph with real-world material imperfection; must not look like a 3D render or an illustration.\nSurface: the object rests on the darker inner ply of thick grey-brown game chipboard (the floor of a punched-out hole): matte, mottled brown-grey compressed cardboard with visible paper fibres and faint pressure marks. The cardboard floor fills the entire frame edge to edge; no hole edges, frame, border or table visible.\nLight: soft natural daylight from the upper left, gentle realistic contact shadows, true-to-life colour, no glossy studio sheen beyond the material's own.\nConstraints: no text, no logos, no labels, no watermark, no hands, no extra props. Only numbers on dice are permitted. Object fully in frame with even margins.\nCamera: directly overhead, top-down 90 degrees. Object centred, filling about 70% of the frame.\nAsset type: square 1:1 catalogue image, 1024x1024.\nPrimary request: About twelve small solid brass tabletop counters: flat round discs with softened edges in a loose tidy cluster with two short stacks, warm brushed brass, each with one restrained engraved circle or short line. Not coins: no currency marks, numerals, emblems or pictures.\n",
+  "width": 1024,
+  "height": 1024,
+  "created_at": "2026-10-29T22:22:49.912656+00:00",
+  "inspected": true,
+  "notes": [
+    "Native output 1254x1254 resized to requested dimensions."
+  ]
+}

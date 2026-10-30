@@ -1,0 +1,8 @@
+Use case: catalogue product photograph for an online tabletop-accessories store whose identity is a printed board-game punchboard.
+Style/medium: exceptionally realistic photograph with real-world material imperfection; must not look like a 3D render or an illustration.
+Surface: the object rests on the darker inner ply of thick grey-brown game chipboard (the floor of a punched-out hole): matte, mottled brown-grey compressed cardboard with visible paper fibres and faint pressure marks. The cardboard floor fills the entire frame edge to edge; no hole edges, frame, border or table visible.
+Light: soft natural daylight from the upper left, gentle realistic contact shadows, true-to-life colour, no glossy studio sheen beyond the material's own.
+Constraints: no text, no logos, no labels, no watermark, no hands, no extra props. Only numbers on dice are permitted. Object fully in frame with even margins.
+Camera: directly overhead, top-down 90 degrees. Object centred, filling about 70% of the frame.
+Asset type: square 1:1 catalogue image, 1024x1024.
+Primary request: One square dice tray in rich natural walnut wood with smooth rounded corners, subtle woodgrain, low thick raised wooden walls, lined with charcoal-grey wool felt across the inner bottom. Empty, no lid.

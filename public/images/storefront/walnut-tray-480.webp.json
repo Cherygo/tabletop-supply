@@ -1,33 +1,20 @@
 {
   "id": "walnut-tray",
   "synthetic": true,
-  "approved": false,
-  "origin": "native image_gen",
-  "tool": "tools.image_gen__imagegen",
-  "source_path": "/home/cherygo/.codex/generated_images/01a13755-a011-72d3-a91c-71ca6e1f332c/exec-6d78a881-a4d5-4e4f-b8e1-78e623d91346.png",
-  "path": ".impeccable/assets/homepage/walnut-tray.png",
-  "prompt_path": ".impeccable/assets/homepage/walnut-tray.prompt.txt",
-  "prompt": "Use case: product-mockup\nStyle/medium: exceptionally realistic premium studio product photograph for a tabletop gaming accessory store. Matching family of products, natural tactile materials, pale warm limestone tabletop, neutral cream background, soft window light from upper left, restrained warm highlights and gentle realistic shadows. Palette: ivory, gold, rich walnut wood, slate blue and charcoal.\nConstraints: standalone photographic asset, no webpage, no interface, no frame, no captions, no marketing typography, no logos, no labels, no watermark, no human hands. Only numbers on dice are permitted. Physically plausible whole objects, clean product photography with crisp material details.\nAsset type: square catalogue product image, exact requested canvas 1024 by 1024 pixels.\nPrimary request: One square dice tray in rich natural walnut wood with smooth rounded corners, subtle woodgrain, low thick raised wooden sides, lined with charcoal gray wool felt across the inner bottom. No dice, no lid, no accessories.\nComposition/framing: Entire tray centered in frame at a three-quarter slightly elevated product camera angle revealing felt interior and the front wooden sides. Whole tray visible, generous 12 percent edge margins. Tray fills about 72 percent of square image. Soft neutral off-white studio background.",
-  "dimensions": {
-    "width": 1254,
-    "height": 1254
-  },
-  "requested_dimensions": {
-    "width": 1024,
-    "height": 1024
-  },
-  "format": "png",
-  "transparent_background": false,
-  "created_at": "2026-10-14",
+  "origin": "native image_gen via Codex gpt-6.1-sol",
+  "tool": "image_gen.imagegen",
+  "model": "gpt-image (as identified by embedded provenance; exact version not exposed)",
+  "source_path": "/home/cherygo/.codex/generated_images/01a189be-0712-74f0-88f3-491081a22d6b/exec-e05a1051-1155-4a9c-a4f6-26a3e16c6257.png",
+  "prompt_path": "/home/cherygo/store-devops/.impeccable/assets/punchboard/walnut-tray.prompt.txt",
+  "prompt": "Use case: catalogue product photograph for an online tabletop-accessories store whose identity is a printed board-game punchboard.\nStyle/medium: exceptionally realistic photograph with real-world material imperfection; must not look like a 3D render or an illustration.\nSurface: the object rests on the darker inner ply of thick grey-brown game chipboard (the floor of a punched-out hole): matte, mottled brown-grey compressed cardboard with visible paper fibres and faint pressure marks. The cardboard floor fills the entire frame edge to edge; no hole edges, frame, border or table visible.\nLight: soft natural daylight from the upper left, gentle realistic contact shadows, true-to-life colour, no glossy studio sheen beyond the material's own.\nConstraints: no text, no logos, no labels, no watermark, no hands, no extra props. Only numbers on dice are permitted. Object fully in frame with even margins.\nCamera: directly overhead, top-down 90 degrees. Object centred, filling about 70% of the frame.\nAsset type: square 1:1 catalogue image, 1024x1024.\nPrimary request: One square dice tray in rich natural walnut wood with smooth rounded corners, subtle woodgrain, low thick raised wooden walls, lined with charcoal-grey wool felt across the inner bottom. Empty, no lid.\n",
+  "width": 1254,
+  "height": 1254,
+  "created_at": "2026-10-29T22:21:35.254131+00:00",
   "inspected": true,
-  "visual_reference_paths": [
-    ".impeccable/mocks/studio-supply/studio-object-led.png",
-    ".impeccable/mocks/decision/05-studio-supply.png"
+  "notes": [
+    "Native tool returned 1254x1254 despite verbatim 1024x1024 request; original pixels preserved."
   ],
-  "notes": [],
-  "sha256": "2e60641edb24c9a7e299f5de28a3d808925215ff9f0ca64033f0a4fc1eec7ee7",
-  "bytes": 2605542,
-  "sourceAsset": ".impeccable/assets/homepage/walnut-tray.png",
+  "sourceAsset": ".impeccable/assets/punchboard/walnut-tray.png",
   "transform": {
     "tool": "sharp-cli@6.1.0",
     "format": "webp",

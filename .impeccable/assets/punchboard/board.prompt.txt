@@ -1,0 +1,4 @@
+Use case: seamless tileable background texture for a website.
+Style/medium: realistic flat top-down scan of the printed top surface of a thick board-game punchboard sheet: light warm grey chipboard paper (around #c3baab) with fine visible fibres, subtle mottling, tiny darker flecks, very slight press grain. Perfectly even diffuse lighting, no shadows, no vignetting, no objects, no text, no edges or cuts.
+Constraints: the texture must tile seamlessly on all four edges; uniform tone across the whole image.
+Asset type: square texture tile, 1024x1024.

@@ -37,6 +37,10 @@ function clearFilters() {
     <StoreLayout>
         <div class="catalogue-page page-width">
             <div class="catalogue-heading"><h1>Accessories</h1><p ref="resultsHeading" tabindex="-1" role="status">{{ products.total }} {{ products.total === 1 ? 'product' : 'products' }}</p></div>
+            <nav class="category-chits" aria-label="Categories">
+                <Link :href="page.props.storeRoutes.catalogue" class="category-chit" :aria-current="!filters.category ? 'true' : undefined">All</Link>
+                <Link v-for="category in categories" :key="category.slug" :href="page.props.storeRoutes.catalogue + '?category=' + category.slug" class="category-chit" :aria-current="filters.category === category.slug ? 'true' : undefined">{{ category.name }}</Link>
+            </nav>
             <div class="catalogue-layout">
                 <form class="catalogue-filters" @submit.prevent="applyFilters">
                     <div class="filter-field filter-search"><label for="filter-q">Search</label><input id="filter-q" v-model="form.q" type="search" maxlength="100" placeholder="Name or SKU" :aria-invalid="!!form.errors.q" :aria-describedby="form.errors.q ? 'error-q' : undefined" /><p v-if="form.errors.q" id="error-q" class="form-error">{{ form.errors.q }}</p></div>
@@ -51,7 +55,7 @@ function clearFilters() {
                 </form>
                 <div class="catalogue-results" :aria-busy="form.processing" :class="{ 'is-loading': form.processing }">
                     <div v-if="products.data.length" class="product-grid catalogue-grid"><ProductCard v-for="(product, index) in products.data" :key="product.id" :product="product" :eager="index < 4" /></div>
-                    <div v-else class="empty-products"><h2>No accessories found.</h2><p>Try another search or clear your filters.</p><StoreButton variant="secondary" :disabled="form.processing" @click="clearFilters">Clear filters <StoreIcon /></StoreButton></div>
+                    <div v-else class="empty-products"><h2>No pieces on this sheet.</h2><p>Try another search or clear your filters.</p><StoreButton variant="secondary" :disabled="form.processing" @click="clearFilters">Clear filters <StoreIcon /></StoreButton></div>
                     <nav v-if="products.last_page > 1" class="pagination" aria-label="Catalogue pages">
                         <template v-for="link in products.links" :key="link.label">
                             <Link v-if="link.url" :href="link.url" :aria-current="link.active ? 'page' : undefined" :class="{ 'is-current': link.active }" preserve-state>{{ label(link.label) }}</Link>

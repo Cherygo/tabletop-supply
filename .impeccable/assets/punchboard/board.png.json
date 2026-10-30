@@ -1,0 +1,18 @@
+{
+  "id": "board",
+  "synthetic": true,
+  "origin": "native image_gen via Codex gpt-6.1-sol",
+  "tool": "image_gen.imagegen",
+  "model": "not disclosed by native image_gen",
+  "source_path": "/home/cherygo/.codex/generated_images/01a189be-13d0-7cf3-b5f7-3b16098d489c/exec-36486381-0f9f-4784-8d2d-6290b470059b.png",
+  "prompt_path": "/home/cherygo/store-devops/.impeccable/assets/punchboard/board.prompt.txt",
+  "prompt": "Use case: seamless tileable background texture for a website.\nStyle/medium: realistic flat top-down scan of the printed top surface of a thick board-game punchboard sheet: light warm grey chipboard paper (around #c3baab) with fine visible fibres, subtle mottling, tiny darker flecks, very slight press grain. Perfectly even diffuse lighting, no shadows, no vignetting, no objects, no text, no edges or cuts.\nConstraints: the texture must tile seamlessly on all four edges; uniform tone across the whole image.\nAsset type: square texture tile, 1024x1024.\n",
+  "width": 1024,
+  "height": 1024,
+  "created_at": "2026-10-29T22:22:50.777893+00:00",
+  "inspected": true,
+  "notes": [
+    "Native output 1254x1254 resized to requested dimensions.",
+    "Seamless tiling unverified; subtle edge transitions may remain."
+  ]
+}

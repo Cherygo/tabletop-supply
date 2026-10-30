@@ -1,0 +1,6 @@
+Use case: homepage feature plate for an online tabletop-accessories store whose identity is a printed board-game punchboard.
+Style/medium: exceptionally realistic top-down (camera directly overhead, 90 degrees) photograph with real-world material imperfection; must not look like a 3D render or an illustration.
+Primary request: a thick grey-brown game chipboard insert sheet with seven individually die-cut pockets, each pocket cut to the silhouette of the die it holds and each holding exactly one ivory marbled-resin polyhedral die with small engraved gold numerals: d4, d6, d8, d10, percentile d10, d12 and d20. Pockets arranged in two loose rows (four above, three below), the d20 pocket largest. Pocket walls are slightly crushed and fibrous with small torn sprue-nub scars; pocket floors show the darker brown-grey inner ply. The light warm grey board top surface (around #c3baab) surrounds every pocket with even spacing.
+Light: soft natural daylight from the upper left, gentle realistic shadows inside the pockets, true-to-life colour.
+Constraints: no text, no logos, no labels, no watermark, no hands, no extra objects. Only numbers on dice are permitted. Every pocket and die fully inside the frame with generous margins.
+Asset type: wide landscape image, 1536x1024.

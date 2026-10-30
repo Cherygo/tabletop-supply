@@ -1,35 +1,20 @@
 {
   "id": "aether-dice",
   "synthetic": true,
-  "approved": false,
-  "origin": "native image_gen",
-  "tool": "tools.image_gen__imagegen",
-  "source_path": "/home/cherygo/.codex/generated_images/01a13755-a011-72d3-a91c-71ca6e1f332c/exec-97ca6ff7-b580-43fa-af67-2b06052b212d.png",
-  "path": ".impeccable/assets/homepage/aether-dice.png",
-  "prompt_path": ".impeccable/assets/homepage/aether-dice.prompt.txt",
-  "prompt": "Use case: product-mockup\nStyle/medium: exceptionally realistic premium studio product photograph for a tabletop gaming accessory store. Matching family of products, natural tactile materials, pale warm limestone tabletop, neutral cream background, soft window light from upper left, restrained warm highlights and gentle realistic shadows. Palette: ivory, gold, rich walnut wood, slate blue and charcoal.\nConstraints: standalone photographic asset, no webpage, no interface, no frame, no captions, no marketing typography, no logos, no labels, no watermark, no human hands. Only numbers on dice are permitted. Physically plausible whole objects, clean product photography with crisp material details.\nAsset type: square catalogue product image, exact requested canvas 1024 by 1024 pixels.\nPrimary request: A complete matching set of seven ivory polyhedral tabletop gaming dice, subtly marbled creamy ivory resin and small neatly engraved metallic gold numbers. Shapes include d4, d6, d8, d10, percentile d10, d12 and d20. Numbers on visible faces must be legible and plausible. No extra dice and no other accessories.\nComposition/framing: Entire seven-piece set centered with space between dice, arranged naturally on the tabletop, three-quarter slightly elevated camera angle. Whole objects remain in frame with generous 15 percent edge margins. Dice fill about 65 percent of the square image. Soft neutral off-white studio background.",
-  "dimensions": {
-    "width": 1254,
-    "height": 1254
-  },
-  "requested_dimensions": {
-    "width": 1024,
-    "height": 1024
-  },
-  "format": "png",
-  "transparent_background": false,
-  "created_at": "2026-10-14",
+  "origin": "native image_gen via Codex gpt-6.1-sol",
+  "tool": "image_gen.imagegen",
+  "model": "not exposed by native image_gen tool",
+  "source_path": "/home/cherygo/.codex/generated_images/01a189be-00af-7d51-aa61-4d9237ed29f7/exec-f071dabc-479f-4efb-8428-168b456fc0e0.png",
+  "prompt_path": "/home/cherygo/store-devops/.impeccable/assets/punchboard/aether-dice.prompt.txt",
+  "prompt": "Use case: catalogue product photograph for an online tabletop-accessories store whose identity is a printed board-game punchboard.\nStyle/medium: exceptionally realistic photograph with real-world material imperfection; must not look like a 3D render or an illustration.\nSurface: the object rests on the darker inner ply of thick grey-brown game chipboard (the floor of a punched-out hole): matte, mottled brown-grey compressed cardboard with visible paper fibres and faint pressure marks. The cardboard floor fills the entire frame edge to edge; no hole edges, frame, border or table visible.\nLight: soft natural daylight from the upper left, gentle realistic contact shadows, true-to-life colour, no glossy studio sheen beyond the material's own.\nConstraints: no text, no logos, no labels, no watermark, no hands, no extra props. Only numbers on dice are permitted. Object fully in frame with even margins.\nCamera: directly overhead, top-down 90 degrees. Object centred, filling about 70% of the frame.\nAsset type: square 1:1 catalogue image, 1024x1024.\nPrimary request: A complete matching set of exactly seven ivory polyhedral tabletop gaming dice: subtly marbled creamy ivory resin with small neatly engraved metallic gold numbers. One each of d4, d6, d8, d10, percentile d10, d12 and d20, arranged as a natural loose group. Numbers on visible faces legible and plausible. No extra dice.\n",
+  "width": 1024,
+  "height": 1024,
+  "created_at": "2026-10-29T22:21:43.223727+00:00",
   "inspected": true,
-  "visual_reference_paths": [
-    ".impeccable/mocks/studio-supply/studio-object-led.png",
-    ".impeccable/mocks/decision/05-studio-supply.png"
-  ],
   "notes": [
-    "Numbers are legible small gold engravings; some faces contain repeated or physically implausible numerals, typical synthetic dice limitation."
+    "Native output 1254x1254 resized to requested 1024x1024."
   ],
-  "sha256": "8b8de26df68bfb1cacd9f0376a155dc93f3085daed82dae7c688c8d854b38448",
-  "bytes": 2271444,
-  "sourceAsset": ".impeccable/assets/homepage/aether-dice.png",
+  "sourceAsset": ".impeccable/assets/punchboard/aether-dice.png",
   "transform": {
     "tool": "sharp-cli@6.1.0",
     "format": "webp",

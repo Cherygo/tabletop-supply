@@ -8,12 +8,13 @@ const routes = computed(() => page.props.storeRoutes);
 </script>
 
 <template>
-    <footer class="store-footer">
+    <footer class="store-footer ink-teal">
         <div class="footer-main page-width">
             <Link class="wordmark" :href="routes.home">Tabletop Supply</Link>
             <nav aria-label="Footer navigation">
                 <Link :href="routes.catalogue">Accessories</Link>
-                <a :href="routes.home + '#game-night'">Game night kits</a>
+                <Link :href="routes.home + 'products/game-night-kit'">Game Night Kit</Link>
+                <Link :href="routes.cart">Cart</Link>
                 <a href="#top">Back to top <StoreIcon name="up" /></a>
             </nav>
         </div>
