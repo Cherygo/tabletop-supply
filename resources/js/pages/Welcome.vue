@@ -30,7 +30,7 @@ const sheet = computed(() => {
     const used = [wide, ...narrow, under];
     return {
         row: [{ product: wide, class: 'sheet-piece--wide', size: 'wide' }, ...narrow.map(product => ({ product, class: 'sheet-piece', size: 'narrow' })), { product: under, class: 'sheet-piece--under', size: 'standard' }].filter(entry => entry.product),
-        strip: candidates.filter(product => !used.includes(product)).slice(0, 5),
+        more: candidates.filter(product => !used.includes(product)).slice(0, 6),
     };
 });
 const kitDefaults = computed(() => props.kit?.kit_slots.map(slot => ({ slot, variant: slot.variants.find(variant => variant.stock_quantity >= slot.quantity) })) ?? []);
@@ -69,9 +69,9 @@ const kitTotal = computed(() => kitDefaults.value.every(entry => entry.variant) 
                 <ProductCard v-for="entry in sheet.row" :key="entry.product.id" :class="['sheet-row-piece', entry.class]" :product="entry.product" :size="entry.size" eager :sizes="entry.size === 'wide' ? '(min-width: 1280px) 34vw, 100vw' : '(min-width: 1280px) 22vw, (min-width: 760px) 50vw, 100vw'" />
             </div>
         </section>
-        <section v-if="sheet.strip.length" class="board-section page-width" aria-labelledby="more-title">
+        <section v-if="sheet.more.length" class="board-section page-width" aria-labelledby="more-title">
             <div class="section-heading"><h2 id="more-title">More from the sheet</h2><Link class="text-button" :href="page.props.storeRoutes.catalogue">View all accessories <StoreIcon /></Link></div>
-            <div class="strip-grid"><ProductCard v-for="product in sheet.strip" :key="product.id" :product="product" size="strip" sizes="(min-width: 1024px) 10vw, 45vw" /></div>
+            <div class="product-grid more-grid"><ProductCard v-for="product in sheet.more" :key="product.id" :product="product" sizes="(min-width: 1280px) 30vw, (min-width: 560px) 50vw, 100vw" /></div>
         </section>
     </StoreLayout>
 </template>

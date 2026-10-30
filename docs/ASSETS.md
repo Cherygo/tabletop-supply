@@ -17,7 +17,7 @@ a website mockup, and all imagery and prices are identified as demo material.
 | kit | Walnut tray with dice beside the lunar playmat | 1536 × 1024 | 768, 1536 (8:3 crop) |
 | aether-sheet | Aether dice, each seated in its own punched pocket | 1536 × 1024 | 768, 1536 |
 | board | Seamless chipboard top-ply texture | 1024 × 1024 | 1024 |
-| hole | Empty punched hole with crushed walls | 1536 × 1024 | source only; derives `deep-768` (floor) and `rim-640` (9-slice wall) |
+| hole | Empty punched hole with crushed walls | 1536 × 1024 | source only; derives `deep-768` (image-loading ground), `floor-996` (seamless hole floor: shadow-free centre healed by a half-offset roll and centre blend per axis) and `rim-640` (9-slice wall) |
 
 All sources were generated on 29–30 October 2026 with Codex GPT-6.1 Sol's native
 image-generation tool. The exact prompt for each is in

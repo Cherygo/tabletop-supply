@@ -12,7 +12,7 @@ class HomeController extends Controller
     public function __invoke(CatalogueQuery $catalogue): Response
     {
         $products = $catalogue->build()->where('products.is_featured', true)->limit(4)->get();
-        $moreProducts = $catalogue->build()->where('products.is_featured', false)->whereDoesntHave('kitSlots')->limit(6)->get();
+        $moreProducts = $catalogue->build()->where('products.is_featured', false)->whereDoesntHave('kitSlots')->limit(7)->get();
         $kit = $catalogue->build()->where('products.slug', 'game-night-kit')->first();
 
         return Inertia::render('Welcome', [

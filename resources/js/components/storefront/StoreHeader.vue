@@ -11,7 +11,6 @@ const routes = computed(() => page.props.storeRoutes);
 const menuOpen = ref(false);
 const menuButton = ref(null);
 const bumped = ref(false);
-const showSearch = computed(() => page.component !== 'Catalogue');
 const search = useForm({ q: page.props.filters?.q ?? '' });
 watch(() => page.url, () => { search.q = page.props.filters?.q ?? ''; menuOpen.value = false; });
 watch(drawer.bump, () => { bumped.value = false; requestAnimationFrame(() => { bumped.value = true; }); });
@@ -30,9 +29,11 @@ function openCart(event) {
     drawer.open();
 }
 
+// On the catalogue, a new search keeps the current category, price and sort filters.
 function submitSearch(input) {
     search.q = search.q.trim();
-    search.get(routes.value.catalogue, { onError: () => input?.focus() });
+    const filters = page.component === 'Catalogue' ? Object.fromEntries(Object.entries(page.props.filters ?? {}).filter(([, value]) => value !== '' && value !== null)) : {};
+    search.transform(data => ({ ...filters, q: data.q })).get(routes.value.catalogue, { onError: () => input?.focus() });
 }
 </script>
 
@@ -44,12 +45,11 @@ function submitSearch(input) {
             <nav class="desktop-navigation" aria-label="Main navigation">
                 <Link :href="routes.catalogue" :aria-current="page.component === 'Catalogue' ? 'page' : undefined">Catalog</Link>
             </nav>
-            <form v-if="showSearch" class="header-search" role="search" @submit.prevent="submitSearch($refs.desktopSearch)">
+            <form class="header-search" role="search" @submit.prevent="submitSearch($refs.desktopSearch)">
                 <label for="accessory-search" class="sr-only">Search accessories</label>
                 <div class="search-field"><StoreIcon name="search" /><input id="accessory-search" ref="desktopSearch" v-model="search.q" type="search" placeholder="Search dice, trays, playmats…" maxlength="100" :aria-invalid="!!search.errors.q" :aria-describedby="search.errors.q ? 'header-search-error' : undefined" /></div>
                 <p v-if="search.errors.q" id="header-search-error" class="form-error" role="alert">{{ search.errors.q }}</p>
             </form>
-            <span v-else aria-hidden="true"></span>
             <div class="header-actions">
                 <Link v-if="page.props.auth.user" class="header-link header-link--desktop" :href="routes.orders">Orders</Link>
                 <Link class="header-link header-link--desktop" :href="page.props.auth.user ? routes.account : routes.login">{{ page.props.auth.user ? 'Account' : 'Sign in' }}</Link>
@@ -58,13 +58,6 @@ function submitSearch(input) {
             </div>
         </div>
         <div v-if="menuOpen" id="mobile-navigation" class="page-width">
-            <form v-if="showSearch" class="mobile-search" role="search" @submit.prevent="submitSearch($refs.mobileSearch)">
-                <label for="mobile-accessory-search" class="sr-only">Search accessories</label>
-                <div class="header-search-row">
-                    <div class="search-field"><StoreIcon name="search" /><input id="mobile-accessory-search" ref="mobileSearch" v-model="search.q" type="search" placeholder="Search accessories" maxlength="100" /></div>
-                    <StoreButton type="submit" :disabled="search.processing">{{ search.processing ? 'Searching…' : 'Search' }}</StoreButton>
-                </div>
-            </form>
             <nav class="mobile-navigation" aria-label="Mobile navigation">
                 <Link :href="routes.catalogue">Catalog <StoreIcon /></Link>
                 <Link v-if="page.props.auth.user" :href="routes.orders">Order history <StoreIcon /></Link>
@@ -72,4 +65,13 @@ function submitSearch(input) {
             </nav>
         </div>
     </header>
+    <!-- Outside the sticky header so the search row scrolls away on small screens while the cart stays pinned. -->
+    <form class="mobile-search page-width" role="search" @submit.prevent="submitSearch($refs.mobileSearch)">
+        <label for="mobile-accessory-search" class="sr-only">Search accessories</label>
+        <div class="header-search-row">
+            <div class="search-field"><StoreIcon name="search" /><input id="mobile-accessory-search" ref="mobileSearch" v-model="search.q" type="search" placeholder="Search dice, trays, playmats…" maxlength="100" :aria-invalid="!!search.errors.q" :aria-describedby="search.errors.q ? 'mobile-search-error' : undefined" /></div>
+            <StoreButton type="submit" :disabled="search.processing">{{ search.processing ? 'Searching…' : 'Search' }}</StoreButton>
+        </div>
+        <p v-if="search.errors.q" id="mobile-search-error" class="form-error" role="alert">{{ search.errors.q }}</p>
+    </form>
 </template>

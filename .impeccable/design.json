@@ -18,7 +18,7 @@
           "#a4d2dd",
           "#d2f6ff"
         ],
-        "purpose": "Actions, headings, prices, wordmark, focus, footer ink."
+        "purpose": "Filled action ink: primary buttons, current chit, footer, cart count, pagination, toasts, focus outlines. Not used for text on the board."
       },
       "teal-press": {
         "role": "primary",
@@ -130,7 +130,7 @@
           "#d7c6b1",
           "#fdecd6"
         ],
-        "purpose": "Inner ply behind punched holes and image loading ground, with deep-768.webp."
+        "purpose": "Inner ply image-loading ground with deep-768.webp; hole floors use floor-996.webp."
       },
       "ink": {
         "role": "neutral",
@@ -147,6 +147,12 @@
           "#ecefee"
         ],
         "purpose": "Body text."
+      },
+      "text-strong": {
+        "role": "neutral",
+        "displayName": "Press Black",
+        "canonical": "oklch(22.7% 0.006 135.0)",
+        "purpose": "Headings, wordmark, prices, navigation, links, labels, field rules and section rules on the board (about 9:1)."
       },
       "ink-soft": {
         "role": "neutral",
@@ -194,7 +200,7 @@
           "#d0c9b6",
           "#f6eedb"
         ],
-        "purpose": "Text on teal and tomato ink and inside deep-ply wells."
+        "purpose": "Text on teal and tomato ink and on hole floors."
       },
       "spent": {
         "role": "neutral",
@@ -304,9 +310,14 @@
         "purpose": "Inner ply seen through holes; image loading ground."
       },
       {
+        "name": "hole-floor",
+        "value": "url('/images/storefront/floor-996.webp') 0 0 / 470px",
+        "purpose": "Seamless floor inside every rim-framed hole and empty-state well."
+      },
+      {
         "name": "rim",
-        "value": "url('/images/storefront/rim-640.webp') 16 / 14px stretch",
-        "purpose": "9-slice border-image framing sockets, wells, drawer, kit table, gallery (11px on strip pieces)."
+        "value": "url('/images/storefront/rim-640.webp') 72 / 50px round",
+        "purpose": "9-slice border-image over a 14px border framing sockets, wells, drawer, kit table and gallery; the wide slice carries the floor shadow into the hole floor."
       },
       {
         "name": "page-veil",
@@ -330,10 +341,6 @@
       {
         "name": "spent-ink",
         "value": "linear-gradient(rgb(166 157 144 / .82), rgb(166 157 144 / .82))"
-      },
-      {
-        "name": "deep-ply",
-        "value": "linear-gradient(rgb(88 72 52 / .62), rgb(88 72 52 / .62)), var(--board-texture) 0 0 / 512px"
       }
     ],
     "clipPaths": [
@@ -341,11 +348,6 @@
         "name": "notch",
         "value": "polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%, 0 16px)",
         "purpose": "Die-cut top corners on printed panels, tabs, lines, dialogs."
-      },
-      {
-        "name": "strip-notch",
-        "value": "polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%)",
-        "purpose": "Strip-piece tabs."
       }
     ],
     "shadows": [

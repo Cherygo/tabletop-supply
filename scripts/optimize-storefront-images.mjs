@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
@@ -49,6 +50,33 @@ writeFileSync(join(outputDirectory, 'deep-768.webp.json'), JSON.stringify({
     transform: { tool: 'sharp-cli@6.1.0', extract: { top: 190, left: 230, width: 1076, height: 644 }, format: 'webp', width: 768, quality: 82 },
 }, null, 2) + '\n');
 process.stdout.write('deep-768.webp\n');
+
+// Hole wells repeat the floor, so its shadow-free centre is healed into a seamless tile:
+// each axis is rolled by half and the original centre is blended back over the rolled seam.
+const floorWidth = 996;
+const floorHeight = 492;
+const scratch = mkdtempSync(join(tmpdir(), 'storefront-floor-'));
+const sharp = (...args) => execFileSync('npx', ['--yes', '--package', 'sharp-cli@6.1.0', 'sharp', ...args], { cwd: projectRoot, stdio: 'pipe' });
+const fadeMask = (name, x2, y2) => writeFileSync(join(scratch, name), `<svg xmlns="http://www.w3.org/2000/svg" width="${floorWidth}" height="${floorHeight}"><defs><linearGradient id="g" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".32" stop-color="#fff"/><stop offset=".68" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`);
+const at = name => join(scratch, name);
+fadeMask('fade-x.svg', 1, 0);
+fadeMask('fade-y.svg', 0, 1);
+sharp('-i', join(projectRoot, '.impeccable/assets/punchboard/hole.png'), '-o', at('crop.png'), 'extract', '270', '270', String(floorWidth), String(floorHeight));
+sharp('-i', at('crop.png'), '-o', at('wide.png'), 'extend', '0', '0', '0', String(floorWidth), '--extendWith', 'repeat');
+sharp('-i', at('wide.png'), '-o', at('rolled-x.png'), 'extract', '0', String(floorWidth / 2), String(floorWidth), String(floorHeight));
+sharp('-i', at('crop.png'), '-o', at('centre-x.png'), 'ensureAlpha', '--', 'composite', at('fade-x.svg'), '--blend', 'dest-in');
+sharp('-i', at('rolled-x.png'), '-o', at('healed-x.png'), 'composite', at('centre-x.png'));
+sharp('-i', at('healed-x.png'), '-o', at('tall.png'), 'extend', '0', String(floorHeight), '0', '0', '--extendWith', 'repeat');
+sharp('-i', at('tall.png'), '-o', at('rolled-y.png'), 'extract', String(floorHeight / 2), '0', String(floorWidth), String(floorHeight));
+sharp('-i', at('healed-x.png'), '-o', at('centre-y.png'), 'ensureAlpha', '--', 'composite', at('fade-y.svg'), '--blend', 'dest-in');
+sharp('-i', at('rolled-y.png'), '-o', join(outputDirectory, 'floor-996.webp'), '-f', 'webp', '-q', '80', 'composite', at('centre-y.png'));
+rmSync(scratch, { recursive: true, force: true });
+writeFileSync(join(outputDirectory, 'floor-996.webp.json'), JSON.stringify({
+    id: 'floor', synthetic: true, derivedFrom: '.impeccable/assets/punchboard/hole.png',
+    prompt: 'Derived asset: shadow-free floor of .impeccable/assets/punchboard/hole.png (Sol 6.1 native image_gen), healed into a seamless tile; generation prompt in hole.prompt.txt',
+    transform: { tool: 'sharp-cli@6.1.0', extract: { top: 270, left: 270, width: floorWidth, height: floorHeight }, seamless: 'half-offset roll per axis, original centre blended over the seam (32%–68% opaque)', format: 'webp', quality: 80 },
+}, null, 2) + '\n');
+process.stdout.write('floor-996.webp\n');
 
 // The rim keeps only the crushed die-cut wall (plus a sliver of board) for CSS border-image 9-slicing.
 execFileSync('npx', [
