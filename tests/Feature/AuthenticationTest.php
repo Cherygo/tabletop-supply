@@ -7,6 +7,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Inertia\Testing\AssertableInertia as Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class AuthenticationTest extends TestCase
@@ -26,7 +27,8 @@ class AuthenticationTest extends TestCase
         $this->assertAuthenticatedAs($user);
         $this->assertSame('player@example.test', $user->email);
         $this->assertTrue(Hash::check('demo1234', $user->password));
-        $this->get(route('account'))->assertInertia(fn (Assert $page) => $page->component('Account')->where('auth.user.email', 'player@example.test')->missing('auth.user.password')->missing('auth.user.remember_token'));
+        $this->get(route('account'))->assertViewHas('page', fn (array $page) => $page['clearHistory'] && $page['encryptHistory'])->assertInertia(fn (Assert $page) => $page->component('Account')->where('auth.user.email', 'player@example.test')->missing('auth.user.password')->missing('auth.user.remember_token'));
+        $this->get(route('account'))->assertViewHas('page', fn (array $page) => ! isset($page['clearHistory']));
     }
 
     public function test_registration_rejects_seven_character_passwords(): void
@@ -49,6 +51,7 @@ class AuthenticationTest extends TestCase
         $user = User::factory()->create(['email' => 'player@example.test', 'password' => 'tabletop-demo123']);
         $this->post(route('login.store'), ['email' => 'PLAYER@EXAMPLE.TEST', 'password' => 'tabletop-demo123', 'remember' => true])->assertRedirect(route('cart.index'))->assertCookie(auth()->guard()->getRecallerName());
         $this->assertAuthenticatedAs($user);
+        $this->get(route('cart.index'))->assertViewHas('page', fn (array $page) => $page['clearHistory'] && $page['encryptHistory']);
     }
 
     public function test_wrong_credentials_do_not_authenticate_and_are_rate_limited(): void
@@ -77,5 +80,46 @@ class AuthenticationTest extends TestCase
         $this->actingAs($user)->get(route('login'))->assertRedirect(route('account'));
         $this->withSession(['guest_cart_token' => str_repeat('g', 64)])->post(route('logout'))->assertRedirect(route('home'))->assertSessionMissing('guest_cart_token');
         $this->assertGuest();
+        $this->get(route('home'))->assertViewHas('page', fn (array $page) => $page['clearHistory'] && $page['encryptHistory']);
+        $this->get(route('account'))->assertRedirect(route('login'));
+    }
+
+    #[DataProvider('guestAuthRoutes')]
+    public function test_authenticated_users_cannot_get_or_submit_any_guest_auth_route(string $method, string $route, bool $inertia): void
+    {
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        // Direct document requests and Inertia links must enforce the same guard.
+        $version = $this->get(route('account'))->inertiaPage()['version'];
+
+        $headers = $inertia ? ['X-Inertia' => 'true', 'X-Inertia-Version' => $version, 'X-Requested-With' => 'XMLHttpRequest'] : [];
+        $parameters = $route === 'password.reset' ? ['token' => 'unused-token'] : [];
+        $this->call($method, route($route, $parameters), server: $this->transformHeadersToServerVars($headers))->assertRedirect(route('account'));
+
+        $this->assertAuthenticatedAs($user);
+        $this->assertDatabaseCount('users', 1);
+    }
+
+    public static function guestAuthRoutes(): iterable
+    {
+        foreach ([false, true] as $inertia) {
+            foreach (['register', 'login', 'password.request', 'password.reset'] as $route) {
+                yield $route.($inertia ? ' inertia' : ' document') => ['GET', $route, $inertia];
+            }
+
+            foreach (['register.store', 'login.store', 'password.email', 'password.store'] as $route) {
+                yield $route.($inertia ? ' inertia' : ' document') => ['POST', $route, $inertia];
+            }
+        }
+    }
+
+    public function test_failed_authentication_does_not_invalidate_browser_history(): void
+    {
+        $this->post(route('login.store'), ['email' => 'missing@example.test', 'password' => 'incorrect'])->assertSessionHasErrors('email');
+        $this->get(route('login'))->assertViewHas('page', fn (array $page) => ! isset($page['clearHistory']));
+
+        $this->post(route('register.store'), [])->assertSessionHasErrors('email');
+        $this->get(route('register'))->assertViewHas('page', fn (array $page) => ! isset($page['clearHistory']));
     }
 }
