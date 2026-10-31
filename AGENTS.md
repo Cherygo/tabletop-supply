@@ -144,6 +144,14 @@ the actual setup. The plan describes future work, not implemented features.
   rehearsal uses only generated test projects and controlled fixture migrations.
   See `docs/STAGE12.md`. Nothing is installed on EC2 by this part; OIDC,
   publishing and GitHub deployment workflow are not yet configured.
+- The user chose to retain the AWS Free Plan and manual releases. GitHub OIDC and
+  hosted deployment are deferred; PR #13 is draft preparation, not merged.
+  Do not upgrade/activate advanced features or introduce permanent credentials.
+  Stage 12 step 3 uses `scripts/release/publish.py prepare|publish --run ID`:
+  successful-main artifact provenance/digests, local verification, and explicit
+  ECR publication with the existing `tabletop-supply-publisher` profile. It never
+  deploys EC2. See `docs/LOCAL_RELEASE.md`; server installation and local SSM
+  orchestration remain later work.
 - One application and one PostgreSQL database per environment. Start with database-backed
   sessions, cache, and queues; local file storage and log mail need no AWS account.
 - `compose.yaml` provides PostgreSQL and optional Mailpit; PHP, the queue worker,
