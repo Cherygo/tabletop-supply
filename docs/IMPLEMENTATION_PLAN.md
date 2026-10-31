@@ -210,7 +210,7 @@ and active cleanup are verified. The USD 25 monthly budget has actual alerts at
 filter excludes credits/refunds. A temporary HTTPS hostname is selected
 as the initial approach, to be verified during Stage 11.
 
-### 11. In progress: deploy the first cloud release deliberately
+### 11. Complete: deploy the first cloud release deliberately
 
 Provision one small EC2 instance with persistent EBS-backed PostgreSQL storage,
 restricted network access, and HTTPS. Configure runtime secrets, the stable
@@ -246,8 +246,10 @@ with order/admin/inventory/import/image/key checks passing. Compatible image
 rollback has now passed on EC2 with public access stopped and all three
 application processes verified on the original image. The current release is
 `eb9b289`, containing Punchboard and the authentication-history privacy fix;
-business rows/uploads/APP_KEY survived both changes. A fresh shopping/auth check
-on the deployed redesign awaits user confirmation before final sign-off.
+business rows/uploads/APP_KEY survived both changes. The user confirmed the
+deployed redesign's shopping and sign-out/Back privacy checks. The resulting
+€188.60 order, stock deductions and single queued email were independently
+verified, with no pending/failed jobs.
 Exact identity, evidence, limits and teardown inventory are in `docs/STAGE11.md`.
 
 ### 12. Add continuous deployment
@@ -293,8 +295,7 @@ Stage 10 has verified the AWS account, budget thresholds, access roles, EC2
 profile, ECR, cleanup and budget email/cost settings. Stage 11 part 1 prepares
 the server configuration. EC2 and public HTTPS are now running; cloud journey,
 background-job, persistence, off-instance restore and maintenance-only image
-rollback checks passed. Final deployed-redesign shopping/auth confirmation is
-pending. Stage 9
+rollback checks passed. Deployed-redesign shopping/auth checks passed too. Stage 9
 validates and retains release images in CI. Stage 8 packages and verifies the
 application locally with
 persistent volumes, backup/restore and compatible image rollback. Kits, coupons,
@@ -302,8 +303,8 @@ protected administration and Stage 7 background work are implemented. Checkout i
 simulated, with Bulgaria/€5.00 shipping.
 Carts do not reserve stock; successful checkout deducts inventory atomically,
 and cancellation restores it once. AWS IAM/ECR prerequisites and budget alerts
-are configured; a manually deployed cloud demo is live, with Stage 11
-final release sign-off still in progress.
+are configured; a manually deployed cloud demo is live and Stage 11 cloud
+verification is complete. Stage 12 adds deliberately triggered CD.
 
 ## Verified deployment references
 

@@ -462,7 +462,8 @@ simulated checkout). Public HTTPS/readiness, cloud shopping/admin, queued
 email/WebP, repeat imports, restart persistence, a real off-instance backup
 restore and an actual maintenance-only image rollback are verified. The deployed
 image is now `eb9b289`, including Punchboard and the authentication-history fix.
-A fresh shopping/sign-out check on that release awaits user confirmation. See
+The user confirmed shopping and sign-out/browser Back privacy checks on that
+release; its new order and one queued confirmation were independently verified. See
 `docs/STAGE11.md` for exact release identity, resource inventory and limits.
 Development remains local and GitHub Actions remains CI-only; Stage 12 adds
 deliberately triggered continuous deployment.

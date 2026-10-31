@@ -129,7 +129,9 @@ the actual setup. The plan describes future work, not implemented features.
   off-instance isolated restore and compatible image rollback are verified.
   The rollback used `b850c72b` only with the public proxy stopped, before deploying
   the fixed current image. Do not serve the older unfixed images publicly.
-  A fresh deployed-redesign shopping/auth check awaits user confirmation.
+  The user confirmed deployed-redesign shopping and sign-out/Back privacy checks;
+  the new order and one queued email capture were independently verified.
+  Stage 11 cloud verification is complete; Stage 12 is deliberately triggered CD.
   Continue guided manual cloud changes and read-only SSM verification; no automatic
   deployment is configured. Preserve the server's
   private settings, data volumes, retained EBS and Elastic IP.

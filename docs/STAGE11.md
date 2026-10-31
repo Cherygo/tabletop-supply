@@ -412,9 +412,14 @@ requests confirmed:
 
 The original deployment's customer/admin, background-job, persistence and real
 off-instance restore checks, plus the actual cloud image rollback, have passed.
-A fresh shopping and sign-out/Back check on the deployed redesign is awaiting
-user confirmation. No automatic deployment, scheduled backup, external mail,
-replacement-EC2 restore or certificate-renewal exercise is claimed.
+The user then confirmed a new purchase and the sign-out/browser Back privacy
+check passed on the deployed redesign. Read-only SSM check
+`832f219b-e17e-4435-9cf7-404585a21a75` verified order `TS-TAWVA0TR9LNE` was placed
+for €188.60, with ten units and two stock deductions (-4 and -6). Its confirmation
+delivery was sent in one attempt, with exactly one matching Mailpit capture;
+pending/failed jobs were zero. Stage 11's cloud verification gates are complete.
+No automatic deployment, scheduled backup, external mail, replacement-EC2 restore
+or certificate-renewal exercise is claimed.
 
 ### Teardown inventory
 
