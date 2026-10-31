@@ -47,8 +47,7 @@ the actual setup. The plan describes future work, not implemented features.
   Preserve it using `DESIGN.md` and the direction contract in
   `.impeccable/surfaces/resources-js-pages-welcome-vue.md`; source and shipping
   image provenance is documented in `docs/ASSETS.md` (Sol 6.1 generated). Follow
-  `docs/IMPLEMENTATION_PLAN.md` for delivery order; Stage 11 server preparation is
-  in progress.
+  `docs/IMPLEMENTATION_PLAN.md` for delivery order and current cloud verification.
 - Filament 5.10.2/Livewire 4.4.7 administration is installed at `/admin`, with
   customer/admin policies and a separate compiled frontend. Manage products,
   categories, variants, images, kit eligibility, inventory and order fulfilment.
@@ -124,12 +123,17 @@ the actual setup. The plan describes future work, not implemented features.
   no image is pushed and no public certificate is issued by this step.
 - Stage 11 manual cloud deployment is live at
   `https://tabletop-13-62-106-196.sslip.io` on EC2 `i-0cbc6b61ba83481fc`.
-  ECR image source remains `b850c72b`, with digest and resource inventory in
-  `docs/STAGE11.md`; network fix `a326b85` was applied separately. HTTPS/readiness,
-  route responses and scheduler invocation are verified. Customer/admin flows,
-  actual background jobs, instance restart, off-instance restore and rollback
-  remain unverified on EC2. Continue guided manual cloud changes and read-only
-  SSM verification; no automatic deployment is configured. Preserve the server's
+  Current ECR image source is `eb9b289`, including Punchboard and the auth-history
+  privacy fix; exact digest/resource inventory is in `docs/STAGE11.md`. Cloud
+  shopping/admin, queued mail/WebP, repeat imports, instance restart, real
+  off-instance isolated restore and compatible image rollback are verified.
+  The rollback used `b850c72b` only with the public proxy stopped, before deploying
+  the fixed current image. Do not serve the older unfixed images publicly.
+  The user confirmed deployed-redesign shopping and sign-out/Back privacy checks;
+  the new order and one queued email capture were independently verified.
+  Stage 11 cloud verification is complete; Stage 12 is deliberately triggered CD.
+  Continue guided manual cloud changes and read-only SSM verification; no automatic
+  deployment is configured. Preserve the server's
   private settings, data volumes, retained EBS and Elastic IP.
 - One application and one PostgreSQL database per environment. Start with database-backed
   sessions, cache, and queues; local file storage and log mail need no AWS account.

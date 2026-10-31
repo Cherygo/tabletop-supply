@@ -2,8 +2,10 @@
 
 These tools belong to Stage 11. They do not deploy a new application image or
 change the live server until the operator explicitly runs the backup command.
-The cloud application remains on its previously published digest. Do not use the
-local `scripts/release/restore.sh` for a server backup.
+Backup does not change the selected application image. Actual cloud backup,
+off-instance restore and maintenance-only image rollback evidence is recorded in
+[STAGE11.md](STAGE11.md). Do not use the local `scripts/release/restore.sh` for a
+server backup.
 
 ## What is saved
 
