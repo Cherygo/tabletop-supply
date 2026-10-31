@@ -3,9 +3,11 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import tarfile
 import tempfile
+import sys
 import unittest
 from unittest.mock import patch
 
@@ -169,6 +171,19 @@ class RecoverySafetyTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Private settings differ'):
                 recovery.backup(['compose'], config, self.backup / 'destination',
                                 'tabletop-server-fixture', self.backup / 'runtime.env')
+            run.assert_not_called()
+
+    def test_backup_cli_refuses_incomplete_deployment_before_docker(self):
+        host = self.backup / 'host'
+        marker = host / '.release/deployments/tabletop-server/incomplete.json'
+        marker.parent.mkdir(parents=True)
+        marker.write_text('{}')
+        with patch.object(recovery, 'ROOT', host), \
+                patch.dict(os.environ, {'SERVER_PROJECT': 'tabletop-server'}), \
+                patch.object(sys, 'argv', ['recovery.py', 'backup']), \
+                patch.object(recovery, 'run') as run:
+            with self.assertRaisesRegex(ValueError, 'incomplete deployment'):
+                recovery.main()
             run.assert_not_called()
 
     def test_different_image_content_is_rejected_before_creating_resources(self):

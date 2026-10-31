@@ -42,6 +42,7 @@ remains Vue/Inertia. AWS deployment is a future milestone.
 - [Stage 10 Stockholm costs, scoped IAM roles and registry retention](docs/STAGE10.md)
 - [Stage 11 server configuration, HTTPS rehearsal and recovery plan](docs/STAGE11.md)
 - [Server backup and isolated recovery](docs/SERVER_RECOVERY.md)
+- [Stage 12 reusable server deployment command](docs/STAGE12.md)
 
 ## Design explorations
 
@@ -467,3 +468,10 @@ release; its new order and one queued confirmation were independently verified. 
 `docs/STAGE11.md` for exact release identity, resource inventory and limits.
 Development remains local and GitHub Actions remains CI-only; Stage 12 adds
 deliberately triggered continuous deployment.
+
+Stage 12 part 1 implements a reusable, locked server deployment command with a
+verified backup, cached-digest/current-image checks, serialized migration,
+application replacement, HTTPS readiness and private failure records. Its
+isolated local/CI rehearsal covers successful deployment, repeat requests and a
+failing migration. It has not been installed on EC2; OIDC, ECR promotion and the
+GitHub deployment workflow remain later parts. See [Stage 12](docs/STAGE12.md).

@@ -263,6 +263,14 @@ Record the deployed commit and retain the previous image for rollback.
 **Complete when:** a selected release deploys through GitHub Actions, and a failed
 release is detected with a documented recovery path.
 
+Part 1 implements the reusable server command and isolated deployment/failure
+rehearsal. It validates cached digest/revision and current state, takes a verified
+backup under the host lock, migrates once, replaces application processes and
+checks HTTPS. Successful request IDs are repeatable without mutation; incomplete
+maintenance blocks new operations pending review. No cloud files or permissions
+are changed by this part. See [STAGE12.md](STAGE12.md) for the command, failure
+boundaries and remaining OIDC/artifact/workflow work.
+
 ## After the first working AWS deployment
 
 Add these as separate exercises, one at a time:

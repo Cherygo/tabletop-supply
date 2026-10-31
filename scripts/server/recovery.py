@@ -178,6 +178,7 @@ def backup(compose, config, destination, project, env_file):
                                '--wait', '--wait-timeout', '180', *writers], stdout=subprocess.DEVNULL)
     print('Verified private backup: ' + str(completed))
     print('Contains secrets and customer data. Copy off-instance privately; do not commit or publish it.')
+    return completed
 
 
 
@@ -315,6 +316,8 @@ def main():
         env_file = Path(os.environ.get('SERVER_ENV_FILE', ROOT / '.env.server')).resolve()
         os.environ['SERVER_ENV_FILE'] = str(env_file)
         with lock(project):
+            require(not (ROOT / '.release/deployments' / project / 'incomplete.json').exists(),
+                    'An incomplete deployment requires review before taking another backup.')
             run(['python3', str(ROOT / 'scripts/server/config.py'), 'check'], stdout=subprocess.DEVNULL)
             compose = ['docker', 'compose', '--env-file', str(env_file), '-p', project, '-f', str(ROOT / 'compose.server.yaml')]
             config = json.loads(output(compose + ['--profile', 'tools', 'config', '--format', 'json']))
