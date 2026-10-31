@@ -34,14 +34,14 @@ class CatalogueTest extends TestCase
         $this->seed(CatalogueSeeder::class);
         $this->get(route('catalogue.index', ['sort' => 'price-asc']))
             ->assertOk()->assertInertia(fn (Assert $page) => $page
-            ->component('Catalogue')->has('products.data', 8)->where('products.total', 13)
+            ->component('Catalogue')->has('products.data', 9)->where('products.total', 13)
             ->where('products.data.0.name', 'Clear Card Sleeves')
             ->where('products.data.0.price_minor', 950)
             ->where('filters.sort', 'price-asc')
             ->where('products.next_page_url', fn ($url) => str_contains($url, 'sort=price-asc') && str_contains($url, 'page=2'))
             ->has('categories', 6));
 
-        $this->get(route('catalogue.index', ['page' => 2]))->assertInertia(fn (Assert $page) => $page->has('products.data', 5));
+        $this->get(route('catalogue.index', ['page' => 2]))->assertInertia(fn (Assert $page) => $page->has('products.data', 4));
     }
 
     public function test_category_search_price_and_sort_work_together(): void

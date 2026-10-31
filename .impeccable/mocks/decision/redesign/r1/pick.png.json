@@ -1,0 +1,17 @@
+{
+  "prompt": "A desktop landing page for Tabletop Supply, an online shop for tabletop gaming accessories, rendered edge to edge as a 1536x1024 screen with crisp readable text, no browser window, device or desk around it.\n\nThe visitor wants to find and buy accessories for game night. The page is an unpunched board-game component sheet: thick grey chipboard printed with saturated colours, products sitting inside die-cut shapes with rounded tabs and small sprue nubs, as if you could pop them out. A back-of-box \"Contents\" manifest lists items with counts. Printed teal, mustard and tomato inks on chipboard, a heavy friendly grotesk, no fantasy ornament, not cartoonish.\n\nFrame: a thin strip \"Demo store \u00b7 Fictional products & prices\"; header with wordmark TABLETOP SUPPLY, Catalog, search, Sign in, Cart 0.\n\nReading order: the punchboard sheet fills the first viewport; its largest die-cut piece is the Aether Dice Set (photo of ivory resin dice with gold numerals) with \u20ac24.00 and an \"Add to cart\" tab; other pieces: Lunar Playmat \u20ac32.00, Slate Deck Box \u20ac18.00, Ember Dice Set \u20ac28.00, Walnut Dice Tray \u20ac48.00 (Out of stock, already punched out leaving an empty hole). Headline printed on the board: \"Pop out game night.\" A \"Contents\" manifest column lists the Game Night Kit (1 dice set, 1 dice tray, 1 playmat) with a \"Build the kit\" action. The section below begins with \"Accessories\" and a product row.\n",
+  "tool": "image_gen.imagegen",
+  "model": "not disclosed by native image_gen",
+  "origin": "native image_gen via Codex gpt-6.1-sol",
+  "source_path": "/home/cherygo/.codex/generated_images/01a189ae-e44a-7042-9e82-1d289564c2a9/exec-c2b0e13e-8605-4354-86dd-bbf6367fdc7c.png",
+  "width": 1536,
+  "height": 1024,
+  "created_at": "2026-10-29T22:03:10.434127+00:00",
+  "purpose": "decision comp \u2013 Punchboard direction (re-roll 1)",
+  "approved": true,
+  "approval_notes": "User approved option 1's layout combined with option 2's real chipboard material and pop-out piece; product hover/focus lifts the piece out of its die-cut frame (comp-2) and reveals info tabs around it (name, option/price tabs, Add to cart) like comp-3's Ember Dice Set hero piece. Invented copy/claims do not ship.",
+  "combined_with": [
+    ".impeccable/mocks/punchboard-comp-2.png",
+    ".impeccable/mocks/punchboard-comp-3.png"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "prompt": "A desktop landing page for Tabletop Supply, an online shop for tabletop gaming accessories (dice sets, dice trays, playmats, deck boxes, card sleeves, tokens, organizers), rendered edge to edge as a 1536x1024 screen with crisp readable text, no browser window, device or desk around it.\n\nThe visitor wants to find and buy an accessory for game night. The whole page is built as the top sheet of a printed game score pad / character sheet: that printed form is the ground and the structure.\n\nVisual law: bright white bond pad paper printed in one deep form-blue spot ink (#1d3fa6): ruled boxes, small-caps field labels, a solid blue printed header band with reversed white type. The visitor's choices look marked in graphite pencil, and a highlighter-yellow (#e9f24f) swipe marks the selected option. Prices are large tabular lining numerals. One sturdy contemporary grotesk; no serif, no parchment, no fantasy ornament.\n\nReading order: a thin strip \"Demo store · Fictional products & prices\"; the blue header band with wordmark TABLETOP SUPPLY, Catalog, a search field, Sign in, Cart 0. Hub box \"01 LOADOUT\": a large ruled box holding an overhead photo of the Aether Dice Set (ivory resin, gold numerals), its stat block (Set: d4–d20 + percentile · Finish: ivory and gold · Pieces: 7), option ticks \"Seven-piece set €24.00\" (highlighted, solid) and \"Double set €42.00\" (dashed outline), and a solid blue \"Add to cart\" button. Right column field \"02 INVENTORY\": an empty ruled list (the cart). Field \"03 ROLL FOR A PICK\" with a d20 and a rolled result. Below, section \"04 ACCESSORIES\" begins: a row of numbered product boxes with photos: Walnut Dice Tray €48.00 (Out of stock), Lunar Playmat €32.00, Slate Deck Box €18.00, Ember Dice Set €28.00.\n\nEvery section carries a printed field number.\n",
+  "tool": "image_gen.imagegen",
+  "model": null,
+  "origin": "native image_gen via Codex gpt-6.1-sol",
+  "source_path": "/home/cherygo/.codex/generated_images/01a189ab-2f10-7fa2-a6e4-d73c9398ba17/exec-8d48a3a4-8eb1-4257-be05-c392b1b99573.png",
+  "width": 1536,
+  "height": 1024,
+  "created_at": "2026-10-29T21:58:45.930433+00:00",
+  "purpose": "decision comp – Score Sheet direction",
+  "approved": false
+}

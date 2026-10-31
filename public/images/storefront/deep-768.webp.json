@@ -1,0 +1,18 @@
+{
+  "id": "deep",
+  "synthetic": true,
+  "derivedFrom": ".impeccable/assets/punchboard/hole.png",
+  "prompt": "Derived asset: interior crop of .impeccable/assets/punchboard/hole.png (Sol 6.1 native image_gen); generation prompt in hole.prompt.txt",
+  "transform": {
+    "tool": "sharp-cli@6.1.0",
+    "extract": {
+      "top": 190,
+      "left": 230,
+      "width": 1076,
+      "height": 644
+    },
+    "format": "webp",
+    "width": 768,
+    "quality": 82
+  }
+}

@@ -14,7 +14,7 @@ class CatalogueController extends Controller
     public function __invoke(CatalogueRequest $request, CatalogueQuery $catalogue): Response
     {
         $filters = $request->filters();
-        $products = $catalogue->build($filters)->paginate(8)
+        $products = $catalogue->build($filters)->paginate(9)
             ->appends(array_filter($filters, fn ($value) => $value !== ''))
             ->through(fn ($product) => ProductData::card($product));
 

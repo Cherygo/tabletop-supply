@@ -46,3 +46,9 @@ Thumbs.db
 
 /test-results/
 /playwright-report/
+
+# Impeccable local session state and regenerable gate artifacts
+.impeccable/questions/
+.impeccable/mocks/worlds/
+.impeccable/review/diff/**/*.png
+/assets/plates/

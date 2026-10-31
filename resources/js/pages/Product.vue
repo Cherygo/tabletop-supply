@@ -8,6 +8,7 @@ import ProductCard from '../components/storefront/ProductCard.vue';
 import StoreButton from '../components/storefront/StoreButton.vue';
 import RestockNotice from '../components/storefront/RestockNotice.vue';
 import { formatPrice } from '../utils/money';
+import { useCartDrawer } from '../composables/useCartDrawer';
 
 const props = defineProps({
     product: { type: Object, required: true },
@@ -16,6 +17,7 @@ const props = defineProps({
     restock: { type: Object, required: true },
 });
 const page = usePage();
+const drawer = useCartDrawer();
 const selection = useForm({ variant: props.selectedVariantId });
 const quantity = ref(1);
 const restockProcessing = ref(false);
@@ -36,7 +38,7 @@ function addToCart() {
     setQuantity(quantity.value);
     addition.variant_id = props.selectedVariantId;
     addition.quantity = quantity.value;
-    addition.post(page.props.storeRoutes.addToCart, { preserveScroll: true, onSuccess: () => { quantity.value = 1; } });
+    addition.post(page.props.storeRoutes.addToCart, { preserveScroll: true, onSuccess: () => { quantity.value = 1; drawer.added(); } });
 }
 
 function setQuantity(value) {
@@ -48,10 +50,10 @@ function setQuantity(value) {
     <Head :title="product.name + ' — Tabletop Supply'"><meta name="description" :content="product.description" /></Head>
     <StoreLayout>
         <div class="product-page page-width">
-            <nav class="breadcrumbs" aria-label="Breadcrumb"><Link :href="page.props.storeRoutes.catalogue">Accessories</Link><span aria-hidden="true">/</span><Link :href="page.props.storeRoutes.catalogue + '?category=' + product.category_slug">{{ product.category }}</Link></nav>
+            <nav class="breadcrumbs" aria-label="Breadcrumb"><Link :href="page.props.storeRoutes.catalogue">Accessories</Link><span aria-hidden="true">/</span><Link :href="page.props.storeRoutes.catalogue + '?category=' + product.category_slug">{{ product.category }}</Link><span aria-hidden="true">/</span><span aria-current="page">{{ product.name }}</span></nav>
             <div class="product-detail-layout">
                 <section class="product-gallery" :aria-label="product.name + ' images'">
-                    <StoreImage :image="currentImage" :alt="product.name" sizes="(min-width: 1024px) 50vw, 100vw" loading="eager" priority="high" />
+                    <StoreImage :image="currentImage" :alt="product.name" sizes="(min-width: 1024px) 50vw, 100vw" loading="eager" priority="high" :style="{ viewTransitionName: imageIndex === 0 ? 'product-' + product.id : undefined }" />
                     <div v-if="product.images.length > 1" class="gallery-thumbnails">
                         <button v-for="(image, index) in product.images" :key="image.src" type="button" :aria-label="'View image ' + (index + 1) + ' of ' + product.images.length" :aria-pressed="imageIndex === index" @click="imageIndex = index"><StoreImage :image="image" alt="" sizes="80px" /></button>
                     </div>
@@ -82,7 +84,7 @@ function setQuantity(value) {
                     <section class="product-specifications" aria-labelledby="specifications-title"><h2 id="specifications-title">Specifications</h2><dl><div v-for="(value, label) in product.specifications" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div></dl><dl class="selected-options"><div v-for="(value, label) in selectedVariant.options" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div></dl></section>
                 </section>
             </div>
-            <section v-if="relatedProducts.length" class="related-products" aria-labelledby="related-title"><div class="section-heading"><h2 id="related-title">More {{ product.category.toLowerCase() }}</h2></div><div class="product-grid"><ProductCard v-for="related in relatedProducts" :key="related.id" :product="related" /></div></section>
+            <section v-if="relatedProducts.length" class="related-products" aria-labelledby="related-title"><div class="section-heading"><h2 id="related-title">More {{ product.category.toLowerCase() }} from the sheet</h2></div><div class="product-grid"><ProductCard v-for="related in relatedProducts" :key="related.id" :product="related" /></div></section>
         </div>
     </StoreLayout>
 </template>

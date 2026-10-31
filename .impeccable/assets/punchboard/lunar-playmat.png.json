@@ -1,0 +1,17 @@
+{
+    "id": "lunar-playmat",
+    "synthetic": true,
+    "origin": "native image_gen via Codex gpt-6.1-sol",
+    "tool": "image_gen.imagegen",
+    "model": "not disclosed by native tool",
+    "source_path": "/home/cherygo/.codex/generated_images/01a189be-0dde-7102-88fe-122fa9503655/exec-e5c940dd-a1cc-4d50-b1e4-a513aa0896bb.png",
+    "prompt_path": "/home/cherygo/store-devops/.impeccable/assets/punchboard/lunar-playmat.prompt.txt",
+    "prompt": "Use case: catalogue product photograph for an online tabletop-accessories store whose identity is a printed board-game punchboard.\nStyle/medium: exceptionally realistic photograph with real-world material imperfection; must not look like a 3D render or an illustration.\nSurface: the object rests on the darker inner ply of thick grey-brown game chipboard (the floor of a punched-out hole): matte, mottled brown-grey compressed cardboard with visible paper fibres and faint pressure marks. The cardboard floor fills the entire frame edge to edge; no hole edges, frame, border or table visible.\nLight: soft natural daylight from the upper left, gentle realistic contact shadows, true-to-life colour, no glossy studio sheen beyond the material's own.\nConstraints: no text, no logos, no labels, no watermark, no hands, no extra props. Only numbers on dice are permitted. Object fully in frame with even margins.\nCamera: directly overhead, top-down 90 degrees. Object centred, filling about 70% of the frame.\nAsset type: square 1:1 catalogue image, 1024x1024.\nException: the playmat may fill up to 90% of the frame width.\nPrimary request: One rectangular slate-blue and charcoal fabric gaming playmat with sewn dark edging and thin dark rubber backing, partially unrolled with its right end neatly rolled once. Print: a large cream full moon over layered delicate moonlit mountains and a lake in muted grey-blue. No text or other symbols.\n",
+    "width": 1024,
+    "height": 1024,
+    "created_at": "2026-10-29T22:21:39+00:00",
+    "inspected": true,
+    "notes": [
+        "No regeneration required. Native output was 1254x1254; saved copy resampled to requested 1024x1024 using PHP GD."
+    ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "aether-sheet",
+  "synthetic": true,
+  "origin": "native image_gen via Codex gpt-6.1-sol",
+  "tool": "image_gen.imagegen",
+  "model": null,
+  "source_path": "/home/cherygo/.codex/generated_images/01a18d1d-536f-79e3-a7d1-77f5c6662b59/exec-a5f40849-4fe7-4768-96f1-86818eb13758.png",
+  "prompt_path": "/home/cherygo/store-devops/.impeccable/assets/punchboard/aether-sheet.prompt.txt",
+  "prompt": "Use case: homepage feature plate for an online tabletop-accessories store whose identity is a printed board-game punchboard.\nStyle/medium: exceptionally realistic top-down (camera directly overhead, 90 degrees) photograph with real-world material imperfection; must not look like a 3D render or an illustration.\nPrimary request: a thick grey-brown game chipboard insert sheet with seven individually die-cut pockets, each pocket cut to the silhouette of the die it holds and each holding exactly one ivory marbled-resin polyhedral die with small engraved gold numerals: d4, d6, d8, d10, percentile d10, d12 and d20. Pockets arranged in two loose rows (four above, three below), the d20 pocket largest. Pocket walls are slightly crushed and fibrous with small torn sprue-nub scars; pocket floors show the darker brown-grey inner ply. The light warm grey board top surface (around #c3baab) surrounds every pocket with even spacing.\nLight: soft natural daylight from the upper left, gentle realistic shadows inside the pockets, true-to-life colour.\nConstraints: no text, no logos, no labels, no watermark, no hands, no extra objects. Only numbers on dice are permitted. Every pocket and die fully inside the frame with generous margins.\nAsset type: wide landscape image, 1536x1024.\n",
+  "width": 1536,
+  "height": 1024,
+  "created_at": "2026-10-30T14:02:16.496983+00:00",
+  "inspected": true,
+  "notes": [
+    "Seven ivory/cream dice with gold numerals, each in a separate cut pocket; photographic fibrous chipboard fills the frame. No regeneration needed.",
+    "Image tool did not expose its underlying model identifier."
+  ],
+  "sourceAsset": ".impeccable/assets/punchboard/aether-sheet.png",
+  "transform": {
+    "tool": "sharp-cli@6.1.0",
+    "format": "webp",
+    "width": 1536,
+    "quality": 82
+  }
+}

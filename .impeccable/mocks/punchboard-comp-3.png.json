@@ -1,0 +1,12 @@
+{
+  "prompt": "A desktop landing page for Tabletop Supply, an online shop for tabletop gaming accessories, rendered edge to edge as a 1536x1024 screen with crisp readable text, no browser window, device or desk around it.\n\nThe visitor wants to find and buy accessories for game night. The page is one real board-game punchboard photographed close and flat: rough grey-brown chipboard fibre, crushed die-cut kerfs, little paper tears where sprue nubs held pieces, uneven matte spot inks in deep teal, mustard and tomato with slight misregistration. A heavy grotesk printed on the board. Strictly no gloss, no plastic smoothness, no CGI.\n\nFrame: a thin printed strip \"Demo store · Fictional products & prices\"; header printed on the board edge: wordmark TABLETOP SUPPLY, search, Sign in, Cart 0.\n\nA bolder structure: navigation itself is a column of round die-cut category chits on the left — Dice, Trays, Playmats, Card storage, Tokens, Organizers. The hero is a single huge irregular die-cut piece shaped like a d20 outline, holding a real photograph of the Ember Dice Set (translucent amber resin), with tabs printed \"Ember Dice Set\", \"Seven-piece set €28.00\", \"Double set €48.00\" and an \"Add to cart\" tab. On the right, a recessed box-insert well acts as the cart: printed \"Your box — 0 pieces\". Below the hero, a row of smaller pieces: Aether Dice Set €24.00, Clear Card Sleeves €9.50, Walnut Token Box €26.00, and an already-punched hole \"Obsidian Dice Set — Out of stock\". Headline printed large on the board: \"Pop out game night.\"\n",
+  "tool": "image_gen.imagegen",
+  "model": "not disclosed by native image_gen",
+  "origin": "native image_gen via Codex gpt-6.1-sol",
+  "source_path": "/home/cherygo/.codex/generated_images/01a189b3-282d-7d61-ba8f-152c2ad25718/exec-6b65df85-e49a-417e-8807-aea3197db4c4.png",
+  "width": 1536,
+  "height": 1024,
+  "created_at": "2026-10-29T22:07:35.089819+00:00",
+  "purpose": "Punchboard comp round option 3",
+  "approved": false
+}

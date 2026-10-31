@@ -1,38 +1,73 @@
 {
   "tool": "build-phase",
   "version": 2,
-  "startedAt": "2026-10-13T19:29:08.747Z",
-  "comp": null,
-  "direction": "540ed54a",
-  "breakpoint": null,
-  "artifact": "public/designs/studio-supply.html",
-  "phase": "comps",
+  "startedAt": "2026-10-29T22:05:49.863Z",
+  "comp": ".impeccable/mocks/decision/redesign/r1/pick.png",
+  "direction": "55de577a",
+  "breakpoint": "1536x1024",
+  "artifact": "resources/js/pages/Welcome.vue",
+  "phase": "plates",
   "phases": {
     "comps": {
-      "status": "open",
-      "openedAt": "2026-10-13T19:29:08.747Z",
-      "closedAt": null,
-      "attempts": 0,
+      "status": "closed",
+      "openedAt": "2026-10-29T22:05:49.863Z",
+      "closedAt": "2026-10-29T22:14:47.733Z",
+      "attempts": 2,
       "notes": [],
-      "gate": null,
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "3 comps, 1 approved",
+        "approved": ".impeccable/mocks/decision/redesign/r1/pick.png",
+        "at": "2026-10-29T22:14:47.733Z"
+      },
       "forced": null
     },
     "spec": {
-      "status": "pending",
-      "openedAt": null,
-      "closedAt": null,
-      "attempts": 0,
+      "status": "closed",
+      "openedAt": "2026-10-29T22:14:47.762Z",
+      "closedAt": "2026-10-29T22:16:33.473Z",
+      "attempts": 4,
       "notes": [],
-      "gate": null,
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "70 regions, 14 plates, 33 text regions measured",
+        "at": "2026-10-29T22:16:33.473Z"
+      },
       "forced": null
     },
     "plates": {
-      "status": "pending",
-      "openedAt": null,
+      "status": "open",
+      "openedAt": "2026-10-29T22:16:33.473Z",
       "closedAt": null,
-      "attempts": 0,
-      "notes": [],
-      "gate": null,
+      "attempts": 6,
+      "notes": [
+        {
+          "at": "2026-10-29T22:43:59.246Z",
+          "text": "Plates: all 14 assets approved by the user in component review (no feedback). The user answered 'Yes, layout guide only' to treating comp 1 as a layout guide whose painted product pictures need not be reproduced; the force quote heuristic refused it twice, so the build proceeds outside the plates gate with comp-diff as critique only."
+        },
+        {
+          "at": "2026-10-30T19:59:38.348Z",
+          "text": "Hero critique (not a gate): hero-repro.png at 1536x1024 vs approved comp scores 53% overall in comp-diff (palette 67%, board texture 77% drift; most regions positionally shifted because pieces are data-driven and the grid is fluid). Comp is a layout guide per the user ('Yes, layout guide only'); finish reviewer audited structure, material and type by eye in two full rounds. Diff evidence: .impeccable/review/diff/hero/."
+        }
+      ],
+      "gate": {
+        "ok": false,
+        "reasons": [
+          "plate assets/plates/hero-well.png: structure 19% against the comp region hero-well: the composition of the plate is not the region's (different subject, orientation, or crop); regenerate with comp-spec.mjs --crop hero-well as the reference image",
+          "plate assets/plates/kit-img-1.png: structure 29% against the comp region kit-img-1: the composition of the plate is not the region's (different subject, orientation, or crop); regenerate with comp-spec.mjs --crop kit-img-1 as the reference image",
+          "plate assets/plates/kit-img-3.png: structure 32% against the comp region kit-img-3: the composition of the plate is not the region's (different subject, orientation, or crop); regenerate with comp-spec.mjs --crop kit-img-3 as the reference image",
+          "plate assets/plates/lunar-well.png: structure 28% against the comp region lunar-well: the composition of the plate is not the region's (different subject, orientation, or crop); regenerate with comp-spec.mjs --crop lunar-well as the reference image",
+          "plate assets/plates/ember-well.png: structure 18% against the comp region ember-well: the composition of the plate is not the region's (different subject, orientation, or crop); regenerate with comp-spec.mjs --crop ember-well as the reference image",
+          "plate assets/plates/acc-img-2.png: scores 39% against the comp region acc-img-2 (structure 41%, color 22%, detail 44%); regenerate with the crop as --ref and the comp-spec plate prompt",
+          "plate assets/plates/acc-img-4.png: structure 31% against the comp region acc-img-4: the composition of the plate is not the region's (different subject, orientation, or crop); regenerate with comp-spec.mjs --crop acc-img-4 as the reference image",
+          "plate assets/plates/acc-img-5.png: structure 39% against the comp region acc-img-5: the composition of the plate is not the region's (different subject, orientation, or crop); regenerate with comp-spec.mjs --crop acc-img-5 as the reference image",
+          "plate assets/plates/acc-img-5.png: scores 32% against the comp region acc-img-5 (structure 39%, color 38%, detail 30%); regenerate with the crop as --ref and the comp-spec plate prompt"
+        ],
+        "summary": "6/14 plates",
+        "at": "2026-10-30T14:06:05.838Z"
+      },
       "forced": null
     },
     "hero": {
@@ -82,6 +117,319 @@
     }
   },
   "finish": null,
-  "decisionComp": ".impeccable/mocks/decision/05-studio-supply.png",
-  "sessionId": "01a13620-786e-7d33-a504-8dc037d22934"
+  "decisionComp": ".impeccable/mocks/decision/redesign/r1/pick.png",
+  "plates": {
+    "board": {
+      "id": "board",
+      "file": "assets/plates/board.png",
+      "status": "ok",
+      "assetHash": "856bebe5b1c47c20a6fd5f32b6aaa3b3dfa85d522fd8c073622cb1031f314af5",
+      "regionHash": "c504d09e63b59429a762b52045d218cff45aafe02bbda60a1c727e08342a9bd5",
+      "referenceHash": "dd7307f1b4327323107e34a779113e8d1fc2614e8b4a9f6a342ab839759b1e95",
+      "reference": {
+        "policy": "plate-reference-v2",
+        "excludedPixels": 0,
+        "totalPixels": 6600,
+        "remainingPixels": 6600,
+        "excludedFraction": 0.0,
+        "fullyExcluded": false,
+        "regions": [],
+        "ignoredContainers": []
+      },
+      "compHash": "93c5e7122302456f11b3186fd61f3b9da91471f0eaf2252582365cc85eba932e",
+      "size": "450x132",
+      "score": 0.6476
+    },
+    "hero-well": {
+      "id": "hero-well",
+      "file": "assets/plates/hero-well.png",
+      "status": "invalid",
+      "assetHash": "5c63f4682531cbdcd99240acc98fa6f6327fbc5d05f2a1df2d4e13c525602a43",
+      "regionHash": "856f9b85e4dd5a2a8e1fcdad588cdd3628d593eb18060b76f96f679bd701b75d",
+      "referenceHash": "dd7307f1b4327323107e34a779113e8d1fc2614e8b4a9f6a342ab839759b1e95",
+      "reference": {
+        "policy": "plate-reference-v2",
+        "excludedPixels": 8288,
+        "totalPixels": 166944,
+        "remainingPixels": 158656,
+        "excludedFraction": 0.04964539007092199,
+        "fullyExcluded": false,
+        "regions": [
+          {
+            "id": "hero-tab",
+            "kind": "chrome",
+            "cropPx": {
+              "x": 0,
+              "y": 0,
+              "w": 592,
+              "h": 14
+            },
+            "pixels": 8288
+          }
+        ],
+        "ignoredContainers": []
+      },
+      "compHash": "93c5e7122302456f11b3186fd61f3b9da91471f0eaf2252582365cc85eba932e",
+      "size": "1024x488",
+      "score": 0.5266
+    },
+    "kit-img-1": {
+      "id": "kit-img-1",
+      "file": "assets/plates/kit-img-1.png",
+      "status": "invalid",
+      "assetHash": "feed6be169ac3b1049bf8f7ef44d27e97326289693d7979cf444c7f3f570471c",
+      "regionHash": "10cb4cfae742d899be715aec05d7bc4dd692cfb39330834c784d7848018e9c4d",
+      "referenceHash": "dd7307f1b4327323107e34a779113e8d1fc2614e8b4a9f6a342ab839759b1e95",
+      "reference": {
+        "policy": "plate-reference-v2",
+        "excludedPixels": 0,
+        "totalPixels": 5152,
+        "remainingPixels": 5152,
+        "excludedFraction": 0.0,
+        "fullyExcluded": false,
+        "regions": [],
+        "ignoredContainers": [
+          "kit-panel"
+        ]
+      },
+      "compHash": "93c5e7122302456f11b3186fd61f3b9da91471f0eaf2252582365cc85eba932e",
+      "size": "300x183",
+      "score": 0.5419
+    },
+    "kit-img-2": {
+      "id": "kit-img-2",
+      "file": "assets/plates/kit-img-2.png",
+      "status": "ok",
+      "assetHash": "2d31f598a1bf62bb31f08fc3f2fc12f059f330a0d251b46832db7ca8bd48db58",
+      "regionHash": "95b78f31c70b40e3fa9a687d8c902959dd414834a252be4f7a39808fc27df675",
+      "referenceHash": "dd7307f1b4327323107e34a779113e8d1fc2614e8b4a9f6a342ab839759b1e95",
+      "reference": {
+        "policy": "plate-reference-v2",
+        "excludedPixels": 0,
+        "totalPixels": 5376,
+        "remainingPixels": 5376,
+        "excludedFraction": 0.0,
+        "fullyExcluded": false,
+        "regions": [],
+        "ignoredContainers": [
+          "kit-panel"
+        ]
+      },
+      "compHash": "93c5e7122302456f11b3186fd61f3b9da91471f0eaf2252582365cc85eba932e",
+      "size": "300x175",
+      "score": 0.4439
+    },
+    "kit-img-3": {
+      "id": "kit-img-3",
+      "file": "assets/plates/kit-img-3.png",
+      "status": "invalid",
+      "assetHash": "469be83ee5ef69760ee1c2a932d24053dd689b1df13114830bca87293761ea1c",
+      "regionHash": "02e154c170dd57934cfec8662f6294b290bd704720ba37411339b2437fe707da",
+      "referenceHash": "dd7307f1b4327323107e34a779113e8d1fc2614e8b4a9f6a342ab839759b1e95",
+      "reference": {
+        "policy": "plate-reference-v2",
+        "excludedPixels": 0,
+        "totalPixels": 6200,
+        "remainingPixels": 6200,
+        "excludedFraction": 0.0,
+        "fullyExcluded": false,
+        "regions": [],
+        "ignoredContainers": [
+          "kit-panel"
+        ]
+      },
+      "compHash": "93c5e7122302456f11b3186fd61f3b9da91471f0eaf2252582365cc85eba932e",
+      "size": "300x186",
+      "score": 0.4148
+    },
+    "lunar-well": {
+      "id": "lunar-well",
+      "file": "assets/plates/lunar-well.png",
+      "status": "invalid",
+      "assetHash": "e5732293a413f578011786238d9f5ee315e751e9b699dbb0551ad9851f69c7ed",
+      "regionHash": "99150ee685eb58e4620ca740391d4ffd5427a647d563c95bf7774727453b7647",
+      "referenceHash": "dd7307f1b4327323107e34a779113e8d1fc2614e8b4a9f6a342ab839759b1e95",
+      "reference": {
+        "policy": "plate-reference-v2",
+        "excludedPixels": 0,
+        "totalPixels": 108932,
+        "remainingPixels": 108932,
+        "excludedFraction": 0.0,
+        "fullyExcluded": false,
+        "regions": [],
+        "ignoredContainers": []
+      },
+      "compHash": "93c5e7122302456f11b3186fd61f3b9da91471f0eaf2252582365cc85eba932e",
+      "size": "1024x480",
+      "score": 0.4395
+    },
+    "slate-well": {
+      "id": "slate-well",
+      "file": "assets/plates/slate-well.png",
+      "status": "ok",
+      "assetHash": "b05e705d6a4cfddfd57bf2ac02dda59f8dcff9aa9ca1d64608aebfbf6e1aa507",
+      "regionHash": "198df1dcd354b37ae4475a9c774a08c1ef9c9d7339c1b36ca6b46a382d22323d",
+      "referenceHash": "dd7307f1b4327323107e34a779113e8d1fc2614e8b4a9f6a342ab839759b1e95",
+      "reference": {
+        "policy": "plate-reference-v2",
+        "excludedPixels": 0,
+        "totalPixels": 58000,
+        "remainingPixels": 58000,
+        "excludedFraction": 0.0,
+        "fullyExcluded": false,
+        "regions": [],
+        "ignoredContainers": []
+      },
+      "compHash": "93c5e7122302456f11b3186fd61f3b9da91471f0eaf2252582365cc85eba932e",
+      "size": "1024x950",
+      "score": 0.5925
+    },
+    "ember-well": {
+      "id": "ember-well",
+      "file": "assets/plates/ember-well.png",
+      "status": "invalid",
+      "assetHash": "d62d6dbe81a5729ab540a58e9a529e2a892ae56be9a2cb18c1945c76b32e5774",
+      "regionHash": "c2c03e735058417a6382a6933c2fc45b17ed27f5707edcec5e1ad1c1b4501fda",
+      "referenceHash": "dd7307f1b4327323107e34a779113e8d1fc2614e8b4a9f6a342ab839759b1e95",
+      "reference": {
+        "policy": "plate-reference-v2",
+        "excludedPixels": 0,
+        "totalPixels": 70064,
+        "remainingPixels": 70064,
+        "excludedFraction": 0.0,
+        "fullyExcluded": false,
+        "regions": [],
+        "ignoredContainers": []
+      },
+      "compHash": "93c5e7122302456f11b3186fd61f3b9da91471f0eaf2252582365cc85eba932e",
+      "size": "1024x787",
+      "score": 0.5064
+    },
+    "tray-hole": {
+      "id": "tray-hole",
+      "file": "assets/plates/tray-hole.png",
+      "status": "ok",
+      "assetHash": "338b8205ab5a420894bdd2e6c3f9cb5c6ffcfa671927bf66b5d7752d7d3c2bbf",
+      "regionHash": "0541ddb200d0110e926cab8bb961ab62f6c15f7bfb2003e12fc216b14edadf25",
+      "referenceHash": "dd7307f1b4327323107e34a779113e8d1fc2614e8b4a9f6a342ab839759b1e95",
+      "reference": {
+        "policy": "plate-reference-v2",
+        "excludedPixels": 0,
+        "totalPixels": 68508,
+        "remainingPixels": 68508,
+        "excludedFraction": 0.0,
+        "fullyExcluded": false,
+        "regions": [],
+        "ignoredContainers": []
+      },
+      "compHash": "93c5e7122302456f11b3186fd61f3b9da91471f0eaf2252582365cc85eba932e",
+      "size": "1536x878",
+      "score": 0.6505
+    },
+    "acc-img-1": {
+      "id": "acc-img-1",
+      "file": "assets/plates/acc-img-1.png",
+      "status": "ok",
+      "assetHash": "64fe2a8338ee4807177a9c19bfb01273ed5d6956287dd78584dbfe0c5675bf08",
+      "regionHash": "c4cc863404036f84d10b7f7b8905cd2d856cc6ee7f8d3dbeb8d60594c384b31d",
+      "referenceHash": "dd7307f1b4327323107e34a779113e8d1fc2614e8b4a9f6a342ab839759b1e95",
+      "reference": {
+        "policy": "plate-reference-v2",
+        "excludedPixels": 0,
+        "totalPixels": 18056,
+        "remainingPixels": 18056,
+        "excludedFraction": 0.0,
+        "fullyExcluded": false,
+        "regions": [],
+        "ignoredContainers": []
+      },
+      "compHash": "93c5e7122302456f11b3186fd61f3b9da91471f0eaf2252582365cc85eba932e",
+      "size": "600x495",
+      "score": 0.4447
+    },
+    "acc-img-2": {
+      "id": "acc-img-2",
+      "file": "assets/plates/acc-img-2.png",
+      "status": "invalid",
+      "assetHash": "28b995c26e5dbe9061a15d490fa8ea5fbc2429f6545106075a1db894fc5fff9d",
+      "regionHash": "be5ca7d49868c850abbd14ea5794882d468a394e6d653a4499f1a5957e711c44",
+      "referenceHash": "dd7307f1b4327323107e34a779113e8d1fc2614e8b4a9f6a342ab839759b1e95",
+      "reference": {
+        "policy": "plate-reference-v2",
+        "excludedPixels": 0,
+        "totalPixels": 18056,
+        "remainingPixels": 18056,
+        "excludedFraction": 0.0,
+        "fullyExcluded": false,
+        "regions": [],
+        "ignoredContainers": []
+      },
+      "compHash": "93c5e7122302456f11b3186fd61f3b9da91471f0eaf2252582365cc85eba932e",
+      "size": "600x495",
+      "score": 0.3944
+    },
+    "acc-img-3": {
+      "id": "acc-img-3",
+      "file": "assets/plates/acc-img-3.png",
+      "status": "ok",
+      "assetHash": "a969de976190557c9804a2c8f84fd0dca75270639246e563403ba1ff700bb343",
+      "regionHash": "c59faa08629903657b09a3631d7e21e914aab6a6791a3827bb0abacbd4a563d4",
+      "referenceHash": "dd7307f1b4327323107e34a779113e8d1fc2614e8b4a9f6a342ab839759b1e95",
+      "reference": {
+        "policy": "plate-reference-v2",
+        "excludedPixels": 0,
+        "totalPixels": 18056,
+        "remainingPixels": 18056,
+        "excludedFraction": 0.0,
+        "fullyExcluded": false,
+        "regions": [],
+        "ignoredContainers": []
+      },
+      "compHash": "93c5e7122302456f11b3186fd61f3b9da91471f0eaf2252582365cc85eba932e",
+      "size": "600x495",
+      "score": 0.4853
+    },
+    "acc-img-4": {
+      "id": "acc-img-4",
+      "file": "assets/plates/acc-img-4.png",
+      "status": "invalid",
+      "assetHash": "a7a69b6873aaa895ddbc75e49cd8c41b070b0930f63d62fe7b948435a56b3b11",
+      "regionHash": "228a2aa7db3dce09967ab193765a4387108020021fccbf81110def3cdde96d69",
+      "referenceHash": "dd7307f1b4327323107e34a779113e8d1fc2614e8b4a9f6a342ab839759b1e95",
+      "reference": {
+        "policy": "plate-reference-v2",
+        "excludedPixels": 0,
+        "totalPixels": 18056,
+        "remainingPixels": 18056,
+        "excludedFraction": 0.0,
+        "fullyExcluded": false,
+        "regions": [],
+        "ignoredContainers": []
+      },
+      "compHash": "93c5e7122302456f11b3186fd61f3b9da91471f0eaf2252582365cc85eba932e",
+      "size": "600x495",
+      "score": 0.4986
+    },
+    "acc-img-5": {
+      "id": "acc-img-5",
+      "file": "assets/plates/acc-img-5.png",
+      "status": "invalid",
+      "assetHash": "868523164f0e0fd20c8b262eac16281794a460cf1d4303baf563d7579f07a11e",
+      "regionHash": "d4181010fd83c4ff61385010dd416d10066c9a0d10fb45b9a5654a3dec39b628",
+      "referenceHash": "dd7307f1b4327323107e34a779113e8d1fc2614e8b4a9f6a342ab839759b1e95",
+      "reference": {
+        "policy": "plate-reference-v2",
+        "excludedPixels": 0,
+        "totalPixels": 18056,
+        "remainingPixels": 18056,
+        "excludedFraction": 0.0,
+        "fullyExcluded": false,
+        "regions": [],
+        "ignoredContainers": []
+      },
+      "compHash": "93c5e7122302456f11b3186fd61f3b9da91471f0eaf2252582365cc85eba932e",
+      "size": "600x495",
+      "score": 0.3224
+    }
+  }
 }

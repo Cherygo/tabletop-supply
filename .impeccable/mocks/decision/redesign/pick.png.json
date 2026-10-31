@@ -1,0 +1,12 @@
+{
+  "prompt": "A desktop landing page for Tabletop Supply, an online shop for tabletop gaming accessories, rendered edge to edge as a 1536x1024 screen with crisp readable text, no browser window, device or desk around it.\n\nThe visitor wants to find and buy accessories for game night. The page is the game-night table seen from directly overhead: the ground is bottle-green wool felt (#174b3a) and real products lie on it, photographed from above, each object acting as a page region with a small scoreboard-yellow (#f2cc45) price tag and a plainly clickable add-to-cart control. A condensed bold sans headline in white is set on the felt: \"Set the table.\" Panels use playmat-rounded corners; coral (#e87567) appears only for small alerts. No casino chips, no cards, no neon.\n\nFrame: a thin strip \"Demo store · Fictional products & prices\"; the header runs along the table's top edge with wordmark TABLETOP SUPPLY, Catalog, a search control, Sign in, Cart 0.\n\nOn the table, in reading order: the Lunar Playmat €32.00 (a moonlit mountain-lake illustration) laid across the right side, the Walnut Dice Tray €48.00 holding ivory dice, the Aether Dice Set €24.00 (ivory resin, gold numerals) scattered, the Slate Deck Box €18.00 (blue textured box with a crescent), and brass counter tokens. A primary action \"Build your table — Game Night Kit\". The section below begins as a white section titled \"Accessories\" with the top of a product row.\n",
+  "tool": "image_gen__imagegen",
+  "model": null,
+  "origin": "native image_gen via Codex gpt-6.1-sol",
+  "source_path": "/home/cherygo/.codex/generated_images/01a189ab-3d0c-7ac1-a1f4-9cbd13297820/exec-f67cc266-b1f6-45ce-82a4-36b35ac77bb6.png",
+  "width": 1536,
+  "height": 1024,
+  "created_at": "2026-10-29T21:58:40.690914+00:00",
+  "purpose": "decision comp – Table Club direction",
+  "approved": false
+}

@@ -1,0 +1,12 @@
+{
+  "prompt": "A desktop landing page for Tabletop Supply, an online shop for tabletop gaming accessories, rendered edge to edge as a 1536x1024 screen with crisp readable text, no browser window, device or desk around it.\n\nThe clean modern standard of direct-to-consumer stores, executed with excellent craft: white ground, near-black text, one confident blue accent for actions, generous spacing, a neutral modern sans.\n\nFrame: a thin strip \"Demo store · Fictional products & prices\"; header with wordmark TABLETOP SUPPLY, Catalog, search, Sign in, Cart 0.\n\nReading order: a large lifestyle hero photograph of a game-night table with dice, a walnut dice tray and a moonlit playmat, headline \"Everything for game night\", a \"Shop accessories\" button; category tiles for Dice, Trays, Playmats, Card storage, Tokens, Organizers; the start of a best-sellers grid: Aether Dice Set €24.00, Lunar Playmat €32.00, Slate Deck Box €18.00, Ember Dice Set €28.00.\n",
+  "tool": "image_gen.imagegen",
+  "model": "gpt-image",
+  "origin": "native image_gen via Codex gpt-6.1-sol",
+  "source_path": "/home/cherygo/.codex/generated_images/01a189ab-5c99-7a10-8f3e-e089ad5b76b9/exec-92060067-70a4-48c1-ab56-9895e2f32993.png",
+  "width": 1536,
+  "height": 1024,
+  "created_at": "2026-10-29T21:58:49.349515+00:00",
+  "purpose": "decision comp – category standard",
+  "approved": false
+}

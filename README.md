@@ -12,7 +12,7 @@ sessions/cache/queues, Vite/Tailwind, lockfiles, local database helpers, and a G
 workflow for formatting, PostgreSQL migrations, tests, asset builds, and release
 image/runtime verification with downloadable tested images.
 
-The Studio Supply homepage reads its featured products from PostgreSQL. Browse
+The Punchboard homepage reads its featured products from PostgreSQL and lays them out as die-cut pieces on a chipboard sheet, with a d20 "Roll for a pick", a Contents panel for the Game Night Kit and a slide-out cart drawer. Browse
 `/catalog` with search, category and starting-price filters, sorting, and
 pagination. `/products/{slug}` provides galleries, specifications, variant prices,
 stock, and quantity selection. The local seed contains six categories, 12 fictional
@@ -53,12 +53,12 @@ compositions used to select a direction; they are separate from the Vue homepage
 
 Original images and generation prompts are retained under
 `.impeccable/mocks/decision/`; `PRODUCT.md` records the confirmed shopping-first
-brief. The user selected Studio Supply, combining the original and photography-led
-compositions. Stage 1 implements that direction at `/`; its production tokens and
-reusable components are recorded in `DESIGN.md`, with asset provenance in
-`docs/ASSETS.md`.
+brief. Studio Supply was implemented first; on 30 October 2026 the storefront was
+redesigned as **Punchboard** (decision comps in `.impeccable/mocks/decision/redesign/`).
+Its production tokens and reusable components are recorded in `DESIGN.md`, with asset
+provenance in `docs/ASSETS.md`.
 
-Compare the original Studio Supply
+Historical: compare the original Studio Supply
 with its photography-led and catalogue-led variations at
 `http://localhost:8000/designs/studio-supply.html`. New images, prompts, and review
 notes live under `.impeccable/mocks/studio-supply/`. Options 1 and 2 are the selected
@@ -152,6 +152,11 @@ No account is pre-seeded. Passwords require at least 8 characters, a letter,
 and a number. Emails are normalized to lowercase with a PostgreSQL unique index;
 login/reset requests are rate-limited. Authentication uses Laravel's session
 guard and password broker rather than adding a separate API authentication stack.
+Login, registration and password-reset routes redirect signed-in users to their
+account for both full-page requests and Inertia links. Successful registration,
+login and logout also invalidate encrypted Inertia history, so browser Back
+rechecks the server instead of restoring a form or account page from the previous
+authentication state.
 Implementation follows the official [session authentication](https://github.com/laravel/docs/blob/13.x/authentication.md)
 and [password reset](https://github.com/laravel/docs/blob/13.x/passwords.md) documentation.
 

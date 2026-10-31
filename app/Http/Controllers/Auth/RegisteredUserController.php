@@ -26,6 +26,7 @@ class RegisteredUserController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
         $adjusted = $carts->mergeGuest($request, $user);
+        Inertia::clearHistory();
 
         return redirect()->intended(route('cart.index'))->with('status', $adjusted ? 'Account created. Your carts were combined; quantities were adjusted to available stock.' : 'Account created. Your cart is saved to your account.');
     }

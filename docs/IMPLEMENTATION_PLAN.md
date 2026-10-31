@@ -13,7 +13,8 @@ features. `PROJECT_PLAN.md` remains the detailed product and business-rule plan;
   including separate-connection cart, last-unit checkout, retry and cancellation races.
 - Local PostgreSQL can run through Compose or the native helper. PHP, Vite, and
   the queue worker currently run on the host; there is no release container yet.
-- The Studio Supply homepage and shared Vue components are implemented (stage 1),
+- The Studio Supply homepage and shared Vue components were implemented (stage 1)
+  and restyled as the Punchboard redesign on 30 October 2026,
   combining the original and photography-led references: hero, selected products,
   then a featured banner. Stage 2 adds five categories, 12 products, 23 variants,
   and 14 image records in PostgreSQL, URL search/filter/sort and pagination,

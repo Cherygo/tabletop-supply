@@ -23,6 +23,7 @@ class AuthenticatedSessionController extends Controller
         $request->authenticate();
         $request->session()->regenerate();
         $adjusted = $carts->mergeGuest($request, $request->user());
+        Inertia::clearHistory();
 
         return redirect()->intended(route('cart.index'))->with('status', $adjusted ? 'Signed in. Your carts were combined; quantities were adjusted to available stock.' : 'Signed in. Your cart is saved to your account.');
     }
@@ -32,6 +33,7 @@ class AuthenticatedSessionController extends Controller
         Auth::guard('web')->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+        Inertia::clearHistory();
 
         return to_route('home')->with('status', 'Signed out.');
     }

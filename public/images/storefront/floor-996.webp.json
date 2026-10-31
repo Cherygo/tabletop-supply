@@ -1,0 +1,18 @@
+{
+  "id": "floor",
+  "synthetic": true,
+  "derivedFrom": ".impeccable/assets/punchboard/hole.png",
+  "prompt": "Derived asset: shadow-free floor of .impeccable/assets/punchboard/hole.png (Sol 6.1 native image_gen), healed into a seamless tile; generation prompt in hole.prompt.txt",
+  "transform": {
+    "tool": "sharp-cli@6.1.0",
+    "extract": {
+      "top": 270,
+      "left": 270,
+      "width": 996,
+      "height": 492
+    },
+    "seamless": "half-offset roll per axis, original centre blended over the seam (32%–68% opaque)",
+    "format": "webp",
+    "quality": 80
+  }
+}

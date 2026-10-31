@@ -1,0 +1,16 @@
+{
+  "prompt": "A desktop landing page for Tabletop Supply, an online shop for tabletop gaming accessories, rendered edge to edge as a 1536x1024 screen with crisp readable text, no browser window, device or desk around it.\n\nThe attached reference images are style inspiration only, adapted into a real working online store; do not copy their layout or content.\n\nThe visitor wants to find and buy accessories for game night. The page is printed as an indie tabletop game zine in risograph: a warm paper ground, fluorescent pink, federal blue and sunflower yellow spot inks multiplying where they overlap, slight misregistration and halftone grain, bold grotesk headlines each in a single spot ink.\n\nFrame: a thin strip \"Demo store · Fictional products & prices\"; masthead with wordmark TABLETOP SUPPLY, Catalog, search, Sign in, Cart 0.\n\nReading order: a cover spread whose hero is the Aether Dice Set (seven ivory resin dice with gold numerals) as a two-ink duotone cut-out, headline \"Gear for game night\", price €24.00 and an \"Add to cart\" button; a numbered contents index acting as navigation: 01 Dice, 02 Trays, 03 Playmats, 04 Card storage, 05 Tokens, 06 Organizers; a \"Build the Game Night Kit\" feature. The section below begins with a product grid: Walnut Dice Tray €48.00 (Out of stock), Lunar Playmat €32.00, Slate Deck Box €18.00, Ember Dice Set €28.00.\n",
+  "references": [
+    "/home/cherygo/store-devops/.impeccable/mocks/worlds/risograph-web-system-board.webp",
+    "/home/cherygo/store-devops/.impeccable/mocks/worlds/risograph-web-system-hero.webp"
+  ],
+  "tool": "image_gen.imagegen",
+  "model": "not disclosed by native tool",
+  "origin": "native image_gen via Codex gpt-6.1-sol",
+  "source_path": "/home/cherygo/.codex/generated_images/01a189ab-4fbb-7971-b186-ff2e3da1629e/exec-a549ffa5-3aa2-410a-baec-5fffcbd33f69.png",
+  "width": 1536,
+  "height": 1024,
+  "created_at": "2026-10-29T21:59:22.406925+00:00",
+  "purpose": "decision comp – Riso Game Zine direction",
+  "approved": false
+}

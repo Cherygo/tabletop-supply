@@ -1,50 +1,20 @@
 {
   "id": "kit",
   "synthetic": true,
-  "approved": false,
-  "origin": "native image_gen",
-  "tool": "tools.image_gen__imagegen",
-  "source_path": "/home/cherygo/.codex/generated_images/01a13755-a011-72d3-a91c-71ca6e1f332c/exec-7eec4fa0-7567-40df-bbb3-b6891dda6f14.png",
-  "path": ".impeccable/assets/homepage/kit.png",
-  "prompt_path": ".impeccable/assets/homepage/kit.prompt.txt",
-  "prompt": "Use case: precise-object-edit\nAsset type: wide homepage featured kit banner photograph, exact 2048 by 768 pixels.\nInput images: Image 1 is the banner photograph to refine; Image 2 is the catalogue playmat design reference.\nPrimary request: Preserve Image 1's photorealistic studio lighting, pale stone background, matching walnut felt tray, and ivory gold-numbered dice. Replace its playmat print with the EXACT printed design in Image 2: the same large pale cream moon, painterly slate-blue layered mountains and lake, without gold outlines. Pull all objects back a little so the whole playmat, its right roll, the tray, and dice have visible space to the right, top and bottom image edges. Include seven ivory polyhedral dice beside the tray.\nComposition: LEFT 35 percent remains completely EMPTY pale stone for headline overlay. All objects grouped within the right 65 percent. Put tray around 54 percent width and playmat around 77 percent width. Keep the whole playmat within image edges with at least 3 percent right margin. No deck box. No text, labels, logos, interface, watermarks, or extra props. Warm soft daylight and natural product material details.",
-  "dimensions": {
-    "width": 2048,
-    "height": 768
-  },
-  "requested_dimensions": {
-    "width": 2048,
-    "height": 768
-  },
-  "format": "png",
-  "transparent_background": false,
-  "created_at": "2026-10-14",
+  "origin": "native image_gen via Codex gpt-6.1-sol",
+  "tool": "image_gen.imagegen",
+  "model": "not disclosed by native image_gen",
+  "source_path": "/home/cherygo/.codex/generated_images/01a189be-13d0-7cf3-b5f7-3b16098d489c/exec-bca0cff1-9d9f-4a7e-ae12-d60b59ef70c5.png",
+  "prompt_path": "/home/cherygo/store-devops/.impeccable/assets/punchboard/kit.prompt.txt",
+  "prompt": "Use case: wide feature photograph for an online tabletop-accessories store whose identity is a printed board-game punchboard.\nStyle/medium: exceptionally realistic photograph with real-world material imperfection; must not look like a 3D render or an illustration.\nSurface: the object rests on the darker inner ply of thick grey-brown game chipboard (the floor of a punched-out hole): matte, mottled brown-grey compressed cardboard with visible paper fibres and faint pressure marks. The cardboard floor fills the entire frame edge to edge; no hole edges, frame, border or table visible.\nLight: soft natural daylight from the upper left, gentle realistic contact shadows, true-to-life colour, no glossy studio sheen beyond the material's own.\nConstraints: no text, no logos, no labels, no watermark, no hands, no extra props. Only numbers on dice are permitted. Object fully in frame with even margins.\nCamera: directly overhead, top-down 90 degrees. Keep every object inside the central horizontal band (middle 55% of the height) with clear margins, so the image can be cropped to a 8:3 banner.\nAsset type: wide landscape image, 1536x1024.\nPrimary request: the Game Night Kit laid out together: a square rich walnut dice tray with charcoal-grey felt lining holding seven ivory marbled resin dice with gold numerals, beside a slate-blue fabric playmat partly unrolled (print: a cream full moon over muted slate-blue mountains and a lake), its right end rolled once. Nothing else.\n",
+  "width": 1536,
+  "height": 1024,
+  "created_at": "2026-10-29T22:22:49.935792+00:00",
   "inspected": true,
-  "visual_reference_paths": [
-    ".impeccable/mocks/studio-supply/studio-object-led.png",
-    ".impeccable/mocks/decision/05-studio-supply.png"
-  ],
   "notes": [
-    "Refined initial kit to match lunar-playmat catalogue print and keep whole playmat inside image.",
-    "Six visible loose dice instead of the seven requested in refinement."
+    "Objects extend beyond central 55% height; tight 8:3 cropping may clip edges."
   ],
-  "generation_history": [
-    {
-      "source_path": "/home/cherygo/.codex/generated_images/01a13755-a011-72d3-a91c-71ca6e1f332c/exec-576fdc31-05c3-4d93-b01b-2e31a18ec8e3.png",
-      "prompt": "Use case: product-mockup\nStyle/medium: exceptionally realistic premium studio product photograph for a tabletop gaming accessory store. Matching family of products, natural tactile materials, pale warm limestone tabletop, neutral cream background, soft window light from upper left, restrained warm highlights and gentle realistic shadows. Palette: ivory, gold, rich walnut wood, slate blue and charcoal.\nConstraints: standalone photographic asset, no webpage, no interface, no frame, no captions, no marketing typography, no logos, no labels, no watermark, no human hands. Only numbers on dice are permitted. Physically plausible whole objects, clean product photography with crisp material details.\nAsset type: wide homepage featured kit banner background, exact requested canvas 2048 by 768 pixels, aspect ratio 8:3.\nPrimary request: A square rich walnut tray with rounded corners and charcoal gray felt lining, a set of seven ivory polyhedral gaming dice with small engraved gold numbers, and a slate-blue/charcoal playmat decorated with a pale cream full moon above layered mountain outlines. Tray in front-left of the object group, seven dice gathered beside it, playmat to the right partially rolled at its right edge. No deck box. Three-quarter studio product camera angle close to table height.\nComposition/framing: Entire left 35 percent is EMPTY clean pale stone for text overlay, no object or dramatic shadows. All products in right 65 percent; tray around 53 percent width, dice around 66 percent, playmat around 80 percent. Playmat, tray and all dice fully visible with margins. Moon and mountains visible. Clean horizontal still life with realistic scale."
-    },
-    {
-      "source_path": "/home/cherygo/.codex/generated_images/01a13755-a011-72d3-a91c-71ca6e1f332c/exec-7eec4fa0-7567-40df-bbb3-b6891dda6f14.png",
-      "prompt": "Use case: precise-object-edit\nAsset type: wide homepage featured kit banner photograph, exact 2048 by 768 pixels.\nInput images: Image 1 is the banner photograph to refine; Image 2 is the catalogue playmat design reference.\nPrimary request: Preserve Image 1's photorealistic studio lighting, pale stone background, matching walnut felt tray, and ivory gold-numbered dice. Replace its playmat print with the EXACT printed design in Image 2: the same large pale cream moon, painterly slate-blue layered mountains and lake, without gold outlines. Pull all objects back a little so the whole playmat, its right roll, the tray, and dice have visible space to the right, top and bottom image edges. Include seven ivory polyhedral dice beside the tray.\nComposition: LEFT 35 percent remains completely EMPTY pale stone for headline overlay. All objects grouped within the right 65 percent. Put tray around 54 percent width and playmat around 77 percent width. Keep the whole playmat within image edges with at least 3 percent right margin. No deck box. No text, labels, logos, interface, watermarks, or extra props. Warm soft daylight and natural product material details.",
-      "reference_images": [
-        ".impeccable/assets/homepage/kit.png (initial generation)",
-        " .impeccable/assets/homepage/lunar-playmat.png"
-      ]
-    }
-  ],
-  "sha256": "b335ec7f36f5ed36cfcf2d8eb247ac5120db30f6867aa4ce8bae7b87c807f5b6",
-  "bytes": 2585181,
-  "sourceAsset": ".impeccable/assets/homepage/kit.png",
+  "sourceAsset": ".impeccable/assets/punchboard/kit.png",
   "transform": {
     "tool": "sharp-cli@6.1.0",
     "format": "webp",

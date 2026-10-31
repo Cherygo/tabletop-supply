@@ -1,0 +1,15 @@
+{
+  "id": "hole",
+  "synthetic": true,
+  "origin": "native image_gen via Codex gpt-6.1-sol",
+  "tool": "image_gen.imagegen",
+  "model": "not disclosed by native image_gen",
+  "source_path": "/home/cherygo/.codex/generated_images/01a189be-13d0-7cf3-b5f7-3b16098d489c/exec-6e17dde0-4bff-4739-a087-13cca772b288.png",
+  "prompt_path": "/home/cherygo/store-devops/.impeccable/assets/punchboard/hole.prompt.txt",
+  "prompt": "Use case: material asset for a website built like a board-game punchboard.\nStyle/medium: exceptionally realistic top-down (90 degrees) photograph, even soft daylight, real material imperfection, not a render.\nPrimary request: one empty rectangular punched-out hole with rounded corners in a thick grey-brown game chipboard sheet. The die-cut walls are slightly crushed and fibrous, with small torn sprue-nub scars at the middle of each side; the floor is the darker brown-grey inner ply with visible fibres. The light warm grey board top surface around the hole forms an even border of about 9% of the image width on all four sides.\nConstraints: no text, no objects, no hands, no shadows from props.\nAsset type: wide landscape image, 1536x1024.\n",
+  "width": 1536,
+  "height": 1024,
+  "created_at": "2026-10-29T22:22:50.803520+00:00",
+  "inspected": true,
+  "notes": []
+}

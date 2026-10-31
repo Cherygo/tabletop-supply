@@ -1,0 +1,5 @@
+Use case: material asset for a website built like a board-game punchboard.
+Style/medium: exceptionally realistic top-down (90 degrees) photograph, even soft daylight, real material imperfection, not a render.
+Primary request: one empty rectangular punched-out hole with rounded corners in a thick grey-brown game chipboard sheet. The die-cut walls are slightly crushed and fibrous, with small torn sprue-nub scars at the middle of each side; the floor is the darker brown-grey inner ply with visible fibres. The light warm grey board top surface around the hole forms an even border of about 9% of the image width on all four sides.
+Constraints: no text, no objects, no hands, no shadows from props.
+Asset type: wide landscape image, 1536x1024.

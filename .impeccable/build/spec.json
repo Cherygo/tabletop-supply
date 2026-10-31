@@ -1,0 +1,4388 @@
+{
+  "tool": "comp-spec",
+  "version": 1,
+  "createdAt": "2026-10-29T22:25:01.113Z",
+  "comp": ".impeccable/mocks/decision/redesign/r1/pick.png",
+  "warnings": [
+    "region hero-well: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region kit-panel: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)",
+    "region lunar-well: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region slate-well: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region ember-well: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region tray-hole: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)"
+  ],
+  "uncoveredInkCells": [
+    "A3",
+    "B3",
+    "H5"
+  ],
+  "compSize": {
+    "width": 1536,
+    "height": 1024
+  },
+  "aspect": 1.5,
+  "orientation": "landscape",
+  "palette": [
+    {
+      "hex": "#bfb5aa",
+      "coverage": 0.63
+    },
+    {
+      "hex": "#d4a12e",
+      "coverage": 0.1303
+    },
+    {
+      "hex": "#837361",
+      "coverage": 0.1297
+    },
+    {
+      "hex": "#162a3b",
+      "coverage": 0.0606
+    },
+    {
+      "hex": "#111010",
+      "coverage": 0.0494
+    }
+  ],
+  "bands": [
+    {
+      "y": 0.0235,
+      "strength": 0.9255
+    },
+    {
+      "y": 0.0471,
+      "strength": 0.3519
+    },
+    {
+      "y": 0.0824,
+      "strength": 0.3228
+    },
+    {
+      "y": 0.1059,
+      "strength": 0.4225
+    },
+    {
+      "y": 0.1294,
+      "strength": 0.3044
+    },
+    {
+      "y": 0.1882,
+      "strength": 0.2078
+    },
+    {
+      "y": 0.2353,
+      "strength": 0.3644
+    },
+    {
+      "y": 0.2706,
+      "strength": 0.2371
+    },
+    {
+      "y": 0.2941,
+      "strength": 0.2261
+    },
+    {
+      "y": 0.3294,
+      "strength": 0.2818
+    },
+    {
+      "y": 0.4353,
+      "strength": 0.2579
+    },
+    {
+      "y": 0.4824,
+      "strength": 0.434
+    },
+    {
+      "y": 0.5176,
+      "strength": 0.3735
+    },
+    {
+      "y": 0.5647,
+      "strength": 0.4965
+    },
+    {
+      "y": 0.6,
+      "strength": 0.2015
+    },
+    {
+      "y": 0.7882,
+      "strength": 0.6726
+    },
+    {
+      "y": 0.8118,
+      "strength": 0.4232
+    },
+    {
+      "y": 0.8824,
+      "strength": 0.427
+    },
+    {
+      "y": 0.9529,
+      "strength": 0.617
+    },
+    {
+      "y": 0.9765,
+      "strength": 0.6737
+    }
+  ],
+  "regions": [
+    {
+      "id": "demo-strip",
+      "kind": "chrome",
+      "note": "mustard demo notice band across the top",
+      "grid": null,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.0273
+      },
+      "px": {
+        "x": 0,
+        "y": 0,
+        "w": 1536,
+        "h": 28
+      },
+      "aspect": 54.8571,
+      "palette": [
+        {
+          "hex": "#d09b28",
+          "coverage": 0.8694
+        },
+        {
+          "hex": "#d0c1a9",
+          "coverage": 0.1013
+        },
+        {
+          "hex": "#ac8b38",
+          "coverage": 0.015
+        },
+        {
+          "hex": "#112321",
+          "coverage": 0.0072
+        },
+        {
+          "hex": "#706733",
+          "coverage": 0.007
+        }
+      ],
+      "detail": {
+        "energy": 14.9565
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": true
+      }
+    },
+    {
+      "id": "demo-text",
+      "kind": "text",
+      "note": "Demo store · Fictional products & prices",
+      "grid": null,
+      "box": {
+        "x": 0.013,
+        "y": 0.0039,
+        "w": 0.1771,
+        "h": 0.0195
+      },
+      "px": {
+        "x": 20,
+        "y": 4,
+        "w": 272,
+        "h": 20
+      },
+      "aspect": 13.6,
+      "palette": [
+        {
+          "hex": "#d9a42b",
+          "coverage": 0.7827
+        },
+        {
+          "hex": "#937b33",
+          "coverage": 0.0915
+        },
+        {
+          "hex": "#18261f",
+          "coverage": 0.049
+        },
+        {
+          "hex": "#b49637",
+          "coverage": 0.0425
+        },
+        {
+          "hex": "#464328",
+          "coverage": 0.0343
+        }
+      ],
+      "detail": {
+        "energy": 57.2304
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 34,
+          "capHeightPx": 10.7,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5924,
+          "advTall": 0.4989,
+          "advX": 0.6236,
+          "gap": 0.0935,
+          "xRatio": 0.7108,
+          "stemW": 0.1904,
+          "contrast": 1.1851,
+          "serif": 0.4625,
+          "densTall": 0.5622,
+          "densX": 0.5872,
+          "weight": 0.5622
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "shipping-text",
+      "kind": "text",
+      "note": "invented free-shipping claim; will not ship, band stays quiet on the right",
+      "grid": null,
+      "box": {
+        "x": 0.8438,
+        "y": 0.0039,
+        "w": 0.1432,
+        "h": 0.0195
+      },
+      "px": {
+        "x": 1296,
+        "y": 4,
+        "w": 220,
+        "h": 20
+      },
+      "aspect": 11,
+      "palette": [
+        {
+          "hex": "#ce9b29",
+          "coverage": 0.7315
+        },
+        {
+          "hex": "#43452b",
+          "coverage": 0.0922
+        },
+        {
+          "hex": "#6b622f",
+          "coverage": 0.0681
+        },
+        {
+          "hex": "#1d2d25",
+          "coverage": 0.0601
+        },
+        {
+          "hex": "#9c8137",
+          "coverage": 0.0481
+        }
+      ],
+      "detail": {
+        "energy": 42.8061
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 26,
+          "capHeightPx": 10.8,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6187,
+          "advTall": 0.6342,
+          "advX": 0.6187,
+          "gap": 0.1237,
+          "xRatio": 0.7318,
+          "stemW": 0.1951,
+          "contrast": 1.1116,
+          "serif": 0.3109,
+          "densTall": 0.552,
+          "densX": 0.6262,
+          "weight": 0.552
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "wordmark",
+      "kind": "text",
+      "note": "TABLETOP SUPPLY heavy condensed wordmark in deep teal",
+      "grid": null,
+      "box": {
+        "x": 0.0234,
+        "y": 0.0391,
+        "w": 0.2552,
+        "h": 0.0469
+      },
+      "px": {
+        "x": 36,
+        "y": 40,
+        "w": 392,
+        "h": 48
+      },
+      "aspect": 8.1667,
+      "palette": [
+        {
+          "hex": "#cdc6bc",
+          "coverage": 0.5269
+        },
+        {
+          "hex": "#082c3c",
+          "coverage": 0.2117
+        },
+        {
+          "hex": "#093232",
+          "coverage": 0.1848
+        },
+        {
+          "hex": "#708180",
+          "coverage": 0.0698
+        },
+        {
+          "hex": "#3d5761",
+          "coverage": 0.0067
+        }
+      ],
+      "detail": {
+        "energy": 63.0261
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 14,
+          "capHeightPx": 34.1,
+          "inkIsDark": true,
+          "allCaps": true,
+          "advance": 0.7627,
+          "advTall": 0.7627,
+          "advX": null,
+          "gap": 0.088,
+          "xRatio": null,
+          "stemW": 0.2827,
+          "contrast": 1.1906,
+          "serif": 0.7288,
+          "densTall": 0.727,
+          "densX": null,
+          "weight": 0.727
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "nav-catalog",
+      "kind": "control",
+      "note": "Catalog link with chevron",
+      "grid": null,
+      "box": {
+        "x": 0.3086,
+        "y": 0.0488,
+        "w": 0.0586,
+        "h": 0.0273
+      },
+      "px": {
+        "x": 474,
+        "y": 50,
+        "w": 90,
+        "h": 28
+      },
+      "aspect": 3.2143,
+      "palette": [
+        {
+          "hex": "#cbc5b9",
+          "coverage": 0.8154
+        },
+        {
+          "hex": "#355256",
+          "coverage": 0.0638
+        },
+        {
+          "hex": "#092431",
+          "coverage": 0.0604
+        },
+        {
+          "hex": "#677c7e",
+          "coverage": 0.0503
+        },
+        {
+          "hex": "#080d13",
+          "coverage": 0.0101
+        }
+      ],
+      "detail": {
+        "energy": 22.9673
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "search",
+      "kind": "control",
+      "note": "rounded search field on board",
+      "grid": null,
+      "box": {
+        "x": 0.3971,
+        "y": 0.042,
+        "w": 0.3626,
+        "h": 0.04
+      },
+      "px": {
+        "x": 610,
+        "y": 43,
+        "w": 557,
+        "h": 41
+      },
+      "aspect": 13.5854,
+      "palette": [
+        {
+          "hex": "#c5bbb2",
+          "coverage": 0.8818
+        },
+        {
+          "hex": "#576363",
+          "coverage": 0.0919
+        },
+        {
+          "hex": "#8c8d8a",
+          "coverage": 0.0221
+        },
+        {
+          "hex": "#0d2d3d",
+          "coverage": 0.0023
+        },
+        {
+          "hex": "#1b4242",
+          "coverage": 0.0019
+        }
+      ],
+      "detail": {
+        "energy": 24.0865
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "signin",
+      "kind": "control",
+      "note": "person icon and Sign in",
+      "grid": null,
+      "box": {
+        "x": 0.819,
+        "y": 0.0488,
+        "w": 0.0586,
+        "h": 0.0273
+      },
+      "px": {
+        "x": 1258,
+        "y": 50,
+        "w": 90,
+        "h": 28
+      },
+      "aspect": 3.2143,
+      "palette": [
+        {
+          "hex": "#c6bbb0",
+          "coverage": 0.7692
+        },
+        {
+          "hex": "#0e2e3e",
+          "coverage": 0.097
+        },
+        {
+          "hex": "#0e3535",
+          "coverage": 0.0535
+        },
+        {
+          "hex": "#8d9893",
+          "coverage": 0.0435
+        },
+        {
+          "hex": "#4b6565",
+          "coverage": 0.0368
+        }
+      ],
+      "detail": {
+        "energy": 20.5152
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "cart",
+      "kind": "control",
+      "note": "cart icon, Cart label and count badge",
+      "grid": null,
+      "box": {
+        "x": 0.9036,
+        "y": 0.0459,
+        "w": 0.0742,
+        "h": 0.0332
+      },
+      "px": {
+        "x": 1388,
+        "y": 47,
+        "w": 114,
+        "h": 34
+      },
+      "aspect": 3.3529,
+      "palette": [
+        {
+          "hex": "#c6baaf",
+          "coverage": 0.7025
+        },
+        {
+          "hex": "#0a2b3b",
+          "coverage": 0.123
+        },
+        {
+          "hex": "#093737",
+          "coverage": 0.1074
+        },
+        {
+          "hex": "#71807e",
+          "coverage": 0.0425
+        },
+        {
+          "hex": "#3f5f5f",
+          "coverage": 0.0246
+        }
+      ],
+      "detail": {
+        "energy": 22.2429
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "headline-1",
+      "kind": "text",
+      "note": "Pop out — heavy grotesk, deep teal",
+      "grid": null,
+      "box": {
+        "x": 0.0247,
+        "y": 0.1367,
+        "w": 0.2767,
+        "h": 0.1074
+      },
+      "px": {
+        "x": 38,
+        "y": 140,
+        "w": 425,
+        "h": 110
+      },
+      "aspect": 3.8636,
+      "palette": [
+        {
+          "hex": "#c4baaf",
+          "coverage": 0.4556
+        },
+        {
+          "hex": "#083838",
+          "coverage": 0.4455
+        },
+        {
+          "hex": "#092b3b",
+          "coverage": 0.0689
+        },
+        {
+          "hex": "#818c8a",
+          "coverage": 0.0216
+        },
+        {
+          "hex": "#4b6364",
+          "coverage": 0.0084
+        }
+      ],
+      "detail": {
+        "energy": 29.2648
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 4,
+          "capHeightPx": 28.4,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": null,
+          "advTall": null,
+          "advX": null,
+          "gap": 0,
+          "xRatio": null,
+          "stemW": 0.1944,
+          "contrast": 2.1266,
+          "serif": null,
+          "densTall": null,
+          "densX": null,
+          "weight": null
+        },
+        "widthClass": "normal",
+        "weightClass": "medium",
+        "chosen": {
+          "family": "Doto",
+          "weight": 400,
+          "fontSizePx": 41,
+          "source": "catalog",
+          "estimatedSize": true,
+          "stamp": "9b668098a3aa"
+        }
+      }
+    },
+    {
+      "id": "headline-2",
+      "kind": "text",
+      "note": "game night. — heavy grotesk, tomato",
+      "grid": null,
+      "box": {
+        "x": 0.0247,
+        "y": 0.2441,
+        "w": 0.3203,
+        "h": 0.0977
+      },
+      "px": {
+        "x": 38,
+        "y": 250,
+        "w": 492,
+        "h": 100
+      },
+      "aspect": 4.92,
+      "palette": [
+        {
+          "hex": "#c6bab0",
+          "coverage": 0.5079
+        },
+        {
+          "hex": "#963717",
+          "coverage": 0.4361
+        },
+        {
+          "hex": "#bc9d8a",
+          "coverage": 0.0255
+        },
+        {
+          "hex": "#a66d53",
+          "coverage": 0.0233
+        },
+        {
+          "hex": "#08383c",
+          "coverage": 0.0072
+        }
+      ],
+      "detail": {
+        "energy": 32.1865
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 9,
+          "capHeightPx": 77.8,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6296,
+          "advTall": 0.5268,
+          "advX": 0.6296,
+          "gap": 0.0385,
+          "xRatio": 0.7366,
+          "stemW": 0.2542,
+          "contrast": 1.2555,
+          "serif": 0.9829,
+          "densTall": 0.7289,
+          "densX": 0.7861,
+          "weight": 0.7289
+        },
+        "widthClass": "normal",
+        "weightClass": "black",
+        "chosen": {
+          "family": "Atma",
+          "weight": 700,
+          "fontSizePx": 111,
+          "source": "catalog",
+          "estimatedSize": true,
+          "stamp": "820a2b286bf9"
+        }
+      }
+    },
+    {
+      "id": "tagline",
+      "kind": "text",
+      "note": "two-line tracked caps line in teal under the headline",
+      "grid": null,
+      "box": {
+        "x": 0.0273,
+        "y": 0.3535,
+        "w": 0.2096,
+        "h": 0.0508
+      },
+      "px": {
+        "x": 42,
+        "y": 362,
+        "w": 322,
+        "h": 52
+      },
+      "aspect": 6.1923,
+      "palette": [
+        {
+          "hex": "#bdb6aa",
+          "coverage": 0.6782
+        },
+        {
+          "hex": "#092a3a",
+          "coverage": 0.1433
+        },
+        {
+          "hex": "#0d3434",
+          "coverage": 0.0879
+        },
+        {
+          "hex": "#7e8b88",
+          "coverage": 0.0538
+        },
+        {
+          "hex": "#485f61",
+          "coverage": 0.0367
+        }
+      ],
+      "detail": {
+        "energy": 72.1437
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 32,
+          "capHeightPx": 18.7,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.7479,
+          "advTall": 0.7479,
+          "advX": null,
+          "gap": 0.2407,
+          "xRatio": 0.808,
+          "stemW": 0.228,
+          "contrast": 1.1781,
+          "serif": 0.3793,
+          "densTall": 0.6043,
+          "densX": null,
+          "weight": 0.6043
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "board",
+      "kind": "texture",
+      "note": "clean grey chipboard ground sample",
+      "grid": null,
+      "box": {
+        "x": 0.026,
+        "y": 0.4199,
+        "w": 0.0977,
+        "h": 0.043
+      },
+      "px": {
+        "x": 40,
+        "y": 430,
+        "w": 150,
+        "h": 44
+      },
+      "aspect": 3.4091,
+      "palette": [
+        {
+          "hex": "#c0b6aa",
+          "coverage": 1
+        }
+      ],
+      "detail": {
+        "energy": 7.6999
+      },
+      "medium": "raster",
+      "plate": "assets/plates/board.png",
+      "text": null
+    },
+    {
+      "id": "hero-tab",
+      "kind": "chrome",
+      "note": "mustard die-cut header tab of the featured piece",
+      "grid": null,
+      "box": {
+        "x": 0.3359,
+        "y": 0.1055,
+        "w": 0.4206,
+        "h": 0.0957
+      },
+      "px": {
+        "x": 516,
+        "y": 108,
+        "w": 646,
+        "h": 98
+      },
+      "aspect": 6.5918,
+      "palette": [
+        {
+          "hex": "#d7a534",
+          "coverage": 0.6726
+        },
+        {
+          "hex": "#857563",
+          "coverage": 0.1132
+        },
+        {
+          "hex": "#083639",
+          "coverage": 0.1122
+        },
+        {
+          "hex": "#6c5a39",
+          "coverage": 0.0661
+        },
+        {
+          "hex": "#111a1d",
+          "coverage": 0.036
+        }
+      ],
+      "detail": {
+        "energy": 37.535
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": true
+      }
+    },
+    {
+      "id": "hero-name",
+      "kind": "text",
+      "note": "Aether Dice Set",
+      "grid": null,
+      "box": {
+        "x": 0.3516,
+        "y": 0.1191,
+        "w": 0.1042,
+        "h": 0.0273
+      },
+      "px": {
+        "x": 540,
+        "y": 122,
+        "w": 160,
+        "h": 28
+      },
+      "aspect": 5.7143,
+      "palette": [
+        {
+          "hex": "#daa937",
+          "coverage": 0.696
+        },
+        {
+          "hex": "#0b1c23",
+          "coverage": 0.1893
+        },
+        {
+          "hex": "#6b6032",
+          "coverage": 0.044
+        },
+        {
+          "hex": "#263425",
+          "coverage": 0.0382
+        },
+        {
+          "hex": "#8b7636",
+          "coverage": 0.0325
+        }
+      ],
+      "detail": {
+        "energy": 37.8432
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 12,
+          "capHeightPx": 17,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6489,
+          "advTall": 0.6489,
+          "advX": 0.6489,
+          "gap": 0.0885,
+          "xRatio": 0.7474,
+          "stemW": 0.2403,
+          "contrast": 1.2142,
+          "serif": null,
+          "densTall": 0.604,
+          "densX": 0.6899,
+          "weight": 0.604
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "hero-desc",
+      "kind": "text",
+      "note": "two-line product description",
+      "grid": null,
+      "box": {
+        "x": 0.3516,
+        "y": 0.1445,
+        "w": 0.1335,
+        "h": 0.0313
+      },
+      "px": {
+        "x": 540,
+        "y": 148,
+        "w": 205,
+        "h": 32
+      },
+      "aspect": 6.4063,
+      "palette": [
+        {
+          "hex": "#d9a838",
+          "coverage": 0.7436
+        },
+        {
+          "hex": "#60542c",
+          "coverage": 0.0877
+        },
+        {
+          "hex": "#9a7e35",
+          "coverage": 0.085
+        },
+        {
+          "hex": "#27311f",
+          "coverage": 0.0432
+        },
+        {
+          "hex": "#1c1f1e",
+          "coverage": 0.0405
+        }
+      ],
+      "detail": {
+        "energy": 46.4371
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 45,
+          "capHeightPx": 11.1,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6017,
+          "advTall": 0.2116,
+          "advX": 0.6318,
+          "gap": 0.1203,
+          "xRatio": 0.7381,
+          "stemW": 0.1787,
+          "contrast": 1.1623,
+          "serif": 0.3948,
+          "densTall": 0.6834,
+          "densX": 0.5872,
+          "weight": 0.6834
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "hero-price",
+      "kind": "text",
+      "note": "€24.00 large printed text on the board tab",
+      "grid": null,
+      "box": {
+        "x": 0.5794,
+        "y": 0.1309,
+        "w": 0.0638,
+        "h": 0.0332
+      },
+      "px": {
+        "x": 890,
+        "y": 134,
+        "w": 98,
+        "h": 34
+      },
+      "aspect": 2.8824,
+      "palette": [
+        {
+          "hex": "#d6a333",
+          "coverage": 0.6574
+        },
+        {
+          "hex": "#0a1c22",
+          "coverage": 0.236
+        },
+        {
+          "hex": "#59512c",
+          "coverage": 0.0406
+        },
+        {
+          "hex": "#27311f",
+          "coverage": 0.033
+        },
+        {
+          "hex": "#9a7f37",
+          "coverage": 0.033
+        }
+      ],
+      "detail": {
+        "energy": 22.5403
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 5,
+          "capHeightPx": 23.2,
+          "inkIsDark": true,
+          "allCaps": true,
+          "advance": 0.6669,
+          "advTall": 0.6669,
+          "advX": null,
+          "gap": 0.0861,
+          "xRatio": null,
+          "stemW": 0.2258,
+          "contrast": 1.176,
+          "serif": 1.2793,
+          "densTall": 0.5984,
+          "densX": null,
+          "weight": 0.5984
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "hero-add",
+      "kind": "control",
+      "note": "deep teal Add to cart button",
+      "grid": null,
+      "box": {
+        "x": 0.6497,
+        "y": 0.123,
+        "w": 0.0924,
+        "h": 0.0469
+      },
+      "px": {
+        "x": 998,
+        "y": 126,
+        "w": 142,
+        "h": 48
+      },
+      "aspect": 2.9583,
+      "palette": [
+        {
+          "hex": "#09373b",
+          "coverage": 0.893
+        },
+        {
+          "hex": "#d39d35",
+          "coverage": 0.0441
+        },
+        {
+          "hex": "#e0d9d4",
+          "coverage": 0.0294
+        },
+        {
+          "hex": "#84928f",
+          "coverage": 0.0201
+        },
+        {
+          "hex": "#425e63",
+          "coverage": 0.0134
+        }
+      ],
+      "detail": {
+        "energy": 15.2876
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "hero-well",
+      "kind": "plate",
+      "note": "ivory dice with gold numerals sitting in a recessed die-cut chipboard well with nubs",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0.3568,
+        "y": 0.1875,
+        "w": 0.3854,
+        "h": 0.2754
+      },
+      "px": {
+        "x": 548,
+        "y": 192,
+        "w": 592,
+        "h": 282
+      },
+      "aspect": 2.0993,
+      "palette": [
+        {
+          "hex": "#978672",
+          "coverage": 0.5078
+        },
+        {
+          "hex": "#d0bda4",
+          "coverage": 0.2368
+        },
+        {
+          "hex": "#2b2013",
+          "coverage": 0.099
+        },
+        {
+          "hex": "#584835",
+          "coverage": 0.0919
+        },
+        {
+          "hex": "#806648",
+          "coverage": 0.0646
+        }
+      ],
+      "detail": {
+        "energy": 42.7123
+      },
+      "medium": "raster",
+      "plate": "assets/plates/hero-well.png",
+      "text": null
+    },
+    {
+      "id": "kit-panel",
+      "kind": "chrome",
+      "note": "Contents panel die-cut on the board",
+      "grid": null,
+      "container": true,
+      "box": {
+        "x": 0.7695,
+        "y": 0.1074,
+        "w": 0.2201,
+        "h": 0.3945
+      },
+      "px": {
+        "x": 1182,
+        "y": 110,
+        "w": 338,
+        "h": 404
+      },
+      "aspect": 0.8366,
+      "palette": [
+        {
+          "hex": "#c4baaf",
+          "coverage": 0.8093
+        },
+        {
+          "hex": "#d5a12b",
+          "coverage": 0.0862
+        },
+        {
+          "hex": "#0c2831",
+          "coverage": 0.0528
+        },
+        {
+          "hex": "#8e8d86",
+          "coverage": 0.0319
+        },
+        {
+          "hex": "#2e4448",
+          "coverage": 0.0199
+        }
+      ],
+      "detail": {
+        "energy": 31.6252
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "kit-title",
+      "kind": "text",
+      "note": "Contents printed text on the board tab",
+      "grid": null,
+      "parentId": "kit-panel",
+      "box": {
+        "x": 0.7839,
+        "y": 0.125,
+        "w": 0.1055,
+        "h": 0.0391
+      },
+      "px": {
+        "x": 1204,
+        "y": 128,
+        "w": 162,
+        "h": 40
+      },
+      "aspect": 4.05,
+      "palette": [
+        {
+          "hex": "#c7beb5",
+          "coverage": 0.5981
+        },
+        {
+          "hex": "#092a31",
+          "coverage": 0.3316
+        },
+        {
+          "hex": "#748181",
+          "coverage": 0.0345
+        },
+        {
+          "hex": "#345658",
+          "coverage": 0.0279
+        },
+        {
+          "hex": "#a3b3a5",
+          "coverage": 0.008
+        }
+      ],
+      "detail": {
+        "energy": 34.3252
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 8,
+          "capHeightPx": 27.9,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6821,
+          "advTall": 0.5026,
+          "advX": 0.6821,
+          "gap": 0.0718,
+          "xRatio": 0.8025,
+          "stemW": 0.2623,
+          "contrast": 1.2662,
+          "serif": 0.7855,
+          "densTall": 0.6417,
+          "densX": 0.7074,
+          "weight": 0.6417
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "kit-subtitle",
+      "kind": "text",
+      "note": "Game Night Kit",
+      "grid": null,
+      "parentId": "kit-panel",
+      "box": {
+        "x": 0.7852,
+        "y": 0.1738,
+        "w": 0.1055,
+        "h": 0.0273
+      },
+      "px": {
+        "x": 1206,
+        "y": 178,
+        "w": 162,
+        "h": 28
+      },
+      "aspect": 5.7857,
+      "palette": [
+        {
+          "hex": "#c9c0b7",
+          "coverage": 0.6241
+        },
+        {
+          "hex": "#082a34",
+          "coverage": 0.237
+        },
+        {
+          "hex": "#8c9392",
+          "coverage": 0.0648
+        },
+        {
+          "hex": "#27494c",
+          "coverage": 0.0389
+        },
+        {
+          "hex": "#556b6c",
+          "coverage": 0.0352
+        }
+      ],
+      "detail": {
+        "energy": 44.9616
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 12,
+          "capHeightPx": 18.3,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6293,
+          "advTall": 0.5472,
+          "advX": 0.6293,
+          "gap": 0.0821,
+          "xRatio": 0.726,
+          "stemW": 0.2403,
+          "contrast": 1.2644,
+          "serif": 0.1676,
+          "densTall": 0.6684,
+          "densX": 0.7206,
+          "weight": 0.6684
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "kit-img-1",
+      "kind": "plate",
+      "note": "small ivory dice pile",
+      "grid": null,
+      "parentId": "kit-panel",
+      "box": {
+        "x": 0.7878,
+        "y": 0.2148,
+        "w": 0.0599,
+        "h": 0.0547
+      },
+      "px": {
+        "x": 1210,
+        "y": 220,
+        "w": 92,
+        "h": 56
+      },
+      "aspect": 1.6429,
+      "palette": [
+        {
+          "hex": "#bbb2a5",
+          "coverage": 0.4398
+        },
+        {
+          "hex": "#c4a67f",
+          "coverage": 0.1969
+        },
+        {
+          "hex": "#e2d0b5",
+          "coverage": 0.1778
+        },
+        {
+          "hex": "#96734b",
+          "coverage": 0.1205
+        },
+        {
+          "hex": "#877b6a",
+          "coverage": 0.065
+        }
+      ],
+      "detail": {
+        "energy": 15.2211
+      },
+      "medium": "raster",
+      "plate": "assets/plates/kit-img-1.png",
+      "text": null
+    },
+    {
+      "id": "kit-row-1",
+      "kind": "text",
+      "note": "1 × Aether Dice Set + material line",
+      "grid": null,
+      "parentId": "kit-panel",
+      "box": {
+        "x": 0.8542,
+        "y": 0.2168,
+        "w": 0.1055,
+        "h": 0.043
+      },
+      "px": {
+        "x": 1312,
+        "y": 222,
+        "w": 162,
+        "h": 44
+      },
+      "aspect": 3.6818,
+      "palette": [
+        {
+          "hex": "#c5bbb0",
+          "coverage": 0.7624
+        },
+        {
+          "hex": "#7d8281",
+          "coverage": 0.0916
+        },
+        {
+          "hex": "#102838",
+          "coverage": 0.0545
+        },
+        {
+          "hex": "#132b2b",
+          "coverage": 0.0458
+        },
+        {
+          "hex": "#415254",
+          "coverage": 0.0458
+        }
+      ],
+      "detail": {
+        "energy": 40.0699
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 35,
+          "capHeightPx": 11.5,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5923,
+          "advTall": 0.4916,
+          "advX": 0.5923,
+          "gap": 0.0987,
+          "xRatio": 0.7291,
+          "stemW": 0.1798,
+          "contrast": 1.0686,
+          "serif": 0.7189,
+          "densTall": 0.6288,
+          "densX": 0.5368,
+          "weight": 0.6288
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "kit-img-2",
+      "kind": "plate",
+      "note": "small walnut tray",
+      "grid": null,
+      "parentId": "kit-panel",
+      "box": {
+        "x": 0.7852,
+        "y": 0.2832,
+        "w": 0.0625,
+        "h": 0.0547
+      },
+      "px": {
+        "x": 1206,
+        "y": 290,
+        "w": 96,
+        "h": 56
+      },
+      "aspect": 1.7143,
+      "palette": [
+        {
+          "hex": "#b9b0a3",
+          "coverage": 0.3523
+        },
+        {
+          "hex": "#5f4130",
+          "coverage": 0.2477
+        },
+        {
+          "hex": "#3a2213",
+          "coverage": 0.2294
+        },
+        {
+          "hex": "#887b6f",
+          "coverage": 0.0936
+        },
+        {
+          "hex": "#170b09",
+          "coverage": 0.0771
+        }
+      ],
+      "detail": {
+        "energy": 14.2929
+      },
+      "medium": "raster",
+      "plate": "assets/plates/kit-img-2.png",
+      "text": null
+    },
+    {
+      "id": "kit-row-2",
+      "kind": "text",
+      "note": "1 × Walnut Dice Tray + material line",
+      "grid": null,
+      "parentId": "kit-panel",
+      "box": {
+        "x": 0.8568,
+        "y": 0.2891,
+        "w": 0.1055,
+        "h": 0.043
+      },
+      "px": {
+        "x": 1316,
+        "y": 296,
+        "w": 162,
+        "h": 44
+      },
+      "aspect": 3.6818,
+      "palette": [
+        {
+          "hex": "#c3b9ae",
+          "coverage": 0.7575
+        },
+        {
+          "hex": "#102835",
+          "coverage": 0.0908
+        },
+        {
+          "hex": "#7b8280",
+          "coverage": 0.0858
+        },
+        {
+          "hex": "#2b4546",
+          "coverage": 0.0547
+        },
+        {
+          "hex": "#535661",
+          "coverage": 0.0112
+        }
+      ],
+      "detail": {
+        "energy": 40.0821
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 38,
+          "capHeightPx": 11.5,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5764,
+          "advTall": 0.3843,
+          "advX": 0.6084,
+          "gap": 0.0961,
+          "xRatio": 0.7314,
+          "stemW": 0.1848,
+          "contrast": 1.1466,
+          "serif": 0.8599,
+          "densTall": 0.6676,
+          "densX": 0.5484,
+          "weight": 0.6676
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "kit-img-3",
+      "kind": "plate",
+      "note": "rolled lunar playmat",
+      "grid": null,
+      "parentId": "kit-panel",
+      "box": {
+        "x": 0.7839,
+        "y": 0.3535,
+        "w": 0.0651,
+        "h": 0.0605
+      },
+      "px": {
+        "x": 1204,
+        "y": 362,
+        "w": 100,
+        "h": 62
+      },
+      "aspect": 1.6129,
+      "palette": [
+        {
+          "hex": "#c4bcb1",
+          "coverage": 0.4803
+        },
+        {
+          "hex": "#0d151c",
+          "coverage": 0.203
+        },
+        {
+          "hex": "#273b4b",
+          "coverage": 0.1955
+        },
+        {
+          "hex": "#938c7f",
+          "coverage": 0.0773
+        },
+        {
+          "hex": "#4c5551",
+          "coverage": 0.0439
+        }
+      ],
+      "detail": {
+        "energy": 14.6362
+      },
+      "medium": "raster",
+      "plate": "assets/plates/kit-img-3.png",
+      "text": null
+    },
+    {
+      "id": "kit-row-3",
+      "kind": "text",
+      "note": "1 × Lunar Playmat + size line",
+      "grid": null,
+      "parentId": "kit-panel",
+      "box": {
+        "x": 0.8568,
+        "y": 0.3613,
+        "w": 0.112,
+        "h": 0.043
+      },
+      "px": {
+        "x": 1316,
+        "y": 370,
+        "w": 172,
+        "h": 44
+      },
+      "aspect": 3.9091,
+      "palette": [
+        {
+          "hex": "#c5bab0",
+          "coverage": 0.8231
+        },
+        {
+          "hex": "#0a202d",
+          "coverage": 0.0543
+        },
+        {
+          "hex": "#273d42",
+          "coverage": 0.0462
+        },
+        {
+          "hex": "#566566",
+          "coverage": 0.0393
+        },
+        {
+          "hex": "#878b8a",
+          "coverage": 0.037
+        }
+      ],
+      "detail": {
+        "energy": 39.0048
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 34,
+          "capHeightPx": 11.5,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6102,
+          "advTall": 0.5973,
+          "advX": 0.6109,
+          "gap": 0.0963,
+          "xRatio": 0.7318,
+          "stemW": 0.186,
+          "contrast": 1.1807,
+          "serif": 0.915,
+          "densTall": 0.5009,
+          "densX": 0.6131,
+          "weight": 0.5009
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "kit-cta",
+      "kind": "control",
+      "note": "mustard Build the kit button with arrow",
+      "grid": null,
+      "parentId": "kit-panel",
+      "box": {
+        "x": 0.7852,
+        "y": 0.4297,
+        "w": 0.1888,
+        "h": 0.043
+      },
+      "px": {
+        "x": 1206,
+        "y": 440,
+        "w": 290,
+        "h": 44
+      },
+      "aspect": 6.5909,
+      "palette": [
+        {
+          "hex": "#d5a12b",
+          "coverage": 0.8704
+        },
+        {
+          "hex": "#c8b895",
+          "coverage": 0.0742
+        },
+        {
+          "hex": "#081a2b",
+          "coverage": 0.0216
+        },
+        {
+          "hex": "#c3a13f",
+          "coverage": 0.0173
+        },
+        {
+          "hex": "#102222",
+          "coverage": 0.0166
+        }
+      ],
+      "detail": {
+        "energy": 19.4159
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "kit-save",
+      "kind": "text",
+      "note": "invented discount line; replaced by the real kit total",
+      "grid": null,
+      "parentId": "kit-panel",
+      "box": {
+        "x": 0.8073,
+        "y": 0.4785,
+        "w": 0.1445,
+        "h": 0.0234
+      },
+      "px": {
+        "x": 1240,
+        "y": 490,
+        "w": 222,
+        "h": 24
+      },
+      "aspect": 9.25,
+      "palette": [
+        {
+          "hex": "#c5bbb1",
+          "coverage": 0.7577
+        },
+        {
+          "hex": "#0d2a33",
+          "coverage": 0.099
+        },
+        {
+          "hex": "#505b5c",
+          "coverage": 0.0887
+        },
+        {
+          "hex": "#8f928e",
+          "coverage": 0.0478
+        },
+        {
+          "hex": "#304c5c",
+          "coverage": 0.0068
+        }
+      ],
+      "detail": {
+        "energy": 48.9844
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 13,
+          "capHeightPx": 12.6,
+          "inkIsDark": true,
+          "allCaps": true,
+          "advance": 0.6945,
+          "advTall": 0.754,
+          "advX": null,
+          "gap": 0.0794,
+          "xRatio": null,
+          "stemW": 0.215,
+          "contrast": 1.2801,
+          "serif": null,
+          "densTall": 0.588,
+          "densX": null,
+          "weight": 0.588
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "lunar-tab",
+      "kind": "chrome",
+      "note": "mustard tab of Lunar Playmat piece",
+      "grid": null,
+      "box": {
+        "x": 0.0143,
+        "y": 0.4766,
+        "w": 0.319,
+        "h": 0.0898
+      },
+      "px": {
+        "x": 22,
+        "y": 488,
+        "w": 490,
+        "h": 92
+      },
+      "aspect": 5.3261,
+      "palette": [
+        {
+          "hex": "#d7a431",
+          "coverage": 0.802
+        },
+        {
+          "hex": "#09363b",
+          "coverage": 0.0904
+        },
+        {
+          "hex": "#15140f",
+          "coverage": 0.0487
+        },
+        {
+          "hex": "#383d28",
+          "coverage": 0.0311
+        },
+        {
+          "hex": "#091d2d",
+          "coverage": 0.0277
+        }
+      ],
+      "detail": {
+        "energy": 34.6571
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "lunar-name",
+      "kind": "text",
+      "note": "Lunar Playmat",
+      "grid": null,
+      "box": {
+        "x": 0.0286,
+        "y": 0.4883,
+        "w": 0.1042,
+        "h": 0.0273
+      },
+      "px": {
+        "x": 44,
+        "y": 500,
+        "w": 160,
+        "h": 28
+      },
+      "aspect": 5.7143,
+      "palette": [
+        {
+          "hex": "#d7a435",
+          "coverage": 0.655
+        },
+        {
+          "hex": "#0a1f29",
+          "coverage": 0.2112
+        },
+        {
+          "hex": "#42442c",
+          "coverage": 0.0484
+        },
+        {
+          "hex": "#635f32",
+          "coverage": 0.0426
+        },
+        {
+          "hex": "#8e7937",
+          "coverage": 0.0426
+        }
+      ],
+      "detail": {
+        "energy": 37.0052
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 12,
+          "capHeightPx": 18,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6685,
+          "advTall": 0.5432,
+          "advX": 0.6685,
+          "gap": 0.0836,
+          "xRatio": 0.7638,
+          "stemW": 0.2452,
+          "contrast": 1.276,
+          "serif": 0.204,
+          "densTall": 0.6186,
+          "densX": 0.7096,
+          "weight": 0.6186
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "lunar-desc",
+      "kind": "text",
+      "note": "size and description",
+      "grid": null,
+      "box": {
+        "x": 0.0286,
+        "y": 0.5176,
+        "w": 0.1237,
+        "h": 0.0293
+      },
+      "px": {
+        "x": 44,
+        "y": 530,
+        "w": 190,
+        "h": 30
+      },
+      "aspect": 6.3333,
+      "palette": [
+        {
+          "hex": "#d9a633",
+          "coverage": 0.7325
+        },
+        {
+          "hex": "#1e251f",
+          "coverage": 0.075
+        },
+        {
+          "hex": "#46442b",
+          "coverage": 0.0734
+        },
+        {
+          "hex": "#b5933e",
+          "coverage": 0.0669
+        },
+        {
+          "hex": "#836f33",
+          "coverage": 0.0522
+        }
+      ],
+      "detail": {
+        "energy": 48.3528
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 39,
+          "capHeightPx": 10.9,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6406,
+          "advTall": 0.6415,
+          "advX": 0.6406,
+          "gap": 0.1168,
+          "xRatio": 0.7362,
+          "stemW": 0.1762,
+          "contrast": 1.1606,
+          "serif": 1.1708,
+          "densTall": 0.4993,
+          "densX": 0.5774,
+          "weight": 0.4993
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "lunar-price",
+      "kind": "text",
+      "note": "€32.00 printed text on the board tab",
+      "grid": null,
+      "box": {
+        "x": 0.2669,
+        "y": 0.4883,
+        "w": 0.0521,
+        "h": 0.0293
+      },
+      "px": {
+        "x": 410,
+        "y": 500,
+        "w": 80,
+        "h": 30
+      },
+      "aspect": 2.6667,
+      "palette": [
+        {
+          "hex": "#d7a230",
+          "coverage": 0.6642
+        },
+        {
+          "hex": "#0a1c24",
+          "coverage": 0.2151
+        },
+        {
+          "hex": "#826e34",
+          "coverage": 0.0491
+        },
+        {
+          "hex": "#4f4c2b",
+          "coverage": 0.0415
+        },
+        {
+          "hex": "#ae903e",
+          "coverage": 0.0302
+        }
+      ],
+      "detail": {
+        "energy": 20.5153
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 5,
+          "capHeightPx": 18.3,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6568,
+          "advTall": 0.6568,
+          "advX": null,
+          "gap": 0.1095,
+          "xRatio": 0.8099,
+          "stemW": 0.2318,
+          "contrast": 1.1449,
+          "serif": null,
+          "densTall": 0.6005,
+          "densX": null,
+          "weight": 0.6005
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "lunar-add",
+      "kind": "control",
+      "note": "Add to cart",
+      "grid": null,
+      "box": {
+        "x": 0.2461,
+        "y": 0.5215,
+        "w": 0.0755,
+        "h": 0.0391
+      },
+      "px": {
+        "x": 378,
+        "y": 534,
+        "w": 116,
+        "h": 40
+      },
+      "aspect": 2.9,
+      "palette": [
+        {
+          "hex": "#08353c",
+          "coverage": 0.8346
+        },
+        {
+          "hex": "#c89c43",
+          "coverage": 0.0603
+        },
+        {
+          "hex": "#d8a432",
+          "coverage": 0.0525
+        },
+        {
+          "hex": "#5d7676",
+          "coverage": 0.0331
+        },
+        {
+          "hex": "#b8bdbb",
+          "coverage": 0.0195
+        }
+      ],
+      "detail": {
+        "energy": 17.8281
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "lunar-well",
+      "kind": "plate",
+      "note": "rolled night-sky playmat in a die-cut well",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0.0195,
+        "y": 0.5684,
+        "w": 0.3138,
+        "h": 0.2207
+      },
+      "px": {
+        "x": 30,
+        "y": 582,
+        "w": 482,
+        "h": 226
+      },
+      "aspect": 2.1327,
+      "palette": [
+        {
+          "hex": "#182739",
+          "coverage": 0.3469
+        },
+        {
+          "hex": "#0e1315",
+          "coverage": 0.3188
+        },
+        {
+          "hex": "#716554",
+          "coverage": 0.1196
+        },
+        {
+          "hex": "#b3a592",
+          "coverage": 0.1139
+        },
+        {
+          "hex": "#255066",
+          "coverage": 0.1008
+        }
+      ],
+      "detail": {
+        "energy": 31.7654
+      },
+      "medium": "raster",
+      "plate": "assets/plates/lunar-well.png",
+      "text": null
+    },
+    {
+      "id": "slate-tab",
+      "kind": "chrome",
+      "note": "mustard tab of Slate Deck Box",
+      "grid": null,
+      "box": {
+        "x": 0.3438,
+        "y": 0.4766,
+        "w": 0.1836,
+        "h": 0.084
+      },
+      "px": {
+        "x": 528,
+        "y": 488,
+        "w": 282,
+        "h": 86
+      },
+      "aspect": 3.2791,
+      "palette": [
+        {
+          "hex": "#d39f2e",
+          "coverage": 0.7242
+        },
+        {
+          "hex": "#082b3b",
+          "coverage": 0.0939
+        },
+        {
+          "hex": "#093534",
+          "coverage": 0.0645
+        },
+        {
+          "hex": "#a37d2d",
+          "coverage": 0.0602
+        },
+        {
+          "hex": "#63573d",
+          "coverage": 0.0572
+        }
+      ],
+      "detail": {
+        "energy": 45.0694
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "slate-name",
+      "kind": "text",
+      "note": "Slate Deck Box",
+      "grid": null,
+      "box": {
+        "x": 0.3555,
+        "y": 0.4902,
+        "w": 0.0846,
+        "h": 0.0234
+      },
+      "px": {
+        "x": 546,
+        "y": 502,
+        "w": 130,
+        "h": 24
+      },
+      "aspect": 5.4167,
+      "palette": [
+        {
+          "hex": "#d6a130",
+          "coverage": 0.6578
+        },
+        {
+          "hex": "#102623",
+          "coverage": 0.1239
+        },
+        {
+          "hex": "#081b2b",
+          "coverage": 0.1032
+        },
+        {
+          "hex": "#54532d",
+          "coverage": 0.0826
+        },
+        {
+          "hex": "#7f6f31",
+          "coverage": 0.0324
+        }
+      ],
+      "detail": {
+        "energy": 34.1916
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 12,
+          "capHeightPx": 15,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6315,
+          "advTall": 0.6315,
+          "advX": 0.6149,
+          "gap": 0.0665,
+          "xRatio": 0.7308,
+          "stemW": 0.2401,
+          "contrast": 1.2294,
+          "serif": 1.3092,
+          "densTall": 0.6704,
+          "densX": 0.6926,
+          "weight": 0.6704
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "slate-desc",
+      "kind": "text",
+      "note": "description printed text on the board tab",
+      "grid": null,
+      "box": {
+        "x": 0.3555,
+        "y": 0.5137,
+        "w": 0.0977,
+        "h": 0.0313
+      },
+      "px": {
+        "x": 546,
+        "y": 526,
+        "w": 150,
+        "h": 32
+      },
+      "aspect": 4.6875,
+      "palette": [
+        {
+          "hex": "#d7a230",
+          "coverage": 0.766
+        },
+        {
+          "hex": "#584d2a",
+          "coverage": 0.0754
+        },
+        {
+          "hex": "#7c662f",
+          "coverage": 0.0658
+        },
+        {
+          "hex": "#373523",
+          "coverage": 0.06
+        },
+        {
+          "hex": "#ac8732",
+          "coverage": 0.0329
+        }
+      ],
+      "detail": {
+        "energy": 39.3038
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 36,
+          "capHeightPx": 10.4,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6069,
+          "advTall": 0.6069,
+          "advX": 0.5909,
+          "gap": 0.0958,
+          "xRatio": 0.6998,
+          "stemW": 0.1823,
+          "contrast": 1.1183,
+          "serif": 0.4625,
+          "densTall": 0.5545,
+          "densX": 0.6248,
+          "weight": 0.5545
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "slate-price",
+      "kind": "text",
+      "note": "€18.00 printed text on the board tab",
+      "grid": null,
+      "box": {
+        "x": 0.4714,
+        "y": 0.4902,
+        "w": 0.0417,
+        "h": 0.0234
+      },
+      "px": {
+        "x": 724,
+        "y": 502,
+        "w": 64,
+        "h": 24
+      },
+      "aspect": 2.6667,
+      "palette": [
+        {
+          "hex": "#d7a230",
+          "coverage": 0.6012
+        },
+        {
+          "hex": "#0c1a1f",
+          "coverage": 0.2023
+        },
+        {
+          "hex": "#a38336",
+          "coverage": 0.1098
+        },
+        {
+          "hex": "#202b1b",
+          "coverage": 0.0578
+        },
+        {
+          "hex": "#424828",
+          "coverage": 0.0289
+        }
+      ],
+      "detail": {
+        "energy": 19.4192
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 5,
+          "capHeightPx": 15.9,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6286,
+          "advTall": 0.6286,
+          "advX": null,
+          "gap": 0.0786,
+          "xRatio": 0.8069,
+          "stemW": 0.224,
+          "contrast": 1.1312,
+          "serif": null,
+          "densTall": 0.6681,
+          "densX": null,
+          "weight": 0.6681
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "slate-add",
+      "kind": "control",
+      "note": "Add to cart",
+      "grid": null,
+      "box": {
+        "x": 0.457,
+        "y": 0.5215,
+        "w": 0.0599,
+        "h": 0.0313
+      },
+      "px": {
+        "x": 702,
+        "y": 534,
+        "w": 92,
+        "h": 32
+      },
+      "aspect": 2.875,
+      "palette": [
+        {
+          "hex": "#09353e",
+          "coverage": 0.7932
+        },
+        {
+          "hex": "#696533",
+          "coverage": 0.0741
+        },
+        {
+          "hex": "#ccd4ca",
+          "coverage": 0.071
+        },
+        {
+          "hex": "#819191",
+          "coverage": 0.034
+        },
+        {
+          "hex": "#d8a634",
+          "coverage": 0.0278
+        }
+      ],
+      "detail": {
+        "energy": 18.7539
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "slate-well",
+      "kind": "plate",
+      "note": "dark slate deck box in a die-cut well",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0.3568,
+        "y": 0.5625,
+        "w": 0.1628,
+        "h": 0.2266
+      },
+      "px": {
+        "x": 548,
+        "y": 576,
+        "w": 250,
+        "h": 232
+      },
+      "aspect": 1.0776,
+      "palette": [
+        {
+          "hex": "#2e3534",
+          "coverage": 0.4024
+        },
+        {
+          "hex": "#2e2e3e",
+          "coverage": 0.2316
+        },
+        {
+          "hex": "#151413",
+          "coverage": 0.182
+        },
+        {
+          "hex": "#857560",
+          "coverage": 0.1106
+        },
+        {
+          "hex": "#5e503e",
+          "coverage": 0.0735
+        }
+      ],
+      "detail": {
+        "energy": 18.0772
+      },
+      "medium": "raster",
+      "plate": "assets/plates/slate-well.png",
+      "text": null
+    },
+    {
+      "id": "ember-tab",
+      "kind": "chrome",
+      "note": "mustard tab of Ember Dice Set",
+      "grid": null,
+      "box": {
+        "x": 0.5339,
+        "y": 0.4766,
+        "w": 0.207,
+        "h": 0.084
+      },
+      "px": {
+        "x": 820,
+        "y": 488,
+        "w": 318,
+        "h": 86
+      },
+      "aspect": 3.6977,
+      "palette": [
+        {
+          "hex": "#d5a130",
+          "coverage": 0.7193
+        },
+        {
+          "hex": "#a7802c",
+          "coverage": 0.0813
+        },
+        {
+          "hex": "#083636",
+          "coverage": 0.0726
+        },
+        {
+          "hex": "#605333",
+          "coverage": 0.0708
+        },
+        {
+          "hex": "#082939",
+          "coverage": 0.056
+        }
+      ],
+      "detail": {
+        "energy": 40.1594
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "ember-name",
+      "kind": "text",
+      "note": "Ember Dice Set",
+      "grid": null,
+      "box": {
+        "x": 0.5456,
+        "y": 0.4902,
+        "w": 0.0977,
+        "h": 0.0234
+      },
+      "px": {
+        "x": 838,
+        "y": 502,
+        "w": 150,
+        "h": 24
+      },
+      "aspect": 6.25,
+      "palette": [
+        {
+          "hex": "#d8a430",
+          "coverage": 0.6569
+        },
+        {
+          "hex": "#142823",
+          "coverage": 0.117
+        },
+        {
+          "hex": "#091a2b",
+          "coverage": 0.0984
+        },
+        {
+          "hex": "#3a3d25",
+          "coverage": 0.0718
+        },
+        {
+          "hex": "#917a36",
+          "coverage": 0.0559
+        }
+      ],
+      "detail": {
+        "energy": 37.0284
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 9,
+          "capHeightPx": 15,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6654,
+          "advTall": 0.7652,
+          "advX": 0.6321,
+          "gap": 0.0998,
+          "xRatio": 0.7272,
+          "stemW": 0.2374,
+          "contrast": 1.1935,
+          "serif": 0.6128,
+          "densTall": 0.7056,
+          "densX": 0.6509,
+          "weight": 0.7056
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "ember-desc",
+      "kind": "text",
+      "note": "description printed text on the board tab",
+      "grid": null,
+      "box": {
+        "x": 0.5456,
+        "y": 0.5137,
+        "w": 0.1198,
+        "h": 0.0313
+      },
+      "px": {
+        "x": 838,
+        "y": 526,
+        "w": 184,
+        "h": 32
+      },
+      "aspect": 5.75,
+      "palette": [
+        {
+          "hex": "#d7a431",
+          "coverage": 0.7699
+        },
+        {
+          "hex": "#a58436",
+          "coverage": 0.0887
+        },
+        {
+          "hex": "#5f532a",
+          "coverage": 0.0707
+        },
+        {
+          "hex": "#363422",
+          "coverage": 0.0451
+        },
+        {
+          "hex": "#1e201f",
+          "coverage": 0.0256
+        }
+      ],
+      "detail": {
+        "energy": 39.4204
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 36,
+          "capHeightPx": 10.4,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.566,
+          "advTall": 0.5956,
+          "advX": 0.566,
+          "gap": 0.0666,
+          "xRatio": 0.726,
+          "stemW": 0.1775,
+          "contrast": 1.078,
+          "serif": 0.3471,
+          "densTall": 0.5284,
+          "densX": 0.5988,
+          "weight": 0.5284
+        },
+        "widthClass": "condensed",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "ember-price",
+      "kind": "text",
+      "note": "€28.00 printed text on the board tab",
+      "grid": null,
+      "box": {
+        "x": 0.681,
+        "y": 0.4902,
+        "w": 0.0469,
+        "h": 0.0234
+      },
+      "px": {
+        "x": 1046,
+        "y": 502,
+        "w": 72,
+        "h": 24
+      },
+      "aspect": 3,
+      "palette": [
+        {
+          "hex": "#d6a02f",
+          "coverage": 0.625
+        },
+        {
+          "hex": "#0b1c21",
+          "coverage": 0.212
+        },
+        {
+          "hex": "#514c26",
+          "coverage": 0.0707
+        },
+        {
+          "hex": "#283220",
+          "coverage": 0.0543
+        },
+        {
+          "hex": "#8a7a36",
+          "coverage": 0.038
+        }
+      ],
+      "detail": {
+        "energy": 22.0114
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 5,
+          "capHeightPx": 16.1,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6505,
+          "advTall": 0.6505,
+          "advX": null,
+          "gap": 0.062,
+          "xRatio": 0.8118,
+          "stemW": 0.2388,
+          "contrast": 1.1655,
+          "serif": null,
+          "densTall": 0.6503,
+          "densX": null,
+          "weight": 0.6503
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "ember-add",
+      "kind": "control",
+      "note": "Add to cart",
+      "grid": null,
+      "box": {
+        "x": 0.668,
+        "y": 0.5215,
+        "w": 0.0612,
+        "h": 0.0313
+      },
+      "px": {
+        "x": 1026,
+        "y": 534,
+        "w": 94,
+        "h": 32
+      },
+      "aspect": 2.9375,
+      "palette": [
+        {
+          "hex": "#083838",
+          "coverage": 0.5552
+        },
+        {
+          "hex": "#093040",
+          "coverage": 0.3343
+        },
+        {
+          "hex": "#8a9895",
+          "coverage": 0.0478
+        },
+        {
+          "hex": "#d3d4c8",
+          "coverage": 0.0358
+        },
+        {
+          "hex": "#daa12f",
+          "coverage": 0.0269
+        }
+      ],
+      "detail": {
+        "energy": 16.5915
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "ember-well",
+      "kind": "plate",
+      "note": "translucent red dice in a die-cut well",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0.5417,
+        "y": 0.5625,
+        "w": 0.1966,
+        "h": 0.2266
+      },
+      "px": {
+        "x": 832,
+        "y": 576,
+        "w": 302,
+        "h": 232
+      },
+      "aspect": 1.3017,
+      "palette": [
+        {
+          "hex": "#867564",
+          "coverage": 0.3607
+        },
+        {
+          "hex": "#490b09",
+          "coverage": 0.2185
+        },
+        {
+          "hex": "#1f0d09",
+          "coverage": 0.1904
+        },
+        {
+          "hex": "#4c3b2b",
+          "coverage": 0.1184
+        },
+        {
+          "hex": "#b5a796",
+          "coverage": 0.112
+        }
+      ],
+      "detail": {
+        "energy": 40.7346
+      },
+      "medium": "raster",
+      "plate": "assets/plates/ember-well.png",
+      "text": null
+    },
+    {
+      "id": "tray-tab",
+      "kind": "chrome",
+      "note": "grey sold-out tab of Walnut Dice Tray",
+      "grid": null,
+      "box": {
+        "x": 0.7539,
+        "y": 0.5234,
+        "w": 0.2357,
+        "h": 0.0703
+      },
+      "px": {
+        "x": 1158,
+        "y": 536,
+        "w": 362,
+        "h": 72
+      },
+      "aspect": 5.0278,
+      "palette": [
+        {
+          "hex": "#aca193",
+          "coverage": 0.7292
+        },
+        {
+          "hex": "#6d675d",
+          "coverage": 0.1887
+        },
+        {
+          "hex": "#2f2f30",
+          "coverage": 0.063
+        },
+        {
+          "hex": "#4d453a",
+          "coverage": 0.01
+        },
+        {
+          "hex": "#d3ccc3",
+          "coverage": 0.009
+        }
+      ],
+      "detail": {
+        "energy": 35.858
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "tray-name",
+      "kind": "text",
+      "note": "Walnut Dice Tray",
+      "grid": null,
+      "box": {
+        "x": 0.7656,
+        "y": 0.5332,
+        "w": 0.1003,
+        "h": 0.0254
+      },
+      "px": {
+        "x": 1176,
+        "y": 546,
+        "w": 154,
+        "h": 26
+      },
+      "aspect": 5.9231,
+      "palette": [
+        {
+          "hex": "#ada294",
+          "coverage": 0.6996
+        },
+        {
+          "hex": "#2a2c2d",
+          "coverage": 0.1738
+        },
+        {
+          "hex": "#7c7a6e",
+          "coverage": 0.0687
+        },
+        {
+          "hex": "#54534f",
+          "coverage": 0.0494
+        },
+        {
+          "hex": "#141424",
+          "coverage": 0.0086
+        }
+      ],
+      "detail": {
+        "energy": 34.599
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 13,
+          "capHeightPx": 15.5,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6121,
+          "advTall": 0.4832,
+          "advX": 0.6121,
+          "gap": 0.0966,
+          "xRatio": 0.7006,
+          "stemW": 0.2292,
+          "contrast": 1.2139,
+          "serif": 0.5653,
+          "densTall": 0.6977,
+          "densX": 0.7424,
+          "weight": 0.6977
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "tray-desc",
+      "kind": "text",
+      "note": "material and size",
+      "grid": null,
+      "box": {
+        "x": 0.7656,
+        "y": 0.5566,
+        "w": 0.1042,
+        "h": 0.0332
+      },
+      "px": {
+        "x": 1176,
+        "y": 570,
+        "w": 160,
+        "h": 34
+      },
+      "aspect": 4.7059,
+      "palette": [
+        {
+          "hex": "#aea496",
+          "coverage": 0.8179
+        },
+        {
+          "hex": "#3a3535",
+          "coverage": 0.0694
+        },
+        {
+          "hex": "#857e78",
+          "coverage": 0.0556
+        },
+        {
+          "hex": "#414131",
+          "coverage": 0.0293
+        },
+        {
+          "hex": "#635c55",
+          "coverage": 0.0278
+        }
+      ],
+      "detail": {
+        "energy": 30.7978
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 31,
+          "capHeightPx": 10.7,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5642,
+          "advTall": 0.4232,
+          "advX": 0.5956,
+          "gap": 0.1243,
+          "xRatio": 0.7187,
+          "stemW": 0.1703,
+          "contrast": 1.1148,
+          "serif": 0.3259,
+          "densTall": 0.5267,
+          "densX": 0.5804,
+          "weight": 0.5267
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "tray-price",
+      "kind": "text",
+      "note": "€48.00 printed text on the board tab",
+      "grid": null,
+      "box": {
+        "x": 0.9219,
+        "y": 0.5332,
+        "w": 0.056,
+        "h": 0.0254
+      },
+      "px": {
+        "x": 1416,
+        "y": 546,
+        "w": 86,
+        "h": 26
+      },
+      "aspect": 3.3077,
+      "palette": [
+        {
+          "hex": "#aea294",
+          "coverage": 0.7462
+        },
+        {
+          "hex": "#2e2f2f",
+          "coverage": 0.1962
+        },
+        {
+          "hex": "#7c746c",
+          "coverage": 0.0423
+        },
+        {
+          "hex": "#585858",
+          "coverage": 0.0115
+        },
+        {
+          "hex": "#384838",
+          "coverage": 0.0038
+        }
+      ],
+      "detail": {
+        "energy": 18.7695
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 5,
+          "capHeightPx": 15.5,
+          "inkIsDark": true,
+          "allCaps": true,
+          "advance": 0.6451,
+          "advTall": 0.6451,
+          "advX": null,
+          "gap": 0.0645,
+          "xRatio": null,
+          "stemW": 0.2349,
+          "contrast": 1.1823,
+          "serif": 0.8494,
+          "densTall": 0.6685,
+          "densX": null,
+          "weight": 0.6685
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "tray-stock",
+      "kind": "control",
+      "note": "Out of stock pill",
+      "grid": null,
+      "box": {
+        "x": 0.9102,
+        "y": 0.5605,
+        "w": 0.0651,
+        "h": 0.0313
+      },
+      "px": {
+        "x": 1398,
+        "y": 574,
+        "w": 100,
+        "h": 32
+      },
+      "aspect": 3.125,
+      "palette": [
+        {
+          "hex": "#6b685d",
+          "coverage": 0.9011
+        },
+        {
+          "hex": "#a79d94",
+          "coverage": 0.0668
+        },
+        {
+          "hex": "#e3ddd6",
+          "coverage": 0.0241
+        },
+        {
+          "hex": "#584843",
+          "coverage": 0.008
+        }
+      ],
+      "detail": {
+        "energy": 13.3285
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "tray-hole",
+      "kind": "plate",
+      "note": "empty punched-out hole showing darker board, sold out",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0.7591,
+        "y": 0.5957,
+        "w": 0.2253,
+        "h": 0.1934
+      },
+      "px": {
+        "x": 1166,
+        "y": 610,
+        "w": 346,
+        "h": 198
+      },
+      "aspect": 1.7475,
+      "palette": [
+        {
+          "hex": "#7a6a55",
+          "coverage": 0.6209
+        },
+        {
+          "hex": "#b2a698",
+          "coverage": 0.1928
+        },
+        {
+          "hex": "#4c3d2c",
+          "coverage": 0.181
+        },
+        {
+          "hex": "#d5ccb9",
+          "coverage": 0.0033
+        },
+        {
+          "hex": "#332323",
+          "coverage": 0.002
+        }
+      ],
+      "detail": {
+        "energy": 16.4724
+      },
+      "medium": "raster",
+      "plate": "assets/plates/tray-hole.png",
+      "text": null
+    },
+    {
+      "id": "acc-title",
+      "kind": "text",
+      "note": "Accessories printed text on the board tab",
+      "grid": null,
+      "box": {
+        "x": 0.0221,
+        "y": 0.8184,
+        "w": 0.1432,
+        "h": 0.0469
+      },
+      "px": {
+        "x": 34,
+        "y": 838,
+        "w": 220,
+        "h": 48
+      },
+      "aspect": 4.5833,
+      "palette": [
+        {
+          "hex": "#bcb5aa",
+          "coverage": 0.6588
+        },
+        {
+          "hex": "#092931",
+          "coverage": 0.2745
+        },
+        {
+          "hex": "#5c6e6e",
+          "coverage": 0.0287
+        },
+        {
+          "hex": "#345153",
+          "coverage": 0.0203
+        },
+        {
+          "hex": "#85938e",
+          "coverage": 0.0177
+        }
+      ],
+      "detail": {
+        "energy": 36.6884
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 11,
+          "capHeightPx": 29.2,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6507,
+          "advTall": 0.5651,
+          "advX": 0.6507,
+          "gap": 0.0342,
+          "xRatio": 0.7677,
+          "stemW": 0.2624,
+          "contrast": 1.2647,
+          "serif": 0.7557,
+          "densTall": 0.7565,
+          "densX": 0.6788,
+          "weight": 0.7565
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "acc-viewall",
+      "kind": "control",
+      "note": "View all accessories link with arrow",
+      "grid": null,
+      "box": {
+        "x": 0.8659,
+        "y": 0.8262,
+        "w": 0.112,
+        "h": 0.0293
+      },
+      "px": {
+        "x": 1330,
+        "y": 846,
+        "w": 172,
+        "h": 30
+      },
+      "aspect": 5.7333,
+      "palette": [
+        {
+          "hex": "#b1a99d",
+          "coverage": 0.7754
+        },
+        {
+          "hex": "#879190",
+          "coverage": 0.0895
+        },
+        {
+          "hex": "#53686c",
+          "coverage": 0.0526
+        },
+        {
+          "hex": "#1c3747",
+          "coverage": 0.0509
+        },
+        {
+          "hex": "#214141",
+          "coverage": 0.0316
+        }
+      ],
+      "detail": {
+        "energy": 39.1518
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "acc-img-1",
+      "kind": "plate",
+      "note": "Dice Tin product photo (invented product; replaced by real catalogue items)",
+      "grid": null,
+      "box": {
+        "x": 0.0156,
+        "y": 0.873,
+        "w": 0.0964,
+        "h": 0.1191
+      },
+      "px": {
+        "x": 24,
+        "y": 894,
+        "w": 148,
+        "h": 122
+      },
+      "aspect": 1.2131,
+      "palette": [
+        {
+          "hex": "#bfb6ac",
+          "coverage": 0.5209
+        },
+        {
+          "hex": "#151a19",
+          "coverage": 0.192
+        },
+        {
+          "hex": "#324e3e",
+          "coverage": 0.119
+        },
+        {
+          "hex": "#383c41",
+          "coverage": 0.0859
+        },
+        {
+          "hex": "#9c2c24",
+          "coverage": 0.0822
+        }
+      ],
+      "detail": {
+        "energy": 14.1138
+      },
+      "medium": "raster",
+      "plate": "assets/plates/acc-img-1.png",
+      "text": null
+    },
+    {
+      "id": "acc-text-1",
+      "kind": "text",
+      "note": "Dice Tin name, line and price",
+      "grid": null,
+      "box": {
+        "x": 0.1146,
+        "y": 0.8789,
+        "w": 0.0846,
+        "h": 0.0625
+      },
+      "px": {
+        "x": 176,
+        "y": 900,
+        "w": 130,
+        "h": 64
+      },
+      "aspect": 2.0313,
+      "palette": [
+        {
+          "hex": "#c6bab2",
+          "coverage": 0.8923
+        },
+        {
+          "hex": "#334b4c",
+          "coverage": 0.0404
+        },
+        {
+          "hex": "#7c8483",
+          "coverage": 0.0311
+        },
+        {
+          "hex": "#0f2b39",
+          "coverage": 0.029
+        },
+        {
+          "hex": "#4f5a68",
+          "coverage": 0.0072
+        }
+      ],
+      "detail": {
+        "energy": 21.2717
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 3,
+          "glyphs": 27,
+          "capHeightPx": 11.1,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.586,
+          "advTall": 0.5688,
+          "advX": 0.586,
+          "gap": 0.1034,
+          "xRatio": 0.7413,
+          "stemW": 0.1954,
+          "contrast": 1.1879,
+          "serif": 0.4091,
+          "densTall": 0.659,
+          "densX": 0.5617,
+          "weight": 0.659
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "acc-add-1",
+      "kind": "control",
+      "note": "Add to cart",
+      "grid": null,
+      "box": {
+        "x": 0.1159,
+        "y": 0.9473,
+        "w": 0.0768,
+        "h": 0.0332
+      },
+      "px": {
+        "x": 178,
+        "y": 970,
+        "w": 118,
+        "h": 34
+      },
+      "aspect": 3.4706,
+      "palette": [
+        {
+          "hex": "#093737",
+          "coverage": 0.5757
+        },
+        {
+          "hex": "#092d3d",
+          "coverage": 0.2196
+        },
+        {
+          "hex": "#c1b7ad",
+          "coverage": 0.1407
+        },
+        {
+          "hex": "#808c89",
+          "coverage": 0.0362
+        },
+        {
+          "hex": "#476768",
+          "coverage": 0.0277
+        }
+      ],
+      "detail": {
+        "energy": 19.8143
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "acc-img-2",
+      "kind": "plate",
+      "note": "Card Sleeves product photo (invented product; replaced by real catalogue items)",
+      "grid": null,
+      "box": {
+        "x": 0.2148,
+        "y": 0.873,
+        "w": 0.0964,
+        "h": 0.1191
+      },
+      "px": {
+        "x": 330,
+        "y": 894,
+        "w": 148,
+        "h": 122
+      },
+      "aspect": 1.2131,
+      "palette": [
+        {
+          "hex": "#bcb5ae",
+          "coverage": 0.6324
+        },
+        {
+          "hex": "#8e8e94",
+          "coverage": 0.3073
+        },
+        {
+          "hex": "#616061",
+          "coverage": 0.047
+        },
+        {
+          "hex": "#e1dfdf",
+          "coverage": 0.0079
+        },
+        {
+          "hex": "#083838",
+          "coverage": 0.0054
+        }
+      ],
+      "detail": {
+        "energy": 11.3655
+      },
+      "medium": "raster",
+      "plate": "assets/plates/acc-img-2.png",
+      "text": null
+    },
+    {
+      "id": "acc-text-2",
+      "kind": "text",
+      "note": "Card Sleeves name, line and price",
+      "grid": null,
+      "box": {
+        "x": 0.3138,
+        "y": 0.8789,
+        "w": 0.0846,
+        "h": 0.0625
+      },
+      "px": {
+        "x": 482,
+        "y": 900,
+        "w": 130,
+        "h": 64
+      },
+      "aspect": 2.0313,
+      "palette": [
+        {
+          "hex": "#c4bab0",
+          "coverage": 0.8802
+        },
+        {
+          "hex": "#213b3c",
+          "coverage": 0.0467
+        },
+        {
+          "hex": "#0a1929",
+          "coverage": 0.0265
+        },
+        {
+          "hex": "#717e7f",
+          "coverage": 0.0255
+        },
+        {
+          "hex": "#9ca09e",
+          "coverage": 0.0212
+        }
+      ],
+      "detail": {
+        "energy": 20.9427
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 12,
+          "capHeightPx": 12,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6256,
+          "advTall": 0.6476,
+          "advX": 0.6099,
+          "gap": 0.0626,
+          "xRatio": 0.7844,
+          "stemW": 0.2316,
+          "contrast": 1.171,
+          "serif": 0.522,
+          "densTall": 0.6898,
+          "densX": 0.7327,
+          "weight": 0.6898
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "acc-add-2",
+      "kind": "control",
+      "note": "Add to cart",
+      "grid": null,
+      "box": {
+        "x": 0.3151,
+        "y": 0.9473,
+        "w": 0.0768,
+        "h": 0.0332
+      },
+      "px": {
+        "x": 484,
+        "y": 970,
+        "w": 118,
+        "h": 34
+      },
+      "aspect": 3.4706,
+      "palette": [
+        {
+          "hex": "#09363a",
+          "coverage": 0.6716
+        },
+        {
+          "hex": "#c7beb5",
+          "coverage": 0.2084
+        },
+        {
+          "hex": "#2e5454",
+          "coverage": 0.0653
+        },
+        {
+          "hex": "#939b9b",
+          "coverage": 0.0295
+        },
+        {
+          "hex": "#65797f",
+          "coverage": 0.0253
+        }
+      ],
+      "detail": {
+        "energy": 19.493
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "acc-img-3",
+      "kind": "plate",
+      "note": "Token Set product photo (invented product; replaced by real catalogue items)",
+      "grid": null,
+      "box": {
+        "x": 0.4076,
+        "y": 0.873,
+        "w": 0.0964,
+        "h": 0.1191
+      },
+      "px": {
+        "x": 626,
+        "y": 894,
+        "w": 148,
+        "h": 122
+      },
+      "aspect": 1.2131,
+      "palette": [
+        {
+          "hex": "#c0b7ad",
+          "coverage": 0.6675
+        },
+        {
+          "hex": "#9b6a40",
+          "coverage": 0.1108
+        },
+        {
+          "hex": "#161009",
+          "coverage": 0.0863
+        },
+        {
+          "hex": "#8b7f74",
+          "coverage": 0.0844
+        },
+        {
+          "hex": "#5b493d",
+          "coverage": 0.0509
+        }
+      ],
+      "detail": {
+        "energy": 14.8793
+      },
+      "medium": "raster",
+      "plate": "assets/plates/acc-img-3.png",
+      "text": null
+    },
+    {
+      "id": "acc-text-3",
+      "kind": "text",
+      "note": "Token Set name, line and price",
+      "grid": null,
+      "box": {
+        "x": 0.5065,
+        "y": 0.8789,
+        "w": 0.0846,
+        "h": 0.0625
+      },
+      "px": {
+        "x": 778,
+        "y": 900,
+        "w": 130,
+        "h": 64
+      },
+      "aspect": 2.0313,
+      "palette": [
+        {
+          "hex": "#c4bab0",
+          "coverage": 0.8573
+        },
+        {
+          "hex": "#0b2630",
+          "coverage": 0.0558
+        },
+        {
+          "hex": "#737c7b",
+          "coverage": 0.0486
+        },
+        {
+          "hex": "#3f4c4e",
+          "coverage": 0.031
+        },
+        {
+          "hex": "#333d4d",
+          "coverage": 0.0072
+        }
+      ],
+      "detail": {
+        "energy": 22.548
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 15,
+          "capHeightPx": 10.1,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5575,
+          "advTall": 0.6082,
+          "advX": 0.5575,
+          "gap": 0.1014,
+          "xRatio": 0.7152,
+          "stemW": 0.1667,
+          "contrast": 0.9647,
+          "serif": 0.7268,
+          "densTall": 0.5292,
+          "densX": 0.6136,
+          "weight": 0.5292
+        },
+        "widthClass": "condensed",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "acc-add-3",
+      "kind": "control",
+      "note": "Add to cart",
+      "grid": null,
+      "box": {
+        "x": 0.5078,
+        "y": 0.9473,
+        "w": 0.0768,
+        "h": 0.0332
+      },
+      "px": {
+        "x": 780,
+        "y": 970,
+        "w": 118,
+        "h": 34
+      },
+      "aspect": 3.4706,
+      "palette": [
+        {
+          "hex": "#093737",
+          "coverage": 0.4654
+        },
+        {
+          "hex": "#092f3f",
+          "coverage": 0.3187
+        },
+        {
+          "hex": "#c3bab0",
+          "coverage": 0.1782
+        },
+        {
+          "hex": "#546d70",
+          "coverage": 0.0252
+        },
+        {
+          "hex": "#85989b",
+          "coverage": 0.0126
+        }
+      ],
+      "detail": {
+        "energy": 18.5941
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "acc-img-4",
+      "kind": "plate",
+      "note": "Initiative Tracker product photo (invented product; replaced by real catalogue items)",
+      "grid": null,
+      "box": {
+        "x": 0.6016,
+        "y": 0.873,
+        "w": 0.0964,
+        "h": 0.1191
+      },
+      "px": {
+        "x": 924,
+        "y": 894,
+        "w": 148,
+        "h": 122
+      },
+      "aspect": 1.2131,
+      "palette": [
+        {
+          "hex": "#bdb4a9",
+          "coverage": 0.4269
+        },
+        {
+          "hex": "#442819",
+          "coverage": 0.339
+        },
+        {
+          "hex": "#17100d",
+          "coverage": 0.1396
+        },
+        {
+          "hex": "#725546",
+          "coverage": 0.0542
+        },
+        {
+          "hex": "#857b72",
+          "coverage": 0.0404
+        }
+      ],
+      "detail": {
+        "energy": 15.7004
+      },
+      "medium": "raster",
+      "plate": "assets/plates/acc-img-4.png",
+      "text": null
+    },
+    {
+      "id": "acc-text-4",
+      "kind": "text",
+      "note": "Initiative Tracker name, line and price",
+      "grid": null,
+      "box": {
+        "x": 0.7005,
+        "y": 0.8789,
+        "w": 0.0846,
+        "h": 0.0625
+      },
+      "px": {
+        "x": 1076,
+        "y": 900,
+        "w": 130,
+        "h": 64
+      },
+      "aspect": 2.0313,
+      "palette": [
+        {
+          "hex": "#c1b8ac",
+          "coverage": 0.825
+        },
+        {
+          "hex": "#404f52",
+          "coverage": 0.0656
+        },
+        {
+          "hex": "#0e2330",
+          "coverage": 0.0635
+        },
+        {
+          "hex": "#888f8b",
+          "coverage": 0.0375
+        },
+        {
+          "hex": "#5c7672",
+          "coverage": 0.0083
+        }
+      ],
+      "detail": {
+        "energy": 26.0195
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 17,
+          "capHeightPx": 12,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6223,
+          "advTall": 0.6223,
+          "advX": 0.611,
+          "gap": 0.0627,
+          "xRatio": 0.7852,
+          "stemW": 0.2306,
+          "contrast": 1.2085,
+          "serif": 0.2505,
+          "densTall": 0.6309,
+          "densX": 0.6431,
+          "weight": 0.6309
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "acc-add-4",
+      "kind": "control",
+      "note": "Add to cart",
+      "grid": null,
+      "box": {
+        "x": 0.7018,
+        "y": 0.9473,
+        "w": 0.0768,
+        "h": 0.0332
+      },
+      "px": {
+        "x": 1078,
+        "y": 970,
+        "w": 118,
+        "h": 34
+      },
+      "aspect": 3.4706,
+      "palette": [
+        {
+          "hex": "#0a363c",
+          "coverage": 0.7526
+        },
+        {
+          "hex": "#bdb9ab",
+          "coverage": 0.1761
+        },
+        {
+          "hex": "#7c8f8e",
+          "coverage": 0.0377
+        },
+        {
+          "hex": "#3c5c5f",
+          "coverage": 0.0252
+        },
+        {
+          "hex": "#081c30",
+          "coverage": 0.0084
+        }
+      ],
+      "detail": {
+        "energy": 19.4669
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "acc-img-5",
+      "kind": "plate",
+      "note": "Condition Markers product photo (invented product; replaced by real catalogue items)",
+      "grid": null,
+      "box": {
+        "x": 0.7943,
+        "y": 0.873,
+        "w": 0.0964,
+        "h": 0.1191
+      },
+      "px": {
+        "x": 1220,
+        "y": 894,
+        "w": 148,
+        "h": 122
+      },
+      "aspect": 1.2131,
+      "palette": [
+        {
+          "hex": "#bcb3a8",
+          "coverage": 0.6695
+        },
+        {
+          "hex": "#272b30",
+          "coverage": 0.093
+        },
+        {
+          "hex": "#82796f",
+          "coverage": 0.0904
+        },
+        {
+          "hex": "#405e71",
+          "coverage": 0.0748
+        },
+        {
+          "hex": "#653231",
+          "coverage": 0.0722
+        }
+      ],
+      "detail": {
+        "energy": 17.5274
+      },
+      "medium": "raster",
+      "plate": "assets/plates/acc-img-5.png",
+      "text": null
+    },
+    {
+      "id": "acc-text-5",
+      "kind": "text",
+      "note": "Condition Markers name, line and price",
+      "grid": null,
+      "box": {
+        "x": 0.8932,
+        "y": 0.8789,
+        "w": 0.0846,
+        "h": 0.0625
+      },
+      "px": {
+        "x": 1372,
+        "y": 900,
+        "w": 130,
+        "h": 64
+      },
+      "aspect": 2.0313,
+      "palette": [
+        {
+          "hex": "#c1b8ab",
+          "coverage": 0.8228
+        },
+        {
+          "hex": "#132a35",
+          "coverage": 0.0756
+        },
+        {
+          "hex": "#546463",
+          "coverage": 0.0497
+        },
+        {
+          "hex": "#909a91",
+          "coverage": 0.0321
+        },
+        {
+          "hex": "#28454c",
+          "coverage": 0.0197
+        }
+      ],
+      "detail": {
+        "energy": 24.159
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 20,
+          "capHeightPx": 12.1,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6344,
+          "advTall": 0.65,
+          "advX": 0.624,
+          "gap": 0.0624,
+          "xRatio": 0.7831,
+          "stemW": 0.2253,
+          "contrast": 1.1501,
+          "serif": 0.2896,
+          "densTall": 0.6161,
+          "densX": 0.6694,
+          "weight": 0.6161
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "acc-add-5",
+      "kind": "control",
+      "note": "Add to cart",
+      "grid": null,
+      "box": {
+        "x": 0.8945,
+        "y": 0.9473,
+        "w": 0.0768,
+        "h": 0.0332
+      },
+      "px": {
+        "x": 1374,
+        "y": 970,
+        "w": 118,
+        "h": 34
+      },
+      "aspect": 3.4706,
+      "palette": [
+        {
+          "hex": "#093838",
+          "coverage": 0.4947
+        },
+        {
+          "hex": "#092f3f",
+          "coverage": 0.2779
+        },
+        {
+          "hex": "#bfbaad",
+          "coverage": 0.1747
+        },
+        {
+          "hex": "#738485",
+          "coverage": 0.04
+        },
+        {
+          "hex": "#406368",
+          "coverage": 0.0126
+        }
+      ],
+      "detail": {
+        "energy": 18.9735
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    }
+  ],
+  "compSha256": "7b39b48f8b65df1a64714ef67e0417ea4b50660cbd4cd602f35df7f67027076c",
+  "regionsSource": {
+    "path": ".impeccable/build/regions.json",
+    "sha256": "5d2781d8dfdb2f3548be68930522fd76289e182429e61348adf0d9aac56452e9"
+  }
+}

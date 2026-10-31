@@ -1,0 +1,16 @@
+{
+  "prompt": "A desktop landing page for Tabletop Supply, an online shop for tabletop gaming accessories, rendered edge to edge as a 1536x1024 screen with crisp readable text, no browser window, device or desk around it.\n\nThe attached reference images are style inspiration only, adapted into a real working online store; do not copy their layout or content.\n\nThe visitor wants to find and buy accessories for game night. The page is a collector's album spread: matte cool-grey album paper with numbered slots printed as pale ghost outlines; products in stock sit in their slots as glossy stickers, slightly proud of the page with a soft shadow; sold-out products remain as ghost outlines with their number. Navy section header bands, one orange accent for actions, a sturdy grotesk; grown-up, not childish.\n\nFrame: a thin strip \"Demo store · Fictional products & prices\"; header with wordmark TABLETOP SUPPLY, Catalog, search, Sign in, Cart 0.\n\nReading order: headline \"Complete your table.\" Section \"Dice · 01–03\": stickers for Aether Dice Set €24.00 and Ember Dice Set €28.00, ghost slot \"03 Obsidian Dice Set — Out of stock\". Section \"Trays · 04–05\": Fold-flat Dice Tray €22.00, ghost slot \"05 Walnut Dice Tray — Out of stock\". Section \"Playmats · 06–07\": Lunar Playmat €32.00, Atlas Playmat €36.00. Each sticker has an Add to cart control. A side panel \"Game Night Kit\" shows three empty numbered slots to fill. \n",
+  "references": [
+    "/home/cherygo/store-devops/.impeccable/mocks/worlds/pop-culture-shelf-sticker-album-spread-board.webp",
+    "/home/cherygo/store-devops/.impeccable/mocks/worlds/pop-culture-shelf-sticker-album-spread-hero.webp"
+  ],
+  "tool": "image_gen.imagegen",
+  "model": "not exposed by native tool",
+  "origin": "native image_gen via Codex gpt-6.1-sol",
+  "source_path": "/home/cherygo/.codex/generated_images/01a189ae-f5ba-7b53-95a1-85b4d65a1166/exec-9cd66b74-2c18-455a-9b24-a16100f9d686.png",
+  "width": 1536,
+  "height": 1024,
+  "created_at": "2026-10-29T22:03:13.959264+00:00",
+  "purpose": "decision comp – Collector Album direction (re-roll 1)",
+  "approved": false
+}
