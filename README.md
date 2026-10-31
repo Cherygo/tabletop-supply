@@ -459,7 +459,10 @@ roles, ECR and hostname plan. Stage 11 part 1 prepares separate server Compose,
 private secrets, proxy trust and a local HTTPS rehearsal. A manual EC2 release
 is now live at https://tabletop-13-62-106-196.sslip.io (fictional products and
 simulated checkout). Public HTTPS/readiness, cloud shopping/admin, queued
-email/WebP, repeat imports, restart persistence and a real off-instance
-backup restore are verified. Compatible image rollback remains. See
-`docs/STAGE11.md` for release identity, resource inventory and verification limits. Development remains
-local and GitHub Actions remains CI-only.
+email/WebP, repeat imports, restart persistence, a real off-instance backup
+restore and an actual maintenance-only image rollback are verified. The deployed
+image is now `eb9b289`, including Punchboard and the authentication-history fix.
+A fresh shopping/sign-out check on that release awaits user confirmation. See
+`docs/STAGE11.md` for exact release identity, resource inventory and limits.
+Development remains local and GitHub Actions remains CI-only; Stage 12 adds
+deliberately triggered continuous deployment.

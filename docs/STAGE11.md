@@ -159,9 +159,9 @@ server. Use the archived application image and key; validate checksums first,
 restore PostgreSQL transactionally and files with the correct ownership. Redirect
 mail to private capture, set local HTTP/cookie/proxy settings appropriately, and
 leave worker/scheduler stopped until pending jobs and uncertain deliveries are
-reviewed. The Stage 8 restore script is **not yet a server-backup restore tool**:
-its local environment/metadata assumptions need an explicit adapter and test in
-the recovery part. A restored database lacks writes made after its backup.
+reviewed. Use the server-specific [backup and isolated recovery tools](SERVER_RECOVERY.md),
+not the Stage 8 local-release restore script. The real off-instance recovery
+exercise is recorded below. A restored database lacks writes made after its backup.
 
 Never use `down --volumes`, Docker volume pruning or a fresh database migration
 on data to retain. Before eventual teardown, verify the off-instance restore and
@@ -257,9 +257,9 @@ Continue the guided manual workflow; no GitHub OIDC deployment is configured.
 - Temporary hostname: `tabletop-13-62-106-196.sslip.io`. DNS was checked both
   locally and on EC2. The third-party DNS service maps the embedded IP; no domain
   ownership or Route 53 hosted zone was established.
-- Application source: main merge `b850c72b881035ac9b1fb3a3df5cfae1d112a7cb`,
+- Initial application source: main merge `b850c72b881035ac9b1fb3a3df5cfae1d112a7cb`,
   tested by [CI run 40676832328](https://github.com/Cherygo/tabletop-supply/actions/runs/40676832328).
-- Deployed image:
+- Initial image, retained for the maintenance-only rollback exercise:
   `988038089335.dkr.ecr.eu-north-1.amazonaws.com/tabletop-supply@sha256:fb47d6a71d192cb52c420a75f4e07158e716b4d4e20beda8d13ec7b564260186`.
   The registry configuration digest matches CI's
   `sha256:9b813c4d957b6a3cf94f553e3a9d155429ba982070a8850dc15067eccb6c78bb`.
@@ -337,10 +337,84 @@ original PNG and both WebPs, preserved APP_KEY and sent-delivery history.
 There were zero pending/failed jobs at that check. Only PostgreSQL, private
 Mailpit, web and the loopback preview relay were running; no worker/scheduler.
 The production image, settings and data volumes were unchanged by local restore.
-Manual browser inspection of the restored copy remains available. No permanent
-backup schedule exists. Stage 11 still requires compatible application rollback.
-Email currently goes to private Mailpit, not an external recipient. Current
-credit balance/expiry remains an account-console check before further spending.
+Manual browser inspection of the restored copy remains available. The subsequent
+compatible image rollback and current release are recorded below. No permanent
+backup schedule exists. Email currently goes to private Mailpit, not an external
+recipient. Current credit balance/expiry remains an account-console check before
+further spending.
+
+### Verified rollback and current release — 31 October 2026
+
+The user published and deployed the exact CI-tested images, without rebuilding
+on EC2. The agent independently checked ECR identity, running processes, public
+routes and private evidence through read-only SSM commands.
+
+| Release | Source commit | ECR manifest digest | Role |
+| --- | --- | --- | --- |
+| Initial | `b850c72b881035ac9b1fb3a3df5cfae1d112a7cb` | `sha256:fb47d6a71d192cb52c420a75f4e07158e716b4d4e20beda8d13ec7b564260186` | Retained; actual rollback tested with public proxy stopped |
+| Intermediate | `202fd8c43de0e412aacfeb0731ac34d1ec12911f` | `sha256:bf3978b62fc5e02f79ad5d3868e0cda8fa91d7bf2566bd177194136b7820e43f` | Previous release recorded on EC2 |
+| Current | `eb9b289148725b58e5875f509c6835e47d31e94f` | `sha256:1d7be3bcb33ecfd193cae758d36abb1dbf4fd1a94ce4851ce06114f3ce924ebf` | Punchboard redesign and authentication-history privacy fix |
+
+All use repository
+`988038089335.dkr.ecr.eu-north-1.amazonaws.com/tabletop-supply`.
+The current release passed [main CI 41220341395](https://github.com/Cherygo/tabletop-supply/actions/runs/41220341395),
+including the packaged runtime checks. ECR's image configuration digest matches
+the tested artifact:
+`sha256:3d142f939ebe48d0d50d8d61607fb75fbb2968b67ec73864679151e838d9d0a1`.
+The deployed authentication fix clears Inertia history after login, registration
+and logout; its browser and backend regressions passed in that CI run.
+
+Before the final maintenance window, a new private backup of the intermediate
+release was copied off-instance and unpacked/verified locally:
+
+- Backup: `.release/server-backups/20261031T181013Z-h_tr4449` on EC2.
+- Archive: `stage11-final-20261031T181013Z-h_tr4449.tar.gz`, 1,665,317 bytes.
+- SHA-256: `a1cbb7cca2dca17c425295da4a1c7e90a69a105ddefdfedbb7bb41e5543b3e78`.
+
+The earlier archive was the one used for the actual isolated restore; this latest
+archive was copied and validated, not restored over that existing environment.
+All private archives/settings stay outside Git. Transfer tunnels were closed.
+
+Local restored-copy rehearsals first verified image changes in both directions.
+The guided EC2 maintenance script then held the deployment lock, stopped public
+proxy access and all application writers, and compared the migration files of
+all three images: all 23 definitions matched. It captured hashes of business
+database rows, public uploaded files and APP_KEY, excluding transient session,
+cache and queue tables; pending/failed jobs had to be zero separately.
+
+The script recreated web, worker and scheduler on the original `b850c72b` image,
+verified all three actual revisions and internal readiness, and confirmed that
+the public proxy was stopped. After stopping background writers again, its
+business-data/upload/key snapshot matched the baseline. This proves an actual
+cloud application-image rollback against the current database. It was an
+internal maintenance check, not a public shopping journey on the older image.
+No database rollback, restore, seeding or volume replacement occurred.
+
+The script then selected `eb9b289`, ran the serialized migration command, started
+healthy web, compared the same snapshot, restarted worker/scheduler and reopened
+the proxy. The three snapshot hashes matched. Older releases predate the
+authentication-history fix, so keep them for this controlled compatibility
+exercise; do not reopen public traffic on them as a routine failure response.
+For future failures, keep the proxy stopped until a compatible fixed image is
+ready, or prepare a deliberate forward fix.
+
+Read-only SSM check `7ee4366e-0059-4ad4-aae0-db6f343acc95` and independent HTTPS
+requests confirmed:
+
+- Current image/revision on all three application processes; web healthy.
+- PostgreSQL and Mailpit healthy; proxy running; private settings still mode 600.
+- Matching pre-change, rollback and redesign snapshots in private directory
+  `/opt/tabletop-supply/.release/operations/stage11-final-20261031T181815Z`.
+- Three retained orders, including fulfilled order `TS-QGE3CZPFIE9Q`; the requested
+  customer account retained administrator access. Pending/failed jobs were zero.
+- Public HTTPS `/ready`, `/`, `/catalog`, `/login` and `/admin/login` returned 200;
+  the homepage's referenced compiled JavaScript/CSS assets were accessible.
+
+The original deployment's customer/admin, background-job, persistence and real
+off-instance restore checks, plus the actual cloud image rollback, have passed.
+A fresh shopping and sign-out/Back check on the deployed redesign is awaiting
+user confirmation. No automatic deployment, scheduled backup, external mail,
+replacement-EC2 restore or certificate-renewal exercise is claimed.
 
 ### Teardown inventory
 
