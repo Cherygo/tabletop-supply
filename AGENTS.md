@@ -135,6 +135,15 @@ the actual setup. The plan describes future work, not implemented features.
   Continue guided manual cloud changes and read-only SSM verification; no automatic
   deployment is configured. Preserve the server's
   private settings, data volumes, retained EBS and Elastic IP.
+- Stage 12 part 1 adds `scripts/server/deploy.py`: cached approved ECR digest,
+  expected current image/revision and deployment ID; one host lock, private
+  backup, atomic image-only settings edit, migration once, web/worker/scheduler
+  replacement and HTTPS checks. Repeats verify successful requests without
+  mutation. An incomplete marker blocks further deploys/backups pending review;
+  failures never reverse schema or automatically reopen old code. Local/CI
+  rehearsal uses only generated test projects and controlled fixture migrations.
+  See `docs/STAGE12.md`. Nothing is installed on EC2 by this part; OIDC,
+  publishing and GitHub deployment workflow are not yet configured.
 - One application and one PostgreSQL database per environment. Start with database-backed
   sessions, cache, and queues; local file storage and log mail need no AWS account.
 - `compose.yaml` provides PostgreSQL and optional Mailpit; PHP, the queue worker,

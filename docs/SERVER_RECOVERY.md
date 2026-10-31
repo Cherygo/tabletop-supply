@@ -70,6 +70,10 @@ services. `pack` creates a private transport archive and prints its SHA-256.
 Existing output files are preserved; choose a new name for subsequent backups.
 Do not paste `runtime.env` or archive contents into chat.
 
+With the Stage 12 tooling installed, the backup CLI refuses an incomplete
+deployment marker. Follow [the deployment recovery notes](STAGE12.md#records-and-failures)
+before taking another backup; do not discard that marker to bypass the review.
+
 Check the public `/ready` endpoint and normal shopping pages afterward. A backup
 that exists only on the source instance does not provide disaster recovery.
 

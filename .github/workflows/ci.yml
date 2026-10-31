@@ -142,6 +142,8 @@ jobs:
         run: ./scripts/server/rehearse.sh "$RELEASE_IMAGE"
       - name: Rehearse server backup and isolated recovery
         run: python3 scripts/server/rehearse-recovery.py "$RELEASE_IMAGE"
+      - name: Rehearse server deployment and failure handling
+        run: python3 -u scripts/server/rehearse-deploy.py "$RELEASE_IMAGE"
       - name: Export and verify the tested image archive
         run: ./scripts/ci/export-image.sh
       - name: Retain the tested release image
