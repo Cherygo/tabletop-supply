@@ -238,9 +238,12 @@ A manual EC2 release is now live at
 `https://tabletop-13-62-106-196.sslip.io`. The tested main image `b850c72b` was
 published/pulled by digest and initialized once. Network fix `a326b85` recovered
 the first proxy startup. Public HTTPS/readiness, basic route responses and
-scheduler invocation are verified. Cloud customer/admin flows, actual background
-work, restart persistence, off-instance restore and compatible image rollback
-remain; this stage is not complete. Exact identity and teardown inventory are in
+scheduler invocation are verified. Subsequent cloud customer/admin, queued
+email/WebP, repeat-import and container/instance restart checks passed.
+[Server backup/recovery tooling](SERVER_RECOVERY.md) is prepared separately;
+a real production backup has now been copied off-instance and restored locally,
+with order/admin/inventory/import/image/key checks passing. Compatible image
+rollback remains; this stage is not complete. Exact identity and teardown inventory are in
 `docs/STAGE11.md`.
 
 ### 12. Add continuous deployment

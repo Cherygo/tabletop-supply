@@ -5,12 +5,18 @@ namespace App\Support;
 use App\Models\Cart;
 use App\Models\CartItem;
 use App\Services\CartManager;
+use Illuminate\Support\Collection;
 
 class CartData
 {
     public static function from(?Cart $cart): array
     {
-        $items = $cart?->items()->with(['variant.product.images'])->get() ?? collect();
+        return self::fromItems($cart?->items()->with(['variant.product.images'])->get() ?? collect());
+    }
+
+    /** @param  Collection<int, CartItem>  $items  with variant.product.images loaded */
+    public static function fromItems(Collection $items): array
+    {
         $lines = $items->map(function (CartItem $item): array {
             $variant = $item->variant;
             $product = $variant->product;

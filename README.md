@@ -41,6 +41,7 @@ remains Vue/Inertia. AWS deployment is a future milestone.
 - [Stage 9 release CI, image downloads and branch/PR workflow](docs/STAGE9.md)
 - [Stage 10 Stockholm costs, scoped IAM roles and registry retention](docs/STAGE10.md)
 - [Stage 11 server configuration, HTTPS rehearsal and recovery plan](docs/STAGE11.md)
+- [Server backup and isolated recovery](docs/SERVER_RECOVERY.md)
 
 ## Design explorations
 
@@ -357,6 +358,11 @@ PHPUnit forces PostgreSQL and `tabletop_supply_test`, and clears `DB_URL`. Host,
 port, username, and password come from `.env` or the process environment. Never
 point this test database at shared or production data. Database feature tests use
 Laravel's `RefreshDatabase` trait on that isolated database, including PostgreSQL constraints and JSONB round trips.
+Race and real-queue tests need committed rows, so they use `Tests\Support\CommittedDatabase`:
+the schema is migrated once per run and emptied after each test, while
+`MigrationRollbackTest` checks the full rollback/re-migration path. PHPUnit sets
+`AUTH_TIMEBOX_DURATION=0` so failed sign-ins skip Laravel's 200 ms anti-enumeration
+delay; never set it outside tests.
 
 Verify migrations on the dedicated test database outside PHPUnit with:
 
@@ -370,8 +376,10 @@ product pages and variant selection, seed repeatability, JSONB, foreign keys,
 unique SKUs, and nonnegative stock/prices. Account/cart coverage includes password
 reset, rate limits, ownership, cookie persistence, merge-once behavior, server
 pricing, stock validation, and simultaneous additions from separate PostgreSQL
-connections. The concurrency test uses `tests/Support/cart-writer.php` and
-committed test records; it requires `proc_open` in the PHP test runtime. Checkout, concurrent inventory changes, kit eligibility and all-or-nothing kit
+connections. Race tests run `tests/Support/writer.php` in separate processes
+through `Tests\Support\RunsConcurrentWriters`: one writer holds a row lock until
+PostgreSQL reports the competing writer waiting for it, so each race genuinely
+contends. They require `proc_open` in the PHP test runtime. Checkout, concurrent inventory changes, kit eligibility and all-or-nothing kit
 additions are also covered. Admin tests cover role enforcement, uploads, EUR entry,
 kit eligibility, immutable receipts, fulfil/cancel transitions, adjustment retries,
 and separate-process adjustment/checkout and fulfil/cancel races. Coupon
@@ -450,7 +458,8 @@ and retained image archives to CI. Stage 10 prepares the AWS account, budget,
 roles, ECR and hostname plan. Stage 11 part 1 prepares separate server Compose,
 private secrets, proxy trust and a local HTTPS rehearsal. A manual EC2 release
 is now live at https://tabletop-13-62-106-196.sslip.io (fictional products and
-simulated checkout). Public HTTPS/readiness are verified; cloud shopping,
-background-job, restart and recovery checks remain. See `docs/STAGE11.md` for
-release identity, resource inventory and verification limits. Development remains
+simulated checkout). Public HTTPS/readiness, cloud shopping/admin, queued
+email/WebP, repeat imports, restart persistence and a real off-instance
+backup restore are verified. Compatible image rollback remains. See
+`docs/STAGE11.md` for release identity, resource inventory and verification limits. Development remains
 local and GitHub Actions remains CI-only.

@@ -277,8 +277,8 @@ all checks true. HTTP redirects to HTTPS with 308. Public `/`, `/catalog` and
 the certificate observed at this check expires 27 January 2027. Future renewal
 has not yet been exercised. Web uses ingress `.3` and proxy `.2`; only proxy has
 published ports. PostgreSQL, mail capture, web, worker and scheduler are running.
-The scheduler log shows a completed `background:dispatch` invocation. That does
-not yet prove queued email/WebP processing on EC2.
+The initial scheduler check showed a completed `background:dispatch` invocation.
+The later cloud exercises below additionally verified actual queued work.
 
 The initial migration and fictional catalogue/coupon seed completed before the
 proxy failure. Recovery recreated web and resumed background processes/proxy,
@@ -286,10 +286,59 @@ without reseeding, migrating again or deleting volumes. Cached ECR credentials
 were checked after logout: zero registry logins remained in the temporary Docker
 configuration under `/run/tabletop-ecr-auth`.
 
-Stage 11 remains incomplete: verify customer/admin journeys and actual background
-jobs; test container and instance restart persistence; implement and exercise the
-server backup/isolated restore adapter and compatible application rollback. No
-cloud admin account or permanent backup schedule has been created by these steps.
+On 29–30 October, guided cloud exercises and read-only SSM checks verified:
+
+- Customer checkout placed order `TS-N6NBN0XIIMQY` (€29.00), emptied the account
+  cart, deducted one unit and sent one queued confirmation into private Mailpit.
+- A separately registered `agentadmin` account was explicitly granted admin
+  access without changing its password. Admin orders and email ledger work.
+- An audited inventory adjustment added one unit to `TT-AETHER-DICE-SET-2`
+  (7 → 8), attributed to that administrator.
+- A PNG upload and both generated WebP files exist; processing reached `ready`.
+- Two completed CSV imports left one inactive zero-stock test SKU,
+  `TT-STAGE11-IMPORT-TEST`.
+- Web/worker/scheduler container replacement preserved those records/files.
+- EC2 reboot changed the boot ID; Docker was enabled/active, all six services
+  resumed automatically, HTTPS/readiness passed, and the scheduler resumed.
+  The order/admin/SKU and uploaded original/derived files survived, with zero
+  pending or failed jobs at the post-reboot check.
+
+Private local evidence references include SSM commands
+`0124beda-174e-422f-98bb-74112dd9f03b` (first import),
+`5d9eeb92-9e2c-4b1d-879d-319d98a90870` (repeat import),
+`42c25850-7758-4055-847f-9f19f19ba48a` (container replacement) and
+`7a172f07-7f1e-4683-8c14-eec7bec47b7b` (instance reboot).
+
+Server-specific backup and isolated recovery tooling is described in
+[SERVER_RECOVERY.md](SERVER_RECOVERY.md). It is prepared/tested separately from
+production execution.
+
+The first production backup completed at `20261030T222911Z`, in
+`.release/server-backups/20261030T222911Z-qs4vrz38` on EC2. Read-only verification
+confirmed valid checksums, directory mode 700, file modes 600, resumed application
+services and passing public HTTPS readiness. Its private transport archive was
+copied through an authenticated SSM tunnel to the local recovery checkout. The
+1,666,266-byte archive matched SHA-256
+`6eef9b8dd90810f01e20f492478bdf209fdfe681abc25f8c51278c695828d330`.
+The temporary SSM tunnel was terminated after download.
+
+The first restore attempt safely refused before creating target resources:
+Docker Desktop included null `OnBuild`/`Volumes` inspection fields that EC2's
+classic engine omitted. Filesystem layers, platform and all other image settings
+matched. The compatibility fix normalizes only those absent/null fields and
+accepts existing format-1 fingerprint representations; meaningful image changes
+remain rejected. The original backup/archive was not edited.
+
+The real off-instance archive then restored into local project
+`tabletop-recovery-stage11`, at `http://localhost:18081`. Readiness and direct
+checks verified the €29.00 order (fulfilled at backup time), administrator access,
+one inventory adjustment (SKU stock 8), two completed imports with one test SKU,
+original PNG and both WebPs, preserved APP_KEY and sent-delivery history.
+There were zero pending/failed jobs at that check. Only PostgreSQL, private
+Mailpit, web and the loopback preview relay were running; no worker/scheduler.
+The production image, settings and data volumes were unchanged by local restore.
+Manual browser inspection of the restored copy remains available. No permanent
+backup schedule exists. Stage 11 still requires compatible application rollback.
 Email currently goes to private Mailpit, not an external recipient. Current
 credit balance/expiry remains an account-console check before further spending.
 

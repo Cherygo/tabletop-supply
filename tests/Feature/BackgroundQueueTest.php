@@ -11,7 +11,6 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductImage;
 use App\Services\StoreMail;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -21,11 +20,13 @@ use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 use RuntimeException;
 use Tests\Support\CheckoutFixture;
+use Tests\Support\CommittedDatabase;
+use Tests\Support\RunsConcurrentWriters;
 use Tests\TestCase;
 
 class BackgroundQueueTest extends TestCase
 {
-    use CheckoutFixture, DatabaseMigrations;
+    use CheckoutFixture, CommittedDatabase, RunsConcurrentWriters;
 
     protected function setUp(): void
     {
@@ -113,26 +114,12 @@ class BackgroundQueueTest extends TestCase
     {
         $order = Order::factory()->create();
         $delivery = MailDelivery::create(['key' => 'order:'.$order->id, 'kind' => 'order', 'order_id' => $order->id]);
-        $first = $this->writer($delivery, true);
-        $this->assertSame("locked\n", fgets($first[1][1]));
-        $second = $this->writer($delivery, false);
-        foreach ([$first, $second] as [$process, $pipes]) {
-            $output = stream_get_contents($pipes[1]);
-            $errors = stream_get_contents($pipes[2]);
-            fclose($pipes[1]);
-            fclose($pipes[2]);
-            $this->assertSame(0, proc_close($process), $errors.$output);
-            $this->assertSame('sent', json_decode($output, true, flags: JSON_THROW_ON_ERROR)['status'], $errors);
-        }
+        $packet = ['operation' => 'send', 'delivery_id' => $delivery->id];
+        $first = $this->lockingWriter($packet, ['delivery', $delivery->id]);
+        $second = $this->competingWriter($packet, $first);
+        $this->assertSame('success', $this->writerResult($first)['result']);
+        $this->assertSame('success', $this->writerResult($second)['result']);
+        $this->assertSame('sent', $delivery->fresh()->status);
         $this->assertSame(1, $delivery->fresh()->attempts);
-    }
-
-    private function writer(MailDelivery $delivery, bool $hold): array
-    {
-        $process = proc_open([PHP_BINARY, base_path('tests/Support/background-writer.php')], [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes, base_path());
-        fwrite($pipes[0], json_encode(['connection' => config('database.connections.pgsql'), 'delivery_id' => $delivery->id, 'hold' => $hold], JSON_THROW_ON_ERROR));
-        fclose($pipes[0]);
-
-        return [$process, $pipes];
     }
 }

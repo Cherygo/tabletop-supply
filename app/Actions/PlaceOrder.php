@@ -37,16 +37,17 @@ class PlaceOrder
             }
             $variantIds = $items->pluck('product_variant_id');
             $variants = ProductVariant::whereIn('id', $variantIds)->orderBy('id')->lockForUpdate()->get()->keyBy('id');
-            $products = Product::whereIn('id', $variants->pluck('product_id'))->orderBy('id')->sharedLock()->get()->keyBy('id');
+            $products = Product::with('images')->whereIn('id', $variants->pluck('product_id'))->orderBy('id')->sharedLock()->get()->keyBy('id');
             foreach ($items as $item) {
                 $variant = $variants[$item->product_variant_id];
+                $item->setRelation('variant', $variant->setRelation('product', $products[$variant->product_id]));
                 if (! $variant->is_active || ! $products[$variant->product_id]->is_published || $variant->stock_quantity < $item->quantity) {
                     throw ValidationException::withMessages(['cart' => $products[$variant->product_id]->name.' is unavailable in that quantity. Return to your cart to update or remove it.']);
                 }
             }
             $subtotal = $items->sum(fn ($item) => $variants[$item->product_variant_id]->price_minor * $item->quantity);
             $coupon = app(CouponQuote::class)->forCode($context['coupon_code'] ?? null, $subtotal, lock: true);
-            if (! hash_equals($context['fingerprint'], CheckoutData::fingerprint(CartData::from($cart), $coupon))) {
+            if (! hash_equals($context['fingerprint'], CheckoutData::fingerprint(CartData::fromItems($items), $coupon))) {
                 throw ValidationException::withMessages(['cart' => 'Your cart or prices changed. Review the updated totals and try again.']);
             }
             if (($input['payment_outcome'] ?? 'approve') === 'decline') {
@@ -66,7 +67,7 @@ class PlaceOrder
             foreach ($items as $item) {
                 $variant = $variants[$item->product_variant_id];
                 $product = $products[$variant->product_id];
-                $image = $product->images()->first();
+                $image = $product->images->first();
                 $order->items()->create([
                     'product_variant_id' => $variant->id, 'product_name' => $product->name, 'variant_name' => $variant->name, 'sku' => $variant->sku,
                     'options' => $variant->options, 'image_path' => $image?->path, 'image_disk' => $image?->disk ?? 'catalogue',
