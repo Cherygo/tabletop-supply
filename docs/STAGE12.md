@@ -142,9 +142,22 @@ and refusal of a subsequent request. A tools-only read also verifies that the
 customer/upload/key survived the failed migration. Only its own generated resources are removed.
 Release CI runs this before exporting the tested application image.
 
+## Part 2: OIDC preparation and account gate
+
+The exact immutable repository identity, two scoped GitHub role policies, a
+restricted SSM document and a manual claims/read-only identity workflow are
+prepared. [AWS_OIDC_SETUP.md](AWS_OIDC_SETUP.md) explains the reviewed files,
+permissions, console steps and verification.
+
+Live inspection found an explicit managed-project organization deny on OIDC
+provider access. Cloud setup requires an owner decision about AWS account
+controls; no upgrade, provider, role or document has been created. Do not mark
+federation verified until actual role assumption passes. Claims-only inspection
+can run after merge without AWS changes. Nothing deploys from this workflow.
+
 ## Remaining parts
 
-2. GitHub OIDC and restricted AWS publishing/deployment permissions.
+2. Resolve the account gate, apply the prepared OIDC setup and verify both roles.
 3. Successful-main CI artifact selection, verification and ECR promotion.
 4. Manual GitHub workflow invoking the reviewed server operation through SSM.
 5. Workflow health/failure summaries and deliberate recovery handling.

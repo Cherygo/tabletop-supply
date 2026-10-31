@@ -142,8 +142,16 @@ the actual setup. The plan describes future work, not implemented features.
   mutation. An incomplete marker blocks further deploys/backups pending review;
   failures never reverse schema or automatically reopen old code. Local/CI
   rehearsal uses only generated test projects and controlled fixture migrations.
-  See `docs/STAGE12.md`. Nothing is installed on EC2 by this part; OIDC,
-  publishing and GitHub deployment workflow are not yet configured.
+  See `docs/STAGE12.md`. Nothing is installed on EC2 by this part.
+- Stage 12 part 2 prepares exact immutable GitHub OIDC trust, separate scoped
+  publisher/deployer roles, `TabletopSupply-Deploy` SSM document and a main-only
+  manual identity workflow (claims-only by default, optional STS/read checks).
+  GitHub subject prefix includes owner ID `146425661` and repo ID `1417564888`.
+  Live IAM authorization inspection confirms a managed-project SCP explicitly
+  denies OIDC provider access. See `docs/AWS_OIDC_SETUP.md`; do not assume a
+  missing role Allow, upgrade/activate account features, or introduce permanent
+  keys to bypass it. No cloud provider/role/document was created; actual federation
+  remains unverified. Publishing and deployment workflows are not configured.
 - One application and one PostgreSQL database per environment. Start with database-backed
   sessions, cache, and queues; local file storage and log mail need no AWS account.
 - `compose.yaml` provides PostgreSQL and optional Mailpit; PHP, the queue worker,

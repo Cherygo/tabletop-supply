@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "2.2",
+  "description": "Invoke only the reviewed Tabletop Supply deployment entrypoint; no arbitrary commands.",
+  "parameters": {
+    "Image": {
+      "type": "String",
+      "description": "Approved target ECR digest, published and verified before invocation",
+      "allowedPattern": "^988038089335\\.dkr\\.ecr\\.eu-north-1\\.amazonaws\\.com/tabletop-supply@sha256:[a-f0-9]{64}$",
+      "interpolationType": "ENV_VAR"
+    },
+    "Revision": {
+      "type": "String",
+      "description": "Full target source commit",
+      "allowedPattern": "^[a-f0-9]{40}$",
+      "interpolationType": "ENV_VAR"
+    },
+    "ExpectedCurrent": {
+      "type": "String",
+      "description": "Expected current ECR digest",
+      "allowedPattern": "^988038089335\\.dkr\\.ecr\\.eu-north-1\\.amazonaws\\.com/tabletop-supply@sha256:[a-f0-9]{64}$",
+      "interpolationType": "ENV_VAR"
+    },
+    "DeploymentId": {
+      "type": "String",
+      "description": "Unique deployment request ID",
+      "allowedPattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+      "interpolationType": "ENV_VAR"
+    }
+  },
+  "mainSteps": [
+    {
+      "action": "aws:runShellScript",
+      "name": "deployTabletopSupply",
+      "precondition": {"StringEquals": ["platformType", "Linux"]},
+      "inputs": {
+        "timeoutSeconds": "3600",
+        "runCommand": [
+          "set -eu",
+          ": \"${SSM_Image:?SSM Agent must support ENV_VAR interpolation}\"",
+          ": \"${SSM_Revision:?Missing Revision}\"",
+          ": \"${SSM_ExpectedCurrent:?Missing ExpectedCurrent}\"",
+          ": \"${SSM_DeploymentId:?Missing DeploymentId}\"",
+          "exec /usr/local/sbin/tabletop-supply-deploy --image \"$SSM_Image\" --revision \"$SSM_Revision\" --expect-current \"$SSM_ExpectedCurrent\" --deployment-id \"$SSM_DeploymentId\""
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+name: AWS identity check
+
+on:
+  workflow_dispatch:
+    inputs:
+      verify_aws_roles:
+        description: Assume the prepared roles and perform read-only checks after AWS setup
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  identity:
+    if: github.repository == 'Cherygo/tabletop-supply' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      VERIFY_AWS_ROLES: ${{ inputs.verify_aws_roles }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Inspect claims and optionally verify AWS roles without deployment
+        run: python3 scripts/ci/aws-identity.py

@@ -43,6 +43,7 @@ remains Vue/Inertia. AWS deployment is a future milestone.
 - [Stage 11 server configuration, HTTPS rehearsal and recovery plan](docs/STAGE11.md)
 - [Server backup and isolated recovery](docs/SERVER_RECOVERY.md)
 - [Stage 12 reusable server deployment command](docs/STAGE12.md)
+- [GitHub OIDC roles, identity checks and AWS account gate](docs/AWS_OIDC_SETUP.md)
 
 ## Design explorations
 
@@ -475,3 +476,8 @@ application replacement, HTTPS readiness and private failure records. Its
 isolated local/CI rehearsal covers successful deployment, repeat requests and a
 failing migration. It has not been installed on EC2; OIDC, ECR promotion and the
 GitHub deployment workflow remain later parts. See [Stage 12](docs/STAGE12.md).
+
+Part 2 prepares scoped GitHub OIDC trust/roles and a manual identity-only
+workflow. Live AWS organization restrictions currently block OIDC provider
+access; no federation or cloud changes are claimed. See the
+[guided setup and account decision](docs/AWS_OIDC_SETUP.md) before applying anything.

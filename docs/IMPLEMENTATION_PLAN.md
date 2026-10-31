@@ -271,6 +271,12 @@ maintenance blocks new operations pending review. No cloud files or permissions
 are changed by this part. See [STAGE12.md](STAGE12.md) for the command, failure
 boundaries and remaining OIDC/artifact/workflow work.
 
+Part 2 prepares immutable-subject OIDC trust, separate scoped roles, a restricted
+SSM operation and manual claims/read-only identity checks. An observed
+managed-project organization policy denies OIDC access; account changes need
+an owner decision before manual setup and actual role verification. See
+[AWS_OIDC_SETUP.md](AWS_OIDC_SETUP.md). Federation is not yet verified.
+
 ## After the first working AWS deployment
 
 Add these as separate exercises, one at a time:

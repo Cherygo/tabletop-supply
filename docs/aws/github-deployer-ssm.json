@@ -1,0 +1,41 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "OnlyTheReviewedOperationOnTheDemoInstance",
+      "Effect": "Allow",
+      "Action": "ssm:SendCommand",
+      "Resource": [
+        "arn:aws:ssm:eu-north-1:988038089335:document/TabletopSupply-Deploy",
+        "arn:aws:ec2:eu-north-1:988038089335:instance/i-0cbc6b61ba83481fc"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-north-1"
+        }
+      }
+    },
+    {
+      "Sid": "VerifyTheReviewedDocument",
+      "Effect": "Allow",
+      "Action": ["ssm:DescribeDocument", "ssm:GetDocument"],
+      "Resource": "arn:aws:ssm:eu-north-1:988038089335:document/TabletopSupply-Deploy",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-north-1"
+        }
+      }
+    },
+    {
+      "Sid": "ReadCommandResultsInStockholm",
+      "Effect": "Allow",
+      "Action": "ssm:GetCommandInvocation",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-north-1"
+        }
+      }
+    }
+  ]
+}
