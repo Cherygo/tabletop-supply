@@ -1,5 +1,8 @@
 # Stage 11 — first cloud release
 
+This is the historical Stage 11 record. The subsequent current deployment is
+`b6d4c99`, recorded in [Stage 12](STAGE12.md#verified-cloud-release--6-november-2026).
+
 ## Part 1: prepared configuration, no cloud deployment
 
 Part 1 was prepared 28 October 2026 without provisioning resources. The user

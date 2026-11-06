@@ -263,6 +263,12 @@ Record the deployed commit and retain the previous image for rollback.
 **Complete when:** a selected release deploys through GitHub Actions, and a failed
 release is detected with a documented recovery path.
 
+**Revised completion criterion after the Free Plan decision:** a human-triggered
+local release uses a successful main CI artifact, verified immutable ECR image
+and guarded SSM deployment, with current-state/failure reporting and exercised
+recovery boundaries. GitHub-hosted deployment/OIDC are deferred rather than
+required for this revised stage.
+
 Part 1 implements the reusable server command and isolated deployment/failure
 rehearsal. It validates cached digest/revision and current state, takes a verified
 backup under the host lock, migrates once, replaces application processes and
@@ -275,9 +281,12 @@ The user subsequently chose to keep the managed AWS Free Plan. GitHub OIDC and
 hosted AWS deployment are deferred (draft PR #13). Step 3 is implemented as a
 local artifact-verification/ECR-publishing command using the existing human login.
 Real scoped publication for main `b6d4c99` was verified on 6 November 2026.
-The guarded [server-tool installer](SERVER_TOOLS.md) is prepared and tested;
-remaining work is guided installation, local SSM invocation,
-release summaries and an end-to-end manual release. See [LOCAL_RELEASE.md](LOCAL_RELEASE.md).
+The guarded [server-tool installer](SERVER_TOOLS.md) was exercised on EC2, followed
+by a user-triggered SSM deployment and independently verified shopping/email.
+[Release summaries/recovery decisions](RELEASE_STATUS.md) are implemented and
+live read-only inspection passed. Final live repeat/stale-request checks and
+the final pushed-commit CI remain before stage completion. See
+[STAGE12.md](STAGE12.md) and [LOCAL_RELEASE.md](LOCAL_RELEASE.md).
 
 ## After the first working AWS deployment
 

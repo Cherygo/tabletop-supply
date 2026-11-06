@@ -45,6 +45,7 @@ remains Vue/Inertia. AWS deployment is a future milestone.
 - [Stage 12 reusable server deployment command](docs/STAGE12.md)
 - [Local CI-image selection and ECR publication](docs/LOCAL_RELEASE.md)
 - [Guided server-tool installation](docs/SERVER_TOOLS.md)
+- [Release status and recovery decisions](docs/RELEASE_STATUS.md)
 
 ## Design explorations
 
@@ -464,7 +465,7 @@ is now live at https://tabletop-13-62-106-196.sslip.io (fictional products and
 simulated checkout). Public HTTPS/readiness, cloud shopping/admin, queued
 email/WebP, repeat imports, restart persistence, a real off-instance backup
 restore and an actual maintenance-only image rollback are verified. The deployed
-image is now `eb9b289`, including Punchboard and the authentication-history fix.
+image at Stage 11 completion was `eb9b289`, including Punchboard and the authentication-history fix.
 The user confirmed shopping and sign-out/browser Back privacy checks on that
 release; its new order and one queued confirmation were independently verified. See
 `docs/STAGE11.md` for exact release identity, resource inventory and limits.
@@ -475,11 +476,19 @@ Stage 12 part 1 implements a reusable, locked server deployment command with a
 verified backup, cached-digest/current-image checks, serialized migration,
 application replacement, HTTPS readiness and private failure records. Its
 isolated local/CI rehearsal covers successful deployment, repeat requests and a
-failing migration. It has not been installed on EC2; OIDC, ECR promotion and the
-GitHub deployment workflow remain later parts. See [Stage 12](docs/STAGE12.md).
+failing migration. The reviewed tools are now installed on EC2 and a separate
+user-triggered SSM request deployed tested main `b6d4c99`; see
+[Stage 12](docs/STAGE12.md) for current digest, backup and cloud verification.
+GitHub-hosted deployment/OIDC remain deferred.
 
 The user chose to keep the AWS Free Plan; GitHub OIDC/deployment preparation is
 deferred in draft PR #13. The revised step 3 provides local `prepare`/`publish`
 commands using the existing human login and scoped publisher role. Preparation
 verifies a successful main CI artifact without AWS calls; publication explicitly
 pushes only that image to ECR, without deploying EC2. See [LOCAL_RELEASE.md](docs/LOCAL_RELEASE.md).
+
+`scripts/release/status.py --deployment-id ID --command SSM_ID --verify-backup`
+uses human-authenticated, read-only SSM inspection to compare the journal with
+actual image/process/readiness/HTTPS and backup evidence. Its local summary
+distinguishes busy, refused, interrupted, unhealthy and superseded releases;
+it never repairs or retries a deployment. See [RELEASE_STATUS.md](docs/RELEASE_STATUS.md).

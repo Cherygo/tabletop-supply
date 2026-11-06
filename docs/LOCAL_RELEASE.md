@@ -127,9 +127,9 @@ Receipts are operational records, not substitutes for fresh verification.
 
 These checks establish selected CI/image identity, not vulnerability absence or
 database compatibility. They do not bypass AWS project policies or install the
-Stage 12 server command. [Server-tool installation](SERVER_TOOLS.md) is a separate
-guided operation. Server invocation, combined release
-summaries and the final cloud exercise remain later work.
+Stage 12 server command. [Server-tool installation](SERVER_TOOLS.md) and deployment
+are separate guided operations. Use [release status](RELEASE_STATUS.md) to inspect
+the original SSM result and actual current release without retrying deployment.
 
 ## Verified cloud publication
 
@@ -140,7 +140,8 @@ registry digest `sha256:efb254e68dca02746ecd801048cdc9622770f30fea062d9c85301a95
 and CI configuration digest
 `sha256:2e0970fed0375201d97601335f44313734964066302eb7db1df720c4d74f86f8`.
 Preparation and real scoped publication are now exercised. No EC2 deployment was
-performed by that operation; the live Stage 11 image remains unchanged.
+performed by publication itself. A later user-triggered SSM request deployed
+this digest; see [the cloud release record](STAGE12.md#verified-cloud-release--6-november-2026).
 
 ## Verification
 
@@ -152,8 +153,9 @@ Offline tests cover run/job/artifact selection, ancestry/expiry, ZIP/cache and
 metadata rejection, wrong AWS identity, mutable/conflicting tags, matching-tag
 repeats, pinned publication and temporary-auth cleanup after a push failure.
 Registry writes are mocked in tests. Real preparation can be exercised against
-a retained main artifact without any AWS call; actual publication is a later
-guided user action, not claimed by passing these tests.
+a retained main artifact without any AWS call. Real scoped publication was
+subsequently exercised as recorded above; passing mocked tests alone does not
+prove publication.
 
 References: [GitHub artifact API](https://docs.github.com/en/rest/actions/artifacts),
 [ECR tag immutability](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html),

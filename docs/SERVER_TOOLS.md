@@ -110,6 +110,19 @@ Repeating a successful request verifies the installed files and configuration
 without rewriting helpers or duplicating backups. A changed/reused ID or
 superseded installation is refused.
 
+## Verified installation
+
+On 6 November 2026 the user submitted command
+`c1aec788-5ada-45be-a5ef-36c9259213cb`, which returned `installed` for helper
+source `b6d4c99`. The installation engine came from merged PR #15 (`e23c43e`);
+its post-merge main CI run `42244612558` also passed.
+
+Independent read-only command `5bbfd991-dbec-4256-b9c1-87f81dc86d69` matched all
+seven source/configuration file hashes, successful record, absent marker, mode
+600 settings and healthy existing containers/HTTPS on the unchanged `eb9b289`
+application image. A separate, later user-triggered request deployed `b6d4c99`;
+see [STAGE12.md](STAGE12.md). Installation itself did not replace the application.
+
 ## Failure and interruption
 
 Private records and original helpers live under

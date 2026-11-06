@@ -2,21 +2,22 @@
 
 ## Part 1: reusable server command
 
-`scripts/server/deploy.py` implements the server side of deployment. This part
-adds local/CI verification only. It does not install files on EC2, publish or pull
-an image, create AWS permissions or add a GitHub deployment workflow. The live
-release remains the one recorded in [STAGE11.md](STAGE11.md).
+`scripts/server/deploy.py` implements the server side of deployment. The first
+part originally added local/CI verification only. It was subsequently installed
+and exercised on EC2 through the guided human-triggered release recorded below.
+The resource inventory remains in [STAGE11.md](STAGE11.md).
 
-Later parts connect GitHub OIDC, verify/promote a successful main-branch CI
-artifact into ECR, and invoke this command through a restricted SSM operation.
+The revised route verifies/promotes a successful main CI artifact into ECR and
+invokes this command using the existing human-authenticated SSM access. GitHub
+OIDC is deferred under the retained Free Plan.
 An operator must approve the source/artifact before invoking the command: cached
 digest/revision checks alone do not prove that CI passed or that code is safe.
 
 ### Invocation after reviewed installation
 
-The existing server needs the reviewed `deploy.py`, `recovery.py`, `config.py`,
-`compose.server.yaml` and proxy configuration together. This step has not installed
-them. After the later guided installation, the command shape is:
+The existing server has the reviewed `deploy.py`, `recovery.py`, `config.py`,
+`compose.server.yaml` and proxy configuration together; installation was verified
+on 6 November 2026. The command shape is:
 
 ```sh
 cd /opt/tabletop-supply
@@ -155,15 +156,59 @@ main CI artifact, verify its GitHub ZIP digest and image identity, and publish
 through the existing scoped human-login profile. `prepare` makes no AWS calls;
 `publish` explicitly changes ECR only. It does not deploy EC2 or require OIDC.
 
+## Verified cloud release — 6 November 2026
+
+| Item | Verified value |
+| --- | --- |
+| Main source / CI run | `b6d4c990d6ce26f94732bd8d298c53652f0c3346` / [42238677797](https://github.com/Cherygo/tabletop-supply/actions/runs/42238677797) |
+| Current ECR digest | `sha256:efb254e68dca02746ecd801048cdc9622770f30fea062d9c85301a95739a7519` |
+| Portable CI configuration digest | `sha256:2e0970fed0375201d97601335f44313734964066302eb7db1df720c4d74f86f8` |
+| Previous fixed ECR digest | `sha256:1d7be3bcb33ecfd193cae758d36abb1dbf4fd1a94ce4851ce06114f3ce924ebf` (`eb9b289`) |
+| Deployment ID | `release-42238677797-attempt-1` |
+| User-submitted SSM command | `ff2f819c-ce5a-467c-b0f5-2bb0e51130d7` — Success |
+| Independent read-only verification | `3f2614b6-b2d1-4bb1-8ca5-6d8418c0ea19` — Success |
+| Verified private on-instance backup | `/opt/tabletop-supply/.release/server-backups/20261106T155323Z-fige8m_q` |
+
+The user triggered the prepared SSM request locally using the existing human
+profile. EC2 pulled the exact digest using its runtime role and temporary Docker
+credentials. The deployment entered maintenance, took/verified a private backup,
+changed only the image setting, ran the serialized migration command, replaced
+web/worker/scheduler and reopened the proxy after HTTPS checks. Migration output
+confirmed nothing was pending. No schema rollback, seeding, restore or data-volume
+replacement occurred. This operation had a brief maintenance outage.
+
+Independent verification matched all three application processes to the tested
+revision/digest, checked named volume mounts, reverified the backup, compared
+current settings byte-for-byte to the saved settings with only `RELEASE_IMAGE`
+replaced, and checked mode 600. The success journal was complete, the marker was
+absent, current/previous records matched and the exact temporary auth directory
+was removed. PostgreSQL/Mailpit containers were retained. Raw records/logs and
+backups remain private under ignored `.release/` paths.
+
+The user placed `TS-3RB8PROHYHQM`, confirmed its email and marked it fulfilled in
+admin. Read-only SSM check `b4802c9b-9445-43a5-94d9-408fb9adb91c` independently
+verified fulfilled status, one order email sent in one attempt, one matching
+Mailpit capture and zero pending/failed jobs. The user reported that signed-out
+Back navigation showed sign-in without order details, while retaining the order
+reference in the address bar. Redirect/address cleanup is assigned to another
+agent and is outside Stage 12; no authentication/UI change is made here.
+
+The backup above remains on-instance; no off-instance copy of this new backup or
+scheduled backup/retention automation is claimed. The earlier Stage 11 actual
+off-instance restore remains recorded separately.
+
 ## Remaining parts under the revised manual-release approach
 
 2. Deferred: GitHub OIDC access; keep the Free Plan and existing human login.
 3. Complete: local successful-main preparation/publication, exercised on run
    `42238677797`; the ECR digest/configuration were independently verified.
-4. [Guarded server-tool installation](SERVER_TOOLS.md) is prepared and tested;
-   guided installation and local human-authenticated SSM deployment invocation remain.
-5. Local release health/failure summaries and deliberate recovery handling.
-6. Guided end-to-end manual cloud release, failure exercises and final runbook.
+4. Complete: [guarded installation](SERVER_TOOLS.md) and user-triggered local
+   SSM invocation deployed the selected image; independent checks passed.
+5. [Status summaries and recovery decisions](RELEASE_STATUS.md) are implemented,
+   tested offline and exercised read-only against EC2. No automatic repair occurs.
+6. Happy-path cloud release/shopping/email are verified. Final live repeat/stale
+   guard checks and final pushed-commit CI remain before stage completion;
+   migration failure/recovery gates run in disposable release CI.
 
 Docker's [`compose up` reference](https://docs.docker.com/reference/cli/docker/compose/up/)
 documents recreation/wait/pull behavior; Python's

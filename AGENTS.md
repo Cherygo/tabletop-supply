@@ -123,8 +123,9 @@ the actual setup. The plan describes future work, not implemented features.
   no image is pushed and no public certificate is issued by this step.
 - Stage 11 manual cloud deployment is live at
   `https://tabletop-13-62-106-196.sslip.io` on EC2 `i-0cbc6b61ba83481fc`.
-  Current ECR image source is `eb9b289`, including Punchboard and the auth-history
-  privacy fix; exact digest/resource inventory is in `docs/STAGE11.md`. Cloud
+  Stage 11 ended on `eb9b289`, including Punchboard and the auth-history
+  privacy fix; the subsequent current Stage 12 source is `b6d4c99`, with exact
+  digest/evidence in `docs/STAGE12.md` and resource inventory in `docs/STAGE11.md`. Cloud
   shopping/admin, queued mail/WebP, repeat imports, instance restart, real
   off-instance isolated restore and compatible image rollback are verified.
   The rollback used `b850c72b` only with the public proxy stopped, before deploying
@@ -142,8 +143,8 @@ the actual setup. The plan describes future work, not implemented features.
   mutation. An incomplete marker blocks further deploys/backups pending review;
   failures never reverse schema or automatically reopen old code. Local/CI
   rehearsal uses only generated test projects and controlled fixture migrations.
-  See `docs/STAGE12.md`. Nothing is installed on EC2 by this part; OIDC,
-  publishing and GitHub deployment workflow are not yet configured.
+  See `docs/STAGE12.md`. Installation and the user-triggered SSM cloud deployment
+  were subsequently verified on 6 November 2026. GitHub-hosted deployment is deferred.
 - The user chose to retain the AWS Free Plan and manual releases. GitHub OIDC and
   hosted deployment are deferred; PR #13 is draft preparation, not merged.
   Do not upgrade/activate advanced features or introduce permanent credentials.
@@ -154,8 +155,17 @@ the actual setup. The plan describes future work, not implemented features.
   `docs/LOCAL_RELEASE.md`. `prepare-server-tools.py` generates a bounded SSM
   installation request without AWS calls. Its guarded installer checks existing
   configuration, preserves original helpers/settings, shares the project lock
-  and blocks incomplete operations. See `docs/SERVER_TOOLS.md`; actual guided
-  installation and local SSM deployment orchestration remain later work.
+  and blocks incomplete operations. Guided installation and deployment succeeded;
+  see `docs/SERVER_TOOLS.md` and `docs/STAGE12.md`. The user confirmed fulfilled
+  order `TS-3RB8PROHYHQM`; one sent email/capture and empty queues were verified.
+- `scripts/release/status.py` submits a read-only inspection through the existing
+  human profile and saves a private local summary. It checks the actual release,
+  journal/marker, processes, volumes, readiness/HTTPS and optionally the backup;
+  SSM success alone is insufficient. Busy/pending/refused/interrupted/superseded
+  states never trigger repair, service replacement or schema rollback. See
+  `docs/RELEASE_STATUS.md`. Live repeat/stale guard checks and final CI remain.
+  The user assigned signed-out URL/address cleanup to another agent; do not
+  change authentication or frontend behavior as part of Stage 12.
 - One application and one PostgreSQL database per environment. Start with database-backed
   sessions, cache, and queues; local file storage and log mail need no AWS account.
 - `compose.yaml` provides PostgreSQL and optional Mailpit; PHP, the queue worker,
