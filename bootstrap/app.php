@@ -2,12 +2,15 @@
 
 use App\Http\Controllers\ReadinessController;
 use App\Http\Middleware\HandleInertiaRequests;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\EncryptHistoryMiddleware;
+use Inertia\Inertia;
+use Symfony\Component\HttpFoundation\Response;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -25,6 +28,17 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo(fn () => route('account'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->respond(function (Response $response, Throwable $exception, Request $request): Response {
+            if ($exception instanceof AuthenticationException && $request->isMethod('GET') && $request->header('X-Inertia') && $response->isRedirect()) {
+                // A repeated sign-in response can leave a stale protected URL in Inertia history.
+                // Reload this entry so Laravel's document redirect replaces it with /login
+                // without adding another history entry or losing the intended destination.
+                return Inertia::location($request->fullUrl());
+            }
+
+            return $response;
+        });
+
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );

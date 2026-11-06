@@ -154,13 +154,17 @@ Use `/register` to create a fictional demo account, `/login` to sign in,
 `/account` to inspect it and sign out, and `/cart` to inspect your selections.
 No account is pre-seeded. Passwords require at least 8 characters, a letter,
 and a number. Emails are normalized to lowercase with a PostgreSQL unique index;
-login/reset requests are rate-limited. Authentication uses Laravel's session
-guard and password broker rather than adding a separate API authentication stack.
+login/reset requests are rate-limited. Registration has a separate ten-attempt
+per-minute IP counter, so other guest actions do not consume its allowance.
+Authentication uses Laravel's session guard and password broker rather than adding a separate API authentication stack.
 Login, registration and password-reset routes redirect signed-in users to their
 account for both full-page requests and Inertia links. Successful registration,
 login and logout also invalidate encrypted Inertia history, so browser Back
 rechecks the server instead of restoring a form or account page from the previous
-authentication state.
+authentication state. Expired Inertia visits use a full sign-in navigation, keeping
+`/login` in the address bar even after repeated Back presses through stale receipt
+entries. The intended destination is retained for the next successful login;
+visited URLs can still exist in the browser’s history.
 Implementation follows the official [session authentication](https://github.com/laravel/docs/blob/13.x/authentication.md)
 and [password reset](https://github.com/laravel/docs/blob/13.x/passwords.md) documentation.
 
