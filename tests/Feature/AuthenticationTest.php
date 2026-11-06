@@ -55,6 +55,23 @@ class AuthenticationTest extends TestCase
         $this->get(route('cart.index'))->assertViewHas('page', fn (array $page) => $page['clearHistory'] && $page['encryptHistory']);
     }
 
+    public function test_registration_has_its_own_ten_attempt_limit_after_other_guest_requests(): void
+    {
+        $this->withServerVariables(['REMOTE_ADDR' => '192.0.2.17']);
+
+        for ($attempt = 0; $attempt < 10; $attempt++) {
+            $this->post(route('login.store'), ['email' => 'registration-limit@example.test', 'password' => 'incorrect'])
+                ->assertRedirect();
+        }
+
+        for ($attempt = 0; $attempt < 10; $attempt++) {
+            $this->post(route('register.store'), [])->assertRedirect()->assertSessionHasErrors('email');
+        }
+
+        $this->post(route('register.store'), [])->assertTooManyRequests();
+        $this->assertDatabaseCount('users', 0);
+    }
+
     public function test_wrong_credentials_do_not_authenticate_and_are_rate_limited(): void
     {
         $email = 'wrong@example.test';
