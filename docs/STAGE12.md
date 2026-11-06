@@ -142,13 +142,27 @@ and refusal of a subsequent request. A tools-only read also verifies that the
 customer/upload/key survived the failed migration. Only its own generated resources are removed.
 Release CI runs this before exporting the tested application image.
 
-## Remaining parts
+## Free Plan direction and step 3
 
-2. GitHub OIDC and restricted AWS publishing/deployment permissions.
-3. Successful-main CI artifact selection, verification and ECR promotion.
-4. Manual GitHub workflow invoking the reviewed server operation through SSM.
-5. Workflow health/failure summaries and deliberate recovery handling.
-6. Guided end-to-end cloud deployment, failure exercises and final runbook.
+The user chose to keep the managed AWS Free Plan on 31 October 2026. GitHub OIDC
+and the GitHub-hosted AWS deployment route are deferred; preparation remains in
+draft PR #13 and is not merged. Do not upgrade or activate advanced account
+features. This is an observed restriction of the current managed project, not a
+general statement that CD is a paid-only concept.
+
+Step 3 now uses [the local release command](LOCAL_RELEASE.md) to select a green
+main CI artifact, verify its GitHub ZIP digest and image identity, and publish
+through the existing scoped human-login profile. `prepare` makes no AWS calls;
+`publish` explicitly changes ECR only. It does not deploy EC2 or require OIDC.
+
+## Remaining parts under the revised manual-release approach
+
+2. Deferred: GitHub OIDC access; keep the Free Plan and existing human login.
+3. Local successful-main artifact preparation/publication command; actual guided
+   publishing remains to be exercised after review.
+4. Install the reviewed server command and invoke it through local human-authenticated SSM.
+5. Local release health/failure summaries and deliberate recovery handling.
+6. Guided end-to-end manual cloud release, failure exercises and final runbook.
 
 Docker's [`compose up` reference](https://docs.docker.com/reference/cli/docker/compose/up/)
 documents recreation/wait/pull behavior; Python's

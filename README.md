@@ -43,6 +43,7 @@ remains Vue/Inertia. AWS deployment is a future milestone.
 - [Stage 11 server configuration, HTTPS rehearsal and recovery plan](docs/STAGE11.md)
 - [Server backup and isolated recovery](docs/SERVER_RECOVERY.md)
 - [Stage 12 reusable server deployment command](docs/STAGE12.md)
+- [Local CI-image selection and ECR publication](docs/LOCAL_RELEASE.md)
 
 ## Design explorations
 
@@ -475,3 +476,9 @@ application replacement, HTTPS readiness and private failure records. Its
 isolated local/CI rehearsal covers successful deployment, repeat requests and a
 failing migration. It has not been installed on EC2; OIDC, ECR promotion and the
 GitHub deployment workflow remain later parts. See [Stage 12](docs/STAGE12.md).
+
+The user chose to keep the AWS Free Plan; GitHub OIDC/deployment preparation is
+deferred in draft PR #13. The revised step 3 provides local `prepare`/`publish`
+commands using the existing human login and scoped publisher role. Preparation
+verifies a successful main CI artifact without AWS calls; publication explicitly
+pushes only that image to ECR, without deploying EC2. See [LOCAL_RELEASE.md](docs/LOCAL_RELEASE.md).

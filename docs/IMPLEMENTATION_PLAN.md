@@ -271,6 +271,12 @@ maintenance blocks new operations pending review. No cloud files or permissions
 are changed by this part. See [STAGE12.md](STAGE12.md) for the command, failure
 boundaries and remaining OIDC/artifact/workflow work.
 
+The user subsequently chose to keep the managed AWS Free Plan. GitHub OIDC and
+hosted AWS deployment are deferred (draft PR #13). Step 3 is implemented as a
+local artifact-verification/ECR-publishing command using the existing human login.
+Remaining work is guided server-tool installation, local SSM invocation,
+release summaries and an end-to-end manual release. See [LOCAL_RELEASE.md](LOCAL_RELEASE.md).
+
 ## After the first working AWS deployment
 
 Add these as separate exercises, one at a time:
