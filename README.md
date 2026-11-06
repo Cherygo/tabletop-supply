@@ -44,6 +44,7 @@ remains Vue/Inertia. AWS deployment is a future milestone.
 - [Server backup and isolated recovery](docs/SERVER_RECOVERY.md)
 - [Stage 12 reusable server deployment command](docs/STAGE12.md)
 - [Local CI-image selection and ECR publication](docs/LOCAL_RELEASE.md)
+- [Guided server-tool installation](docs/SERVER_TOOLS.md)
 
 ## Design explorations
 

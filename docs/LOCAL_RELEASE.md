@@ -127,8 +127,20 @@ Receipts are operational records, not substitutes for fresh verification.
 
 These checks establish selected CI/image identity, not vulnerability absence or
 database compatibility. They do not bypass AWS project policies or install the
-Stage 12 server command. Manual server installation/invocation, combined release
+Stage 12 server command. [Server-tool installation](SERVER_TOOLS.md) is a separate
+guided operation. Server invocation, combined release
 summaries and the final cloud exercise remain later work.
+
+## Verified cloud publication
+
+On 6 November 2026 the user published the tested main image for run `42238677797`,
+attempt 1, source `b6d4c990d6ce26f94732bd8d298c53652f0c3346`.
+Read-only ECR verification independently matched the immutable full-commit tag to
+registry digest `sha256:efb254e68dca02746ecd801048cdc9622770f30fea062d9c85301a95739a7519`
+and CI configuration digest
+`sha256:2e0970fed0375201d97601335f44313734964066302eb7db1df720c4d74f86f8`.
+Preparation and real scoped publication are now exercised. No EC2 deployment was
+performed by that operation; the live Stage 11 image remains unchanged.
 
 ## Verification
 

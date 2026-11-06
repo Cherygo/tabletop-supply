@@ -274,7 +274,9 @@ boundaries and remaining OIDC/artifact/workflow work.
 The user subsequently chose to keep the managed AWS Free Plan. GitHub OIDC and
 hosted AWS deployment are deferred (draft PR #13). Step 3 is implemented as a
 local artifact-verification/ECR-publishing command using the existing human login.
-Remaining work is guided server-tool installation, local SSM invocation,
+Real scoped publication for main `b6d4c99` was verified on 6 November 2026.
+The guarded [server-tool installer](SERVER_TOOLS.md) is prepared and tested;
+remaining work is guided installation, local SSM invocation,
 release summaries and an end-to-end manual release. See [LOCAL_RELEASE.md](LOCAL_RELEASE.md).
 
 ## After the first working AWS deployment

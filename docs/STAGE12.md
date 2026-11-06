@@ -158,9 +158,10 @@ through the existing scoped human-login profile. `prepare` makes no AWS calls;
 ## Remaining parts under the revised manual-release approach
 
 2. Deferred: GitHub OIDC access; keep the Free Plan and existing human login.
-3. Local successful-main artifact preparation/publication command; actual guided
-   publishing remains to be exercised after review.
-4. Install the reviewed server command and invoke it through local human-authenticated SSM.
+3. Complete: local successful-main preparation/publication, exercised on run
+   `42238677797`; the ECR digest/configuration were independently verified.
+4. [Guarded server-tool installation](SERVER_TOOLS.md) is prepared and tested;
+   guided installation and local human-authenticated SSM deployment invocation remain.
 5. Local release health/failure summaries and deliberate recovery handling.
 6. Guided end-to-end manual cloud release, failure exercises and final runbook.
 
