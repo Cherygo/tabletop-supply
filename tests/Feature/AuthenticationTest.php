@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Order;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -72,6 +73,38 @@ class AuthenticationTest extends TestCase
         $user = User::factory()->create(['password' => 'tabletop-demo123']);
         $this->get(route('account'))->assertRedirect(route('login'));
         $this->post(route('login.store'), ['email' => $user->email, 'password' => 'tabletop-demo123'])->assertRedirect(route('account'));
+    }
+
+    public function test_expired_inertia_visits_navigate_to_login_and_keep_the_intended_receipt(): void
+    {
+        $user = User::factory()->create(['password' => 'demo1234']);
+        $order = Order::factory()->for($user)->create();
+        $receipt = route('orders.show', $order);
+
+        $this->withHeaders(['X-Inertia' => 'true', 'Accept' => 'text/html'])
+            ->get($receipt)
+            ->assertStatus(409)
+            ->assertHeader('X-Inertia-Location', $receipt)
+            ->assertSessionHas('url.intended', $receipt);
+
+        $this->flushHeaders();
+        $this->post(route('login.store'), ['email' => $user->email, 'password' => 'demo1234'])
+            ->assertRedirect($receipt);
+    }
+
+    public function test_expired_inertia_posts_keep_the_normal_login_redirect(): void
+    {
+        $this->withHeaders(['X-Inertia' => 'true', 'Accept' => 'text/html'])
+            ->post(route('logout'))
+            ->assertRedirect(route('login'))
+            ->assertHeaderMissing('X-Inertia-Location');
+    }
+
+    public function test_expired_inertia_json_requests_still_receive_an_unauthenticated_response(): void
+    {
+        $this->withHeaders(['X-Inertia' => 'true'])->getJson(route('account'))
+            ->assertUnauthorized()
+            ->assertHeaderMissing('X-Inertia-Location');
     }
 
     public function test_logout_clears_the_session_and_authenticated_users_skip_guest_forms(): void

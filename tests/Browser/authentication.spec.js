@@ -66,7 +66,8 @@ for (const transition of ['registration', 'login']) {
         await page.getByRole('button', { name: 'Sign out', exact: true }).click();
         await expect(page).toHaveURL(/\/$/);
         const logoutRedirect = page.waitForResponse(response => new URL(response.url()).pathname === '/account'
-            && response.status() === 302);
+            && response.status() === 409
+            && response.headers()['x-inertia-location'] === new URL('/account', page.url()).href);
         await page.goBack();
         await logoutRedirect;
         await expect(page).toHaveURL(/\/login$/);

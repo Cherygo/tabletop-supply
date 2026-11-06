@@ -17,7 +17,8 @@ test('browse, choose a variant, merge a guest cart, and place a demo order', asy
     await expect(page.getByRole('heading', { name: 'Sign in', exact: true })).toBeVisible();
     await page.getByRole('link', { name: 'Create an account', exact: true }).click();
     await page.getByLabel('Name', { exact: true }).fill('Browser Demo');
-    await page.getByLabel('Email', { exact: true }).fill(`browser-${testInfo.project.name}-${Date.now()}@example.test`);
+    const email = `browser-${testInfo.project.name}-${Date.now()}@example.test`;
+    await page.getByLabel('Email', { exact: true }).fill(email);
     await page.getByLabel('Password', { exact: true }).fill('demo1234');
     await page.getByLabel('Confirm password', { exact: true }).fill('demo1234');
     await page.getByRole('button', { name: 'Create an account', exact: true }).click();
@@ -27,6 +28,31 @@ test('browse, choose a variant, merge a guest cart, and place a demo order', asy
     await page.getByRole('button', { name: /place demo order/i }).click();
     await expect(page).toHaveURL(/\/orders\/TS-/);
     await expect(page.getByRole('link', { name: 'Cart, 0 items', exact: true })).toBeVisible();
+    const receiptUrl = page.url();
+    if (testInfo.project.name === 'mobile') {
+        await page.getByRole('button', { name: 'Open navigation', exact: true }).click();
+    }
+    await page.getByRole('link', { name: 'Account', exact: true }).filter({ visible: true }).click();
+    await page.getByRole('button', { name: 'Sign out', exact: true }).click();
+    await expect(page).toHaveURL(/\/$/);
+
+    // Both Inertia revalidation and document history must land visibly on /login.
+    for (const pathname of ['/account', new URL(receiptUrl).pathname]) {
+        const redirect = page.waitForResponse(response => new URL(response.url()).pathname === pathname
+            && [302, 409].includes(response.status()));
+        await page.goBack();
+        await redirect;
+        await expect(page).toHaveURL(/\/login$/);
+        await expect(page.getByRole('heading', { name: 'Sign in', exact: true })).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Your demo order', exact: true })).toHaveCount(0);
+    }
+
+    // Keep the intended receipt so signing back in returns to the original order.
+    await page.getByLabel('Email', { exact: true }).fill(email);
+    await page.getByLabel('Password', { exact: true }).fill('demo1234');
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+    await expect(page).toHaveURL(receiptUrl);
+    await expect(page.getByRole('heading', { name: 'Your demo order', exact: true })).toBeVisible();
     await page.goto('/cart');
     await expect(page.getByText('Your cart is empty.', { exact: true })).toBeVisible();
     await page.goto('/products/obsidian-dice-set');
