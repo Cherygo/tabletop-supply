@@ -451,7 +451,7 @@ private backups across replacements. See [the Stage 8 runbook](docs/STAGE8.md)
 for configuration, backup/isolated restore, image rollback and verification limits.
 This is a local HTTP rehearsal; it is not exposed publicly or deployed to AWS.
 
-## Next milestone
+## Delivery status
 
 Stages 1–7 provide the storefront, catalogue, accounts/carts, simulated checkout,
 protected administration, kits, percentage coupons, queued mail/restock alerts,
@@ -492,3 +492,12 @@ uses human-authenticated, read-only SSM inspection to compare the journal with
 actual image/process/readiness/HTTPS and backup evidence. Its local summary
 distinguishes busy, refused, interrupted, unhealthy and superseded releases;
 it never repairs or retries a deployment. See [RELEASE_STATUS.md](docs/RELEASE_STATUS.md).
+
+The final live guard exercise passed on 6 November 2026: repeating the successful
+deployment caused no restart, migration, duplicate backup or settings change;
+an incorrect current-image guard was refused before maintenance. Independent
+inspections confirmed the current release healthy and the test request refused.
+Together with shopping/email and disposable-CI migration-failure checks, this
+verifies the revised Stage 12 manual-release scope. The final evidence PR uses
+the usual CI/review gates. Later S3, SQS, SES, observability and infrastructure-as-code
+exercises are listed in [the implementation plan](docs/IMPLEMENTATION_PLAN.md#after-the-first-working-aws-deployment).

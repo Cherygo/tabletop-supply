@@ -116,22 +116,46 @@ The previous fixed image from Stage 11 (`eb9b289`) remains retained. Older
 `b850c72b`/`202fd8c` images predate an authentication-history fix and must not be
 served publicly. A retained image is not proof of schema compatibility.
 
-## Remaining guided guard exercise
+## Verified guided guard exercise — 6 November 2026
 
-The happy-path cloud deployment and shopping/email checks are verified. The last
-cloud exercise is to repeat its successful ID, then submit a deliberately stale
-current-image guard under a new ID. The first must verify without restarting or
-duplicating backups; the second must refuse before maintenance. Compare container
-IDs, settings, migration history and backup directories before/after. The stale
-request should leave a failed **preflight** journal, without an incomplete marker.
-Use the existing reviewed `deploy.py`; no deliberately failing migration is run
-on the live shop.
+The user submitted SSM command `d31ad60b-d795-44b1-a168-ed0f0ca2e3fd`; it
+completed successfully. The exercise invoked the existing reviewed `deploy.py`
+with these two requests:
+
+1. Repeat successful ID `release-42238677797-attempt-1` with exactly its original
+   image/revision/current-image arguments. It returned already deployed and
+   verified, with no new migration, backup or restart.
+2. Use new ID `guard-wrong-current-42238677797`, the same target image, and an
+   intentionally incorrect `--expect-current` digest ending in 64 zeroes. It
+   refused at the configured-image check before maintenance. This digest was a
+   guard input, not an image selected or pulled for deployment.
+
+The wrapper compared all six container IDs **and start times**, settings bytes/
+ownership/permissions, PostgreSQL migration history, backup directory names and
+the original success journal before/after. All were unchanged. The refusal
+journal recorded `failed`/`preflight`, `maintenance_started: false`,
+`migration_started: false` and successful cleanup. There was no incomplete marker
+and HTTPS remained ready. Only the expected private refusal evidence was added.
+
+Fresh independent inspections confirmed both outcomes:
+
+| Inspection command | Selected journal | Result |
+| --- | --- | --- |
+| `fbb6c52b-86aa-4a4c-98c0-87d51ce3b0af` | Successful release | `verified`; all five check groups and the backup passed; container IDs matched the pre-exercise observation |
+| `29147f55-62c5-491d-96ca-46f8665a3b62` | Incorrect-current request | `refused`; failed preflight flags confirmed, all five live check groups passed, no marker |
+
+The refusal report's exit status `2` is expected. The overall verification SSM
+command succeeded because it checked for that refusal explicitly. Raw SSM
+results, request scripts and local summaries remain private in ignored
+`.release/` paths; no dump, private setting or customer record is committed.
 
 Actual migration failure, stopped writers/proxy, retained database/customer/upload/key,
 persistent marker and retry refusal are exercised in the disposable release-CI
-rehearsal. Stage 12 does not require corrupting production to repeat that test.
-The final guard-exercise evidence and final CI are still required before calling
-the revised stage complete.
+rehearsal. This also passed in merged-main CI
+[42255004735](https://github.com/Cherygo/tabletop-supply/actions/runs/42255004735).
+No deliberately failing migration was run on the live shop. These checks finish
+the cloud verification for the revised manual-release scope. Required PR CI
+still applies to the final documentation/evidence commit.
 
 ## Verification
 

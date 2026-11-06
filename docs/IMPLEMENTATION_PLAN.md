@@ -275,7 +275,7 @@ backup under the host lock, migrates once, replaces application processes and
 checks HTTPS. Successful request IDs are repeatable without mutation; incomplete
 maintenance blocks new operations pending review. No cloud files or permissions
 are changed by this part. See [STAGE12.md](STAGE12.md) for the command, failure
-boundaries and remaining OIDC/artifact/workflow work.
+boundaries and subsequent verified delivery status.
 
 The user subsequently chose to keep the managed AWS Free Plan. GitHub OIDC and
 hosted AWS deployment are deferred (draft PR #13). Step 3 is implemented as a
@@ -284,9 +284,14 @@ Real scoped publication for main `b6d4c99` was verified on 6 November 2026.
 The guarded [server-tool installer](SERVER_TOOLS.md) was exercised on EC2, followed
 by a user-triggered SSM deployment and independently verified shopping/email.
 [Release summaries/recovery decisions](RELEASE_STATUS.md) are implemented and
-live read-only inspection passed. Final live repeat/stale-request checks and
-the final pushed-commit CI remain before stage completion. See
-[STAGE12.md](STAGE12.md) and [LOCAL_RELEASE.md](LOCAL_RELEASE.md).
+live read-only inspection passed. The final live successful-repeat and
+incorrect-current refusal exercise also passed, preserving container IDs/start
+times, settings/key, migration history, backup directories and the original
+journal. Fresh inspections confirmed the live release healthy and the test
+request refused before maintenance. Merged-main CI `42255004735` passed, including
+the disposable migration-failure rehearsal. The revised Stage 12 scope is
+implemented and cloud-verified; the final evidence PR follows normal required
+CI/review gates. See [STAGE12.md](STAGE12.md) and [LOCAL_RELEASE.md](LOCAL_RELEASE.md).
 
 ## After the first working AWS deployment
 

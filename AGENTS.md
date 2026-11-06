@@ -163,7 +163,11 @@ the actual setup. The plan describes future work, not implemented features.
   journal/marker, processes, volumes, readiness/HTTPS and optionally the backup;
   SSM success alone is insufficient. Busy/pending/refused/interrupted/superseded
   states never trigger repair, service replacement or schema rollback. See
-  `docs/RELEASE_STATUS.md`. Live repeat/stale guard checks and final CI remain.
+  `docs/RELEASE_STATUS.md`. The live repeat/incorrect-current guard exercise passed
+  on 6 November 2026 with no container restart, key/settings/migration/backup change
+  or incomplete marker. Fresh inspections confirmed `verified` and `refused`
+  respectively; merged-main CI `42255004735` passed. Revised Stage 12 behaviour
+  is implemented and cloud-verified; final evidence uses normal PR/CI gates.
   The user assigned signed-out URL/address cleanup to another agent; do not
   change authentication or frontend behavior as part of Stage 12.
 - One application and one PostgreSQL database per environment. Start with database-backed
