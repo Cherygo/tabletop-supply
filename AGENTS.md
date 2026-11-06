@@ -150,8 +150,12 @@ the actual setup. The plan describes future work, not implemented features.
   Stage 12 step 3 uses `scripts/release/publish.py prepare|publish --run ID`:
   successful-main artifact provenance/digests, local verification, and explicit
   ECR publication with the existing `tabletop-supply-publisher` profile. It never
-  deploys EC2. See `docs/LOCAL_RELEASE.md`; server installation and local SSM
-  orchestration remain later work.
+  deploys EC2. Real publication for main `b6d4c99` is verified in ECR; see
+  `docs/LOCAL_RELEASE.md`. `prepare-server-tools.py` generates a bounded SSM
+  installation request without AWS calls. Its guarded installer checks existing
+  configuration, preserves original helpers/settings, shares the project lock
+  and blocks incomplete operations. See `docs/SERVER_TOOLS.md`; actual guided
+  installation and local SSM deployment orchestration remain later work.
 - One application and one PostgreSQL database per environment. Start with database-backed
   sessions, cache, and queues; local file storage and log mail need no AWS account.
 - `compose.yaml` provides PostgreSQL and optional Mailpit; PHP, the queue worker,
