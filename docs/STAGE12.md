@@ -197,18 +197,44 @@ The backup above remains on-instance; no off-instance copy of this new backup or
 scheduled backup/retention automation is claimed. The earlier Stage 11 actual
 off-instance restore remains recorded separately.
 
-## Remaining parts under the revised manual-release approach
+## Final live guard verification
 
+The user-triggered exercise `d31ad60b-d795-44b1-a168-ed0f0ca2e3fd` passed:
+the successful deployment repeated without mutation, and a new request with an
+intentionally incorrect current-image guard refused before maintenance. Container
+IDs/start times, private settings/key, migration history, backup directories and
+the original success record were unchanged. The refusal retained its private
+failed-preflight record; no incomplete marker remained and HTTPS stayed ready.
+
+Independent status inspections returned `verified` for the live release
+(`fbb6c52b-86aa-4a4c-98c0-87d51ce3b0af`, including backup verification) and
+`refused` for `guard-wrong-current-42238677797`
+(`29147f55-62c5-491d-96ca-46f8665a3b62`, with all live checks healthy).
+See [the status/recovery runbook](RELEASE_STATUS.md#verified-guided-guard-exercise--6-november-2026)
+for the checks, expected exit status and evidence boundaries.
+
+## Delivery status under the revised manual-release approach
+
+1. Complete: reusable server command and isolated deployment/migration-failure
+   rehearsal, enforced by release CI.
 2. Deferred: GitHub OIDC access; keep the Free Plan and existing human login.
 3. Complete: local successful-main preparation/publication, exercised on run
    `42238677797`; the ECR digest/configuration were independently verified.
 4. Complete: [guarded installation](SERVER_TOOLS.md) and user-triggered local
    SSM invocation deployed the selected image; independent checks passed.
-5. [Status summaries and recovery decisions](RELEASE_STATUS.md) are implemented,
+5. Complete: [status summaries and recovery decisions](RELEASE_STATUS.md) are implemented,
    tested offline and exercised read-only against EC2. No automatic repair occurs.
-6. Happy-path cloud release/shopping/email are verified. Final live repeat/stale
-   guard checks and final pushed-commit CI remain before stage completion;
-   migration failure/recovery gates run in disposable release CI.
+6. Complete: happy-path release/shopping/email, live repeat/incorrect-current
+   guard checks, independent current-health/refusal reports and the recovery
+   runbook. Actual migration failure/recovery gates passed in disposable release
+   CI, including merged-main run `42255004735` on `616e806`.
+
+This is the implemented and cloud-verified scope of revised Stage 12. The final
+evidence PR follows the normal required CI/review gates; it changes documentation
+only and does not replace the deployed `b6d4c99` image. Unattended GitHub-hosted
+AWS deployment, automatic rollback, scheduled off-instance backups, external mail
+and broader observability are not added by this stage. The user keeps the Free
+Plan; no account activation/upgrade or permanent AWS credential was introduced.
 
 Docker's [`compose up` reference](https://docs.docker.com/reference/cli/docker/compose/up/)
 documents recreation/wait/pull behavior; Python's
