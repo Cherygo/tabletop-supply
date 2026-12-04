@@ -1,9 +1,9 @@
 # Tabletop Supply
 
-A tabletop-accessories ecommerce demo for learning AWS and DevOps. Purchases will
-be simulated. The product plan came from [the planning thread](t3-thread://v1/5dc58bc5-325a-483c-8532-664bd656a631).
+A tabletop-accessories ecommerce demo for learning AWS and DevOps. Purchases are
+simulated. The product plan came from [the planning thread](t3-thread://v1/5dc58bc5-325a-483c-8532-664bd656a631).
 
-Private repository: [Cherygo/tabletop-supply](https://github.com/Cherygo/tabletop-supply).
+Deployed to AWS EC2 using Docker images published to Amazon ECR.
 
 ## What exists
 
@@ -393,8 +393,7 @@ kit eligibility, immutable receipts, fulfil/cancel transitions, adjustment retri
 and separate-process adjustment/checkout and fulfil/cancel races. Coupon
 coverage includes minimum/expiry rules,
 half-up rounding, immutable discounts/redemptions, declines, retry safety, rollback
-guards, last-unit coupon purchases and concurrent rule deactivation. The connected
-private repository runs this workflow on pushes and pull requests.
+guards, last-unit coupon purchases and concurrent rule deactivation.
 
 `/up` checks Laravel boots. `/ready` checks database/schema, storage, compiled
 assets, application key and production debug configuration. Worker/scheduler
@@ -402,10 +401,9 @@ progress is exercised separately by the release CI tests.
 
 ## Local development and GitHub Actions
 
-Use basic CI from the start, develop the app locally, and add deployment at the
-AWS milestone. GitHub Actions reads `.github/workflows/ci.yml` when code is pushed
-to a GitHub repository or a pull request changes. It creates temporary runners
-that install locked dependencies and run these checks:
+Development runs locally. GitHub Actions reads `.github/workflows/ci.yml` on
+pushes and pull requests. It creates temporary runners that install locked
+dependencies and run these checks:
 
 - Backend: PHP formatting, migrations against disposable PostgreSQL, PHPUnit,
   and desktop/mobile shopping browser tests.
@@ -420,13 +418,11 @@ that install locked dependencies and run these checks:
 The test database belongs to the runner; Actions does not connect to the local
 machine or its data. Passing release CI produces check results and a downloadable
 Docker image. The workflow needs no AWS credentials and includes no deployment job.
-The private GitHub repository is connected as `origin`. Pushes and pull requests
-trigger these checks; inspect their current results in the repository's Actions
-tab. Application development and runtime stay local until the AWS milestone.
+Current check results are available in the repository's Actions tab.
 
 See [Stage 9](docs/STAGE9.md) for image downloads, commit/image identities,
-local reproduction and the branch/PR review workflow. The later AWS milestones
-add registry publishing and deployment of the already-tested image.
+local reproduction and the branch/PR review workflow. See [Stage 12](docs/STAGE12.md)
+for the manual process that publishes the tested image to ECR and deploys it to EC2.
 
 Reference: [GitHub Actions overview](https://docs.github.com/en/actions/get-started/understand-github-actions).
 
